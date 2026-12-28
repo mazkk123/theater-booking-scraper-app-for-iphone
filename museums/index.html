@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Front row museums</title>
+<meta name="claude:search" content="A phone-sized finder for museums and art galleries by country. It lists each place with entry price, today's opening times, visitor rating, current exhibitions, offers and links to official and other ticket sellers. Pick up to four to compare side by side, filter by city, free entry or open today, and refresh to search the web. Ultramarine gallery wall header with gilt-framed pictures. Also: museum price comparison, exhibition guide.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1226);--ink:light-dark(#12173a,#f1f2ff);--soft:light-dark(#575d80,#b0b6db);--line:light-dark(#dfe2f0,#2d3462);--main:light-dark(#1f3fc4,#4c6bf0);--act:light-dark(#1f3fc4,#a9b9ff);--panel:light-dark(#eef1ff,#1a2146);--tag:#ffcdbd;--tagink:#4a1204}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 14px}
+button,summary,select{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #ff6a45;outline-offset:2px}
+[hidden]{display:none!important}
+.in{max-width:1180px;margin:auto;padding-inline:16px}
+header{background:#1f3fc4;color:#fff;padding-top:24px;overflow:hidden}
+header h1{font-size:clamp(34px,8.8vw,52px)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bar select{flex:1 1 150px;max-width:280px;background:#fff;color:#12173a;border:0;font-weight:600}
+#go{background:#ff6a45;color:#2b0a00;border:0;font-weight:700;flex:1 1 140px;max-width:260px}
+#go:disabled{background:#c9d1f5;color:#12173a}
+#when{margin:10px 0 0;font-size:15px}
+#cForm{display:flex;gap:10px;margin-top:10px;max-width:550px}#cForm>*{background:#fff;color:#12173a}#cForm input{flex:1}
+#wall{display:block;height:150px;width:max(100%,900px);margin:14px 0 0 50%;transform:translateX(-50%)}
+#q{width:100%;margin-top:16px}
+#tools{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;scrollbar-width:none;padding:2px}
+#chips button{flex:none;border-radius:22px;font-size:15px}
+[aria-pressed=true]{background:var(--main)!important;color:#fff!important;border-color:var(--main)!important}
+#prog{background:var(--panel);border-radius:10px;padding:14px 16px;margin-top:16px}#prog p{margin:0 0 4px}#prog button{margin-top:8px}
+#offers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:16px}#offers:empty{display:none}
+.tag{background:var(--tag);color:var(--tagink);border-radius:3px;padding:10px 14px;display:block;text-decoration:none;box-shadow:2px 2px 0 light-dark(#e5a48f,#7d3f2d)}
+.tag b{display:block}.tag span{font-size:14px;display:block;line-height:1.35}
+#count{margin:18px 0 0;color:var(--soft);font-size:15px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:32px;align-items:start}
+article{padding:20px 0;border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+article h2{font-size:25px}.meta{color:var(--soft);font-size:15px;margin:5px 0 0}.now{font-weight:600;margin:6px 0 0}
+.star{padding:0;width:44px;border-radius:50%}.star svg{display:block;margin:auto}
+.nums{display:flex;gap:24px;margin:12px 0}.nums b{font-size:28px;line-height:1;display:block;font-variant-numeric:tabular-nums}.nums span{font-size:14px;color:var(--soft);display:block;margin-top:4px;line-height:1.3}
+article .tag{margin:12px 0}p.t{margin:0 0 8px}.src{font-size:14px;color:var(--soft);margin:0 0 12px}a{color:var(--act)}
+h3{font-size:15px;margin:14px 0 2px}
+ul{list-style:none;margin:0 0 12px;padding:0}li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px}li small{display:block;font-size:14px;color:var(--soft)}li>b{flex:none;text-align:right}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.book{display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--main);color:#fff;border-radius:8px;font-weight:700;text-decoration:none;text-align:center;padding:6px 14px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--act);list-style:none}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;font-size:22px}details[open]>summary:after{content:"−"}
+.sell>a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.sell>a span{color:var(--soft);font-size:14px;text-align:right}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:2px 18px;font-size:15px;margin:0}.hrs dd{margin:0}
+.warn{font-size:14px;color:var(--soft);margin:4px 0}.chk{margin-top:10px;width:100%;font-size:15px}
+#empty{padding:36px 0;max-width:520px}#empty h2{font-size:32px}#empty button{background:var(--main);color:#fff;border:0;font-weight:700}
+.foot{color:var(--soft);font-size:14px;padding-block:24px 110px;max-width:70ch}
+#tray{position:fixed;inset:auto 0 0;z-index:3;background:var(--ink);color:var(--bg);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;justify-content:center}
+#tray span{flex:0 1 420px}#tray button{color:var(--ink);border:0;font-weight:600}
+dialog{border:0;padding:0;margin:auto;width:min(100vw,1000px);max-width:100vw;max-height:92dvh;background:var(--bg);color:var(--ink);border-radius:12px}dialog::backdrop{background:#0009}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px}.dh h2{font-size:28px}
+.scroll{overflow-x:auto;padding:0 0 16px}table{border-collapse:collapse;font-size:15px;min-width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line);min-width:150px}
+th[scope=row]{position:sticky;left:0;background:var(--panel);min-width:92px;width:92px;font-weight:600}td.best{background:var(--tag);color:var(--tagink);font-weight:700}
+</style></head><body>
+<header><div class="in"><h1>Front row museums</h1>
+<div class="bar"><select id="country" aria-label="Country"></select><button id="go">Refresh listings</button></div>
+<form id="cForm" hidden><input id="cName" placeholder="Type any country" aria-label="Country name" maxlength="50"><button>Go</button></form>
+<p id="when"></p></div>
+<svg id="wall" viewBox="0 0 900 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#17309a" d="M0 122h900v28H0z"/><path fill="#d8a878" d="M0 130h900v20H0z"/><path stroke="#b98452" stroke-width="2" d="M0 140h900M90 130l-14 20M240 130l-8 20M390 130l-3 20M510 130l3 20M660 130l8 20M810 130l14 20"/>
+<g fill="#0f2272"><path d="M29 17h110v88H29zM173 9h84v104h-84zM291 25h134v78H291zM577 21h100v84H577zM711 9h80v104h-80zM825 25h70v78h-70z"/></g>
+<g fill="#e3b04b"><path d="M22 10h110v88H22zM166 2h84v104h-84zM284 18h134v78H284zM570 14h100v84H570zM704 2h80v104h-80zM818 18h70v78h-70z"/></g><g fill="#b07f22"><path d="M30 18h94v72H30zM174 10h68v88h-68zM292 26h118v62H292zM578 22h84v68h-84zM712 10h64v88h-64zM826 26h54v62h-54z"/></g>
+<path fill="#ffd9a0" d="M33 21h88v66H33z"/><circle cx="92" cy="42" r="11" fill="#ff6a45"/><path fill="#5f7fd8" d="M33 60q24-20 46-6t42-4v37H33z"/><path fill="#24408f" d="M33 72q30-12 88 2v13H33z"/>
+<path fill="#3a2230" d="M177 13h62v82h-62z"/><path fill="#7c2b2b" d="M182 95q2-28 26-28t26 28z"/><path fill="#f0c9a4" d="M201 56h14v16q-7 6-14 0z"/><ellipse cx="208" cy="45" rx="13" ry="17" fill="#f6d5b3"/><path fill="#1c1016" d="M193 46q-3-24 15-24t15 24q-4-14-15-14t-15 14z"/>
+<path fill="#f7f1e4" d="M295 29h112v56H295z"/><path fill="#ff6a45" d="M302 36h34v26h-34z"/><path fill="#1f3fc4" d="M342 36h20v42h-20z"/><path fill="#f2c230" d="M368 54h32v24h-32z"/><path fill="none" stroke="#12173a" stroke-width="3" d="M339 29v56M365 29v56M295 66h44M365 50h42"/>
+<path fill="#eef0fa" d="M462 96h76v34h-76z"/><path fill="#c7cde8" d="M514 96h24v34h-24z"/><path fill="#c9572f" d="M484 34h32l-3 9q19 12 11 30-6 14-15 23h-18q-9-9-15-23-8-18 11-30z"/><path fill="#8f3516" d="M507 43h6q19 12 11 30-6 14-15 23h-9q16-24 7-53z"/><path fill="none" stroke="#1c1016" stroke-width="3" d="M477 60h46M479 68h42"/><path fill="none" stroke="#c9572f" stroke-width="4" d="M487 40q-18 2-13 20M513 40q18 2 13 20"/>
+<path fill="#16294f" d="M581 25h78v62h-78z"/><circle cx="640" cy="40" r="8" fill="#ffe58a"/><path fill="none" stroke="#6f93e8" stroke-width="3" d="M584 50q14-14 26 0t26 0 22-2M584 60q14-10 26 0t26 0 22 0"/><path fill="#0c1730" d="M592 87q-3-32 7-50 9 18 6 50zM581 78h78v9h-78z"/>
+<path fill="#cfe0d8" d="M715 13h58v82h-58z"/><path fill="#6b8f7f" d="M715 80h58v15h-58z"/><path fill="#fff" d="M732 60h24l-4 24h-16z"/><path stroke="#35604c" stroke-width="3" fill="none" d="M744 60V38M744 52l-11-14M744 50l12-16"/><circle cx="744" cy="33" r="9" fill="#ff6a45"/><circle cx="731" cy="36" r="7" fill="#f2c230"/><circle cx="757" cy="33" r="7" fill="#f7a3b5"/>
+<path fill="#f3e2c4" d="M829 29h48v56h-48z"/><path fill="#a8471f" d="M838 85V58l15-14 15 14v27z"/><path fill="#5c240d" d="M849 85V68h8v17z"/></svg></header>
+<div class="in"><input id="q" type="search" placeholder="Search museum, city, artist or exhibition" aria-label="Search"></div>
+<div id="tools"><div class="in"><div class="row"><select id="town" aria-label="City"></select><select id="sort" aria-label="Sort by"><option value="top">Top picks</option><option value="price">Lowest entry price</option><option value="rate">Highest rated</option><option value="end">Exhibitions ending soon</option><option value="late">Open latest today</option><option value="az">A to Z</option></select></div><div id="chips"></div></div></div>
+<main class="in"><div id="prog" role="status" hidden></div><div id="offers"></div><p id="count"></p><div id="list"></div><div id="empty"></div>
+<div class="foot"><p>Top picks weigh the visitor rating, how many reviews sit behind it, entry price, offers and whether it is open today. Places you star always come first.</p>
+<p>Pound figures for other currencies are approximate, using rates from 28 December 2026. Refresh asks Claude to search the web and uses your Claude allowance. Holiday closures and prices change, so check the official site before you travel.</p></div></main>
+<div id="tray" hidden><span id="trayT"></span><button id="cmpGo">Compare</button><button id="cmpX">Clear</button></div>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><h2 id="dlgT">Side by side</h2><button id="dlgX">Close</button></div><div class="scroll" id="cmp"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const D=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)},days=s=>Math.round((D(s)-D(today()))/864e5);
+const nice=s=>D(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',...(s.slice(0,4)!==today().slice(0,4)&&{year:'numeric'})});
+const key=t=>String(t).toLowerCase().replace(/&/g,'and').replace(/^the /,'').normalize('NFD').replace(/[^a-z0-9]/g,'');
+const DAY=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const H=(all,x={})=>DAY.map((_,i)=>i in x?x[i]:all),L=(name,url,kind='official',price)=>({name,url,kind,price}),X=(title,to,price,url,note,from)=>({title,to,price,url,note,from});
+const RATE={GBP:1,EUR:1.1959,USD:1.2766,EGP:68.86,JPY:207.56,AUD:1.9626,CAD:1.8338,CHF:1.1036,DKK:8.9429,SEK:13.42,TRY:65.93,INR:119.35};
+const TA='https://www.tripadvisor.co.uk/Attractions-g186216-Activities-c49-United_Kingdom.html',TE='https://www.tripadvisor.com.sg/Attractions-g4-Activities-c49-Europe.html',NOX=['2026-12-24','2026-12-25','2026-12-26'];
+const uk={cur:'GBP',tz:'Europe/London',price:0},eu={cur:'EUR'};
+const seed={
+'United Kingdom':{offers:[
+{text:'National Art Pass: half price on major exhibitions',detail:'Plus free entry at 250+ paid museums. Under 30s from £39.75 for the first year.',url:'https://www.artfund.org/national-art-pass'},
+{text:'Aged 16 to 25? Tate exhibitions for £5',detail:'Tate Collective is free to join.',url:'https://www.tate.org.uk/tate-collective'}],items:[
+{...uk,title:'British Museum',city:'London',kind:'history',hours:H('10:00-17:00',{4:'10:00-20:30'}),closed:NOX,rating:4.6,n:75306,src:'Tripadvisor',srcUrl:TA,review:'Two million years of artefacts, from the Rosetta Stone to the Parthenon sculptures. Book a free timed ticket to be sure of getting in.',alert:'The Egyptian sculpture room with the Rosetta Stone and two Assyrian rooms close from 11 to 22 January 2027.',shows:[X('The Bayeux Tapestry','2027-07-11',25,'https://www.britishmuseum.org/','Sold out to 31 March. April to July tickets go on sale early 2027. £33 at standard times.'),X('Korea exhibition','2027-01-31',14,'https://www.britishmuseum.org/'),X('Multiplied Wonders: Italian Renaissance Woodcuts','2027-03-21',0,'https://www.britishmuseum.org/')],links:[L('British Museum','https://www.britishmuseum.org/visit')]},
+{...uk,title:'National Gallery',city:'London',kind:'art',hours:H('10:00-18:00',{4:'10:00-21:00'}),closed:[...NOX,'2027-01-01'],rating:4.7,n:41154,src:'Tripadvisor',srcUrl:TA,review:'Western painting from the 1200s to 1900: Van Gogh, Turner, Leonardo, Monet. The highest rated of the big London museums here.',deal:{text:'Pay what you wish on Friday evenings',detail:'From £1 after 5.30pm for selected exhibitions. Check which show it covers.',url:'https://www.nationalgallery.org.uk/whats-on'},shows:[X('Renoir and Love','2027-01-31',15,'https://www.nationalgallery.org.uk/whats-on','£15 for the last hour, Sunday to Thursday; otherwise £20 to £25. The gallery reports five stars from the Guardian and Telegraph.'),X('Van Eyck: The Portraits','2027-04-11',18,'https://www.nationalgallery.org.uk/whats-on','Audio guide included. Under-18s free.')],links:[L('National Gallery','https://www.nationalgallery.org.uk/whats-on')]},
+{...uk,title:'Tate Modern',city:'London',kind:'art',hours:H('10:00-18:00',{4:'10:00-21:00',5:'10:00-21:00'}),closed:NOX,review:'Modern and contemporary art in a former power station, with a free collection and big ticketed shows.',deal:{text:'£5 exhibitions if you are 16 to 25',detail:'Join Tate Collective free, then book.',url:'https://www.tate.org.uk/tate-collective'},shows:[X('Frida Kahlo','2027-01-03',25,'https://www.tate.org.uk/whats-on'),X('Ana Mendieta','2027-01-17',18,'https://www.tate.org.uk/whats-on'),X('Julio Le Parc','2027-05-03',15,'https://www.tate.org.uk/whats-on'),X('Monet: Painting Time',null,null,'https://www.tate.org.uk/whats-on','','2027-02-25')],links:[L('Tate Modern','https://www.tate.org.uk/visit/tate-modern')]},
+{...uk,title:'Tate Britain',city:'London',kind:'art',hours:H('10:00-18:00'),closed:NOX,review:'British art from 1500 to today, including the largest Turner collection.',deal:{text:'£5 exhibitions if you are 16 to 25',detail:'Join Tate Collective free, then book.',url:'https://www.tate.org.uk/tate-collective'},shows:[X('The 90s: Art and Fashion','2027-02-14',22,'https://www.tate.org.uk/whats-on'),X('Vanessa Bell and Duncan Grant','2027-04-11',null,'https://www.tate.org.uk/whats-on'),X('Zineb Sedira','2027-01-17',0,'https://www.tate.org.uk/whats-on')],links:[L('Tate','https://www.tate.org.uk/whats-on')]},
+{...uk,title:'V&A South Kensington',city:'London',kind:'art',hours:H('10:00-17:45',{4:'10:00-22:00'}),closed:NOX,rating:4.6,n:33325,src:'Tripadvisor',srcUrl:TA,review:'Design, fashion, sculpture and jewellery over miles of free galleries. Some rooms shut before the late Friday close.',shows:[X('Constantinople to Istanbul','2027-05-09',25,'https://www.vam.ac.uk/whatson','£27 at weekends.'),X('Rising Voices','2027-01-10',17,'https://www.vam.ac.uk/whatson')],links:[L('V&A','https://www.vam.ac.uk/whatson')]},
+{...uk,title:'V&A East Museum',city:'London',kind:'art',hours:H('10:00-18:00',{3:'10:00-22:00',5:'10:00-22:00'}),closed:NOX,review:'The V&A’s new museum in Stratford, focused on making and creativity.',shows:[X('The Music is Black','2027-01-10',22.5,'https://www.vam.ac.uk/east','£24.50 at weekends.')],links:[L('V&A East','https://www.vam.ac.uk/east')]},
+{...uk,title:'Natural History Museum',city:'London',kind:'science',hours:H('10:00-17:50'),closed:NOX,rating:4.5,n:38854,src:'Tripadvisor',srcUrl:'https://www.tripadvisor.ie/Attractions-g4-Activities-c49-t33-Europe.html',review:'Dinosaurs, gems and the blue whale in a cathedral-like hall. Weekends and school holidays are the busiest.',shows:[X('Wildlife Photographer of the Year','2027-07-11',17,'https://www.nhm.ac.uk/visit/exhibitions/wildlife-photographer-of-the-year.html','Off-peak price; £19 to £21 at busier times.')],links:[L('Natural History Museum','https://www.nhm.ac.uk/visit.html')]},
+{...uk,title:'Science Museum',city:'London',kind:'science',hours:H('10:00-18:00'),closed:NOX,review:'Space, medicine and engineering, good with children. Book a free timed ticket. Wonderlab and IMAX cost extra.',shows:[X('Becoming America','2027-04-25',null,'https://www.sciencemuseum.org.uk/home','Needs its own ticket; one guide says free.')],links:[L('Science Museum','https://www.sciencemuseum.org.uk/home')]},
+{...uk,title:'Royal Academy of Arts',city:'London',kind:'art',hours:H('10:00-18:00',{0:null,4:'10:00-21:00'}),priceNote:'free collection, paid shows',review:'Artist-run gallery on Piccadilly with ticketed headline shows and a small free collection.',deal:{text:'Half price if you are 16 to 25',detail:'Through the free 25 & Under scheme.',url:'https://www.royalacademy.org.uk/'},shows:[X('Painting the French Riviera','2027-01-31',24,'https://www.royalacademy.org.uk/','Open late on Saturdays too during this show.'),X('John Constable and the RA','2027-01-31',0,'https://www.royalacademy.org.uk/')],links:[L('Royal Academy','https://www.royalacademy.org.uk/')]},
+{...uk,title:'Courtauld Gallery',city:'London',kind:'art',price:14,priceNote:'from, adult',hours:H('10:00-18:00'),closed:['2026-12-25','2026-12-26'],review:'Small and superb: Manet’s Bar at the Folies-Bergère and Van Gogh’s self-portrait. Other guides list £11 to £12, so check.',shows:[X('Salman Toor','2027-01-10',16,'https://courtauld.ac.uk/','Includes the collection.')],links:[L('Courtauld','https://courtauld.ac.uk/whats-on/permanent-collection-display/'),L('Somerset House','https://www.somersethouse.org.uk/whats-on/courtauld-gallery')]},
+{...uk,title:'National Museum of Scotland',city:'Edinburgh',kind:'history',hours:H('10:00-17:00'),closed:['2026-12-25'],rating:4.7,n:22701,src:'Tripadvisor',srcUrl:'https://www.tripadvisor.co.uk/Attraction_Review-g186525-d2359701-Reviews-National_Museum_of_Scotland-Edinburgh_Scotland.html',review:'Scottish history, natural world and science under one roof, with no ticket needed. Opens at noon on 1 January.',shows:[X('Roman Scotland: Life on the Edge of Empire','2027-04-18',13.5,'https://www.nms.ac.uk/exhibitions/roman-scotland-life-on-the-edge-of-empire','Booked ahead; £15 on the day.')],links:[L('National Museums Scotland','https://www.nms.ac.uk/national-museum-of-scotland')]},
+{...uk,title:'National Gallery of Scotland',city:'Edinburgh',kind:'art',hours:H('10:00-17:00'),closed:['2026-12-25','2026-12-26'],review:'Scottish and European masters on the Mound. Its Turner watercolours come out only each January.',shows:[X('Turner in January','2027-01-31',0,'https://www.nationalgalleries.org/whats-on','','2027-01-01')],links:[L('National Galleries of Scotland','https://www.nationalgalleries.org/visit/scottish-national-gallery')]},
+{...uk,title:'Kelvingrove Art Gallery and Museum',city:'Glasgow',kind:'art',hours:H('10:00-17:00',{4:'11:00-17:00',6:'11:00-17:00'}),review:'Dalí, armour, a Spitfire and an organ in one grand building. Check ahead if you want one particular painting.',shows:[],links:[L('Art UK venue page','https://artuk.org/visit/venues/kelvingrove-art-gallery-and-museum-3305','guide')]},
+{...uk,title:'Walker Art Gallery',city:'Liverpool',kind:'art',hours:H('10:00-17:00'),closed:NOX,review:'Pre-Raphaelites, Rembrandt and Hockney. Some guides list a Monday closure, though the gallery’s own page says daily.',shows:[X('Mary Magdalene: Woman and Myth','2027-05-23',null,'https://www.liverpoolmuseums.org.uk/walker-art-gallery','','2027-02-06'),X('Human Drama: British Art Reconsidered','2027-06-27',null,'https://www.liverpoolmuseums.org.uk/walker-art-gallery','','2027-02-20')],links:[L('Walker Art Gallery','https://www.liverpoolmuseums.org.uk/walker-art-gallery')]},
+{...uk,title:'Ashmolean Museum',city:'Oxford',kind:'history',hours:H('10:00-17:00'),review:'Britain’s oldest public museum: Egyptian, Greek and Asian artefacts beside fine painting. Booking is recommended.',shows:[X('Aphrodite: The Making of a Goddess','2027-04-11',null,'https://www.ashmolean.org/','Ticketed; book ahead.')],links:[L('Ashmolean','https://www.ashmolean.org/plan-your-visit')]},
+{...uk,title:'Fitzwilliam Museum',city:'Cambridge',kind:'art',hours:H('10:00-17:00',{0:null,6:'12:00-17:00'}),review:'Paintings, ceramics and antiquities in a grand setting. Opens on bank holidays from noon.',shows:[X('A Call to Art: William Morris and the Pre-Raphaelites','2027-05-03',null,'https://www.fitzmuseum.cam.ac.uk/')],links:[L('Fitzwilliam Museum','https://www.fitzmuseum.cam.ac.uk/')]}]},
+'France':{items:[
+{...eu,tz:'Europe/Paris',title:'Louvre',city:'Paris',kind:'art',price:32,priceNote:'€22 for EEA residents',hours:H('09:00-18:00',{1:null,2:'09:00-21:45',4:'09:00-21:45'}),closed:['2027-01-01'],rating:4.6,n:104701,src:'Tripadvisor',srcUrl:'https://www.tripadvisor.com/Attraction_Review-g187147-d188757-Reviews-Louvre_Museum-Paris_Ile_de_France.html',review:'The Mona Lisa, Venus de Milo and much more than a day can hold. UK and US visitors pay the higher price. Under-18s go free.',free:'First Friday of the month after 6pm, except July and August. All day on 14 July.',links:[L('Louvre tickets','https://ticket.louvre.fr/')]},
+{...eu,tz:'Europe/Paris',title:'Musée d’Orsay',city:'Paris',kind:'art',price:16,priceNote:'online, all nationalities',hours:H('09:30-18:00',{0:null,3:'09:30-21:45'}),rating:4.7,n:68013,src:'Tripadvisor',srcUrl:'https://www.tripadvisor.com/Attraction_Review-g187147-d188150-Reviews-Musee_d_Orsay-Paris_Ile_de_France.html',review:'Impressionists in a converted railway station. A timed booking is needed during building works.',free:'First Sunday of the month, booked online. Cheaper tickets on Thursdays from 6pm.',links:[L('Musée d’Orsay','https://www.musee-orsay.fr/en')]}]},
+'Italy':{items:[
+{...eu,tz:'Europe/Rome',title:'Uffizi Galleries',city:'Florence',kind:'art',price:26,priceNote:'on the day, €30 ahead',hours:H('08:15-18:30',{0:null}),rating:4.6,n:39763,src:'Tripadvisor',srcUrl:TE,review:'Botticelli, Leonardo, Michelangelo and Caravaggio. The 2027 price comes from one guide; 2026 was €25 and €29.',deal:{text:'€16 after 4pm',detail:'Afternoon ticket.',url:'https://www.uffizi.it/en'},free:'First Sunday of the month. No reservations, so expect queues.',links:[L('Uffizi','https://www.uffizi.it/en')]},
+{...eu,tz:'Europe/Rome',title:'Vatican Museums',city:'Rome',kind:'art',price:22,priceNote:'at the door from 1 Jan, €27 online',hours:H('08:00-20:00',{6:null}),closed:['2027-01-01','2027-01-06'],review:'The Sistine Chapel, Raphael Rooms and classical sculpture. Last entry is 6pm.',free:'Last Sunday of the month, 9am to 2pm.',links:[L('Vatican Museums','https://www.museivaticani.va/')]}]},
+'Netherlands':{items:[
+{...eu,tz:'Europe/Amsterdam',title:'Rijksmuseum',city:'Amsterdam',kind:'art',price:26.5,priceNote:'adult, from 2027',hours:H('09:00-17:00'),rating:4.6,n:48568,src:'Tripadvisor',srcUrl:TE,review:'Rembrandt’s Night Watch, Vermeer and Dutch history. Open every day of the year. Under-19s free.',links:[L('Rijksmuseum','https://www.rijksmuseum.nl/en/visit')]},
+{...eu,tz:'Europe/Amsterdam',title:'Van Gogh Museum',city:'Amsterdam',kind:'art',price:26,priceNote:'adult, from 1 Jan',hours:H('09:00-17:00'),rating:4.5,n:64745,src:'Tripadvisor',srcUrl:TE,review:'The largest Van Gogh collection. Online tickets only. Closes later on some Fridays and in holidays, so check your date.',links:[L('Van Gogh Museum','https://www.vangoghmuseum.nl/en')]}]},
+'Spain':{items:[
+{...eu,tz:'Europe/Madrid',title:'Museo del Prado',city:'Madrid',kind:'art',price:15,priceNote:'€7.50 reduced',hours:H('10:00-20:00',{6:'10:00-19:00'}),closed:['2026-12-25','2027-01-01'],rating:4.7,n:58906,src:'Tripadvisor',srcUrl:TE,review:'Velázquez, Goya and Bosch. The free evening slot is popular, so arrive early or pay for quiet.',free:'Monday to Saturday 6pm to 8pm, Sunday 5pm to 7pm.',links:[L('Museo del Prado','https://www.museodelprado.es/en')]},
+{...eu,tz:'Europe/Madrid',title:'Museo Reina Sofía',city:'Madrid',kind:'art',price:12,priceNote:'adult',hours:H('10:00-21:00',{1:null,6:'10:00-14:30'}),review:'Picasso’s Guernica, Dalí and Miró.',free:'7pm to 9pm except Tuesday and Sunday; Sunday 12.30pm to 2.30pm. You still need a free ticket.',links:[L('Reina Sofía','https://www.museoreinasofia.es/en')]}]},
+'Germany':{items:[{...eu,tz:'Europe/Berlin',title:'Neues Museum',city:'Berlin',kind:'history',price:14,priceNote:'€7 reduced, under-18s free',hours:H('10:00-18:00',{0:null}),closed:['2026-12-24','2026-12-31','2027-03-15','2027-03-16','2027-03-17'],review:'The bust of Nefertiti and Egyptian and prehistoric collections. Opens at noon on 1 January.',deal:{text:'€24 day pass for all of Museum Island',detail:'€12 reduced. Worth it from two museums.',url:'https://www.smb.museum/en/'},links:[L('Berlin State Museums','https://www.smb.museum/en/museums-institutions/neues-museum/home/')]}]},
+'Greece':{items:[{...eu,tz:'Europe/Athens',title:'Acropolis Museum',city:'Athens',kind:'history',price:20,priceNote:'€10 reduced',hours:H('09:00-17:00',{4:'09:00-22:00',5:'09:00-20:00',6:'09:00-20:00'}),review:'Parthenon sculptures facing the real thing. Winter hours are shown. The hill itself needs a separate €30 ticket.',links:[L('Acropolis Museum','https://www.theacropolismuseum.gr/en')]}]},
+'Egypt':{items:[{cur:'EGP',tz:'Africa/Cairo',title:'Grand Egyptian Museum',city:'Giza',kind:'history',price:1830,priceNote:'foreign adult',hours:H('09:00-18:00',{2:'09:00-21:00',5:'09:00-21:00'}),review:'Tutankhamun’s treasures beside the Pyramids. Buy timed tickets online before you go.',links:[L('Grand Egyptian Museum','https://visit-gem.com/')]}]},
+'United States':{items:[
+{cur:'USD',tz:'America/New_York',title:'Metropolitan Museum of Art',city:'New York',kind:'art',price:30,priceNote:'$22 seniors, $17 students',hours:H('10:00-17:00',{2:null,4:'10:00-21:00',5:'10:00-21:00'}),closed:['2027-01-01'],review:'Five thousand years of art, from the Temple of Dendur to Van Gogh. No timed entry.',free:'Pay what you wish for New York State residents and NY, NJ and CT students.',links:[L('The Met','https://www.metmuseum.org/')]},
+{cur:'USD',tz:'America/New_York',title:'Museum of Modern Art (MoMA)',city:'New York',kind:'art',price:30,priceNote:'16 and under free',hours:H('10:30-17:30',{4:'10:30-20:30'}),review:'The Starry Night, Warhol and Matisse. About two and a half hours covers the main floors.',free:'Friday 5.30pm to 8.30pm for New York State residents, reserved ahead.',links:[L('MoMA','https://www.moma.org/visit/')]}]}};
+for(const[c,v]of Object.entries(seed)){v.at='2026-12-28T17:05:43Z';v.offers??=[];for(const m of v.items){m.country=c;m.checked='2026-12-28';m.shows??=[]}}
+
+// ---- state
+const ALL='All countries',CO=[...Object.keys(seed),'Ireland','Japan','Austria','Turkey'];
+const CH=[['free','Free entry'],['open','Open today'],['art','Art'],['hist','History and artefacts'],['show','Exhibitions on'],['deal','Offers and free times'],['four','Rated 4.5 and up'],['star','My priorities']];
+const store={get:k=>{try{return JSON.parse(localStorage.getItem('mus-'+k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem('mus-'+k,JSON.stringify(v))}catch{}}};
+let pr=store.get('prefs')||{},co=pr.co||'United Kingdom',sort=pr.sort||'top',stars=pr.stars||{},town='',q='',on=new Set(),open=new Set(),cmp=[],data={},job=null,sample=null,ready='wait',db=null,uid=null,note='';
+const ck=c=>'country-'+c.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const one1=c=>data[c]||(data[c]=store.get(ck(c))||(seed[c]?structuredClone(seed[c]):{at:null,offers:[],items:[]}));
+const names=()=>[...new Set([...CO,...(pr.more||[]),co])].filter(c=>c!==ALL);
+const cur=()=>co===ALL?{at:null,offers:[],items:names().flatMap(c=>one1(c).items)}:one1(co);
+const id=m=>key(m.country)+'-'+key(m.title),starred=m=>!!stars[id(m)]?.v;
+
+// ---- cleaning anything that came from the web
+const url=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:null}catch{return null}},host=u=>new URL(u).hostname.replace(/^www\./,'');
+const AG=/getyourguide|tiqets|viator|klook|headout|tripadvisor|trip\.com|expedia|musement|civitatis|kkday|ticketmaster|timeout|visitlondon/i;
+const num=(v,a,b)=>{v=typeof v==='string'?parseFloat(v.replace(/[^\d.]/g,'')):v;return typeof v==='number'&&v>=a&&v<=b?v:null};
+const date=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(D(v))?v:null,str=(v,n)=>typeof v==='string'&&v.trim()&&v!=='null'?v.trim().slice(0,n):null;
+const span=v=>{const m=/^(\d\d?):(\d\d)\s*[-–]\s*(\d\d?):(\d\d)$/.exec(v||'');return m?pad(m[1])+':'+m[2]+'-'+pad(m[3])+':'+m[4]:null};
+const zone=t=>{try{new Intl.DateTimeFormat('en',{timeZone:t});return typeof t==='string'?t:null}catch{return null}};
+const offer=d=>d&&str(d.text,120)?{text:str(d.text,120),detail:str(d.detail,220),ends:date(d.ends),url:url(d.url)}:null;
+function clean(o){
+ const title=str(o.title,120);if(!title)return null;const code=/^[A-Z]{3}$/.test(o.cur)?o.cur:null;
+ return{title,city:str(o.city,60),kind:['art','history','science'].includes(o.kind)?o.kind:'art',price:code?num(o.price,0,1e6):o.price===0?0:null,priceNote:str(o.priceNote,80),cur:code,hours:Array.isArray(o.hours)&&o.hours.length===7&&o.hours.some(span)?o.hours.map(span):null,closed:Array.isArray(o.closed)?o.closed.filter(date).slice(0,30):null,tz:zone(o.tz),free:str(o.free,200),rating:num(o.rating,.5,5),n:num(o.n,1,1e7),src:str(o.src,60),srcUrl:url(o.srcUrl),review:str(o.review,400),alert:str(o.alert,240),deal:offer(o.deal),
+ shows:Array.isArray(o.shows)?o.shows.map(x=>x&&str(x.title,140)?{title:str(x.title,140),from:date(x.from),to:date(x.to),price:num(x.price,0,1e6),url:url(x.url),note:str(x.note,200)}:null).filter(Boolean).slice(0,8):[],
+ links:(Array.isArray(o.links)?o.links:[]).map(l=>{const u=url(l?.url);return u&&{name:str(l.name,50)||host(u),url:u,kind:AG.test(host(u))?'seller':l.kind==='official'?'official':l.kind==='seller'?'seller':'guide',price:num(l.price,0,1e6)}}).filter(Boolean).slice(0,10),checked:today()}}
+function merge(c,o,country){
+ const m=clean(o);if(!m)return false;m.country=country;const old=c.items.find(x=>key(x.title)===key(m.title)||key(x.title).replace(/museum|gallery|galleries/g,'')===key(m.title).replace(/museum|gallery|galleries/g,'')&&key(x.city)===key(m.city));
+ if(!old){c.items.push(m);return true}
+ for(const k of['city','priceNote','hours','closed','tz','free','review'])if(m[k]!=null)old[k]=m[k];
+ if(m.price!=null){old.price=m.price;if(m.cur)old.cur=m.cur}if(m.rating){old.rating=m.rating;old.n=m.n;old.src=m.src;old.srcUrl=m.srcUrl}
+ if(m.deal)old.deal=m.deal;if(m.alert)old.alert=m.alert;
+ for(const s of m.shows){const i=old.shows.findIndex(x=>key(x.title)===key(s.title));if(i<0)old.shows.push(s);else for(const k in s)if(s[k]!=null)old.shows[i][k]=s[k]}
+ for(const l of m.links){const x=old.links.find(x=>x.url===l.url);if(x)x.price=l.price??x.price;else if(old.links.length<14)old.links.push(l)}
+ old.checked=m.checked;return true}
+
+// ---- hours, in the museum's own time zone
+const clock=tz=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:tz||undefined,weekday:'long',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{day:DAY.indexOf(p.weekday),date:p.year+'-'+p.month+'-'+p.day,t:p.hour+':'+p.minute}};
+const at=(m,add)=>{const c=clock(m.tz),d=D(c.date);d.setDate(d.getDate()+add);const ds=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());return(m.closed||[]).includes(ds)?null:m.hours?.[(c.day+add)%7]||null};
+const todayH=m=>m.hours?at(m,0):null;
+function status(m){if(!m.hours)return'Check opening times';const c=clock(m.tz),h=todayH(m);if(h){const[a,b]=h.split('-');if(c.t<a)return`Opens today ${a} to ${b}`;if(c.t<b)return`Open now until ${b}`}
+ for(let i=1;i<8;i++){const x=at(m,i);if(x)return(h?'Closed now':'Closed today')+`, opens ${i===1?'tomorrow':DAY[(c.day+i)%7]} ${x.split('-')[0]}`}return'Closed this week'}
+const hoursList=m=>m.hours?`<dl class="hrs">${m.hours.map((h,i)=>`<dt>${DAY[i]}</dt><dd>${h?h.replace('-',' to '):'Closed'}</dd>`).join('')}</dl>`:'';
+
+// ---- prices and ranking
+const money=(c,p)=>{if(p===0)return'Free';try{return new Intl.NumberFormat('en-GB',{style:'currency',currency:c||'GBP',currencyDisplay:'narrowSymbol',minimumFractionDigits:p%1?2:0,maximumFractionDigits:2}).format(p)}catch{return p+' '+(c||'')}};
+const gbp=m=>m.price==null?null:m.price===0?0:RATE[m.cur]?m.price/RATE[m.cur]:null,about=m=>m.price&&m.cur!=='GBP'&&gbp(m)!=null?'about £'+(gbp(m)<100?gbp(m).toFixed(gbp(m)%1?2:0):Math.round(gbp(m))):'';
+const deal=m=>m.deal&&!(m.deal.ends&&m.deal.ends<today())?m.deal:null,exh=m=>m.shows.filter(s=>!(s.to&&s.to<today())),exOn=m=>exh(m).filter(s=>!(s.from&&s.from>today()));
+const score=m=>{const n=m.n||0,r=m.rating?(m.rating*n+4.2*500)/(n+500):4.2;return r*20+(m.price===0?3:0)+(deal(m)||m.free?1.5:0)+(todayH(m)?1.5:0)+Math.min(exOn(m).length,3)*.5};
+const S={top:(a,b)=>score(b)-score(a),price:(a,b)=>(gbp(a)??1e9)-(gbp(b)??1e9)||score(b)-score(a),rate:(a,b)=>(b.rating||0)-(a.rating||0)||(b.n||0)-(a.n||0),end:(a,b)=>{const f=m=>exOn(m).map(s=>s.to).filter(Boolean).sort()[0]||'9';return f(a).localeCompare(f(b))},late:(a,b)=>(todayH(b)?.split('-')[1]||'').localeCompare(todayH(a)?.split('-')[1]||'')||score(b)-score(a),az:(a,b)=>a.title.localeCompare(b.title)};
+if(!S[sort])sort='top';
+const T={free:m=>m.price===0,open:todayH,art:m=>m.kind==='art',hist:m=>m.kind==='history',show:m=>exOn(m).length,deal:m=>deal(m)||m.free,four:m=>m.rating>=4.5,star:starred};
+const hay=m=>[m.title,m.city,m.country,m.review,m.kind,m.kind==='history'&&'artefacts artifacts',m.free,m.price===0&&'free',deal(m)&&'discount offer '+deal(m).text,...exh(m).map(s=>s.title)].join(' ').toLowerCase();
+const pick=()=>{const w=q.toLowerCase().split(/\s+/).filter(Boolean);return cur().items.filter(m=>(!town||m.city===town)&&[...on].every(k=>T[k](m))&&w.every(x=>hay(m).includes(x))).sort((a,b)=>(sort==='top'&&starred(b)-starred(a))||S[sort](a,b))};
+
+// ---- drawing
+const A=(u,h,c='')=>`<a ${c&&`class="${c}"`} href="${esc(u)}" target="_blank" rel="noopener">${h}</a>`;
+const find=(s,m)=>'https://www.google.com/search?q='+encodeURIComponent(s+' "'+m.title+'" '+(m.city||m.country)+' tickets');
+function card(m){
+ const k=id(m),d=deal(m),off=m.links.filter(l=>l.kind==='official'),oth=m.links.filter(l=>l.kind!=='official'),inC=cmp.includes(k),e=exh(m);
+ const row=l=>A(l.url,`<b>${esc(l.name)}</b><span>${l.price!=null?'from '+esc(money(m.cur,l.price)):l.kind==='official'?'official':l.kind==='guide'?'visitor guide':'see prices'}</span>`);
+ return `<article><div class="top"><div><h2>${esc(m.title)}</h2><p class="now">${esc(status(m))}</p><p class="meta">${esc([m.city,co===ALL?m.country:''].filter(Boolean).join(', '))}</p></div>
+<button class="star" data-star="${esc(k)}" aria-pressed="${starred(m)}" aria-label="Priority: ${esc(m.title)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="${starred(m)?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L12 16.900 6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></svg></button></div>
+<div class="nums"><div><b>${m.price==null?'–':esc(money(m.cur,m.price))}</b><span>${m.price==null?'entry price not found':m.priceNote?esc(m.priceNote):m.price===0?'general entry':'adult entry'}${about(m)?'<br>'+about(m):''}</span></div>${m.rating?`<div><b>${m.rating.toFixed(1)}</b><span>out of 5${m.n?'<br>'+Math.round(m.n).toLocaleString('en-GB')+' reviews':''}</span></div>`:''}</div>
+${d?(d.url?A(d.url,`<b>${esc(d.text)}</b><span>${esc(d.detail||'')}</span>`,'tag'):`<div class="tag"><b>${esc(d.text)}</b><span>${esc(d.detail||'')}</span></div>`):''}
+${m.review?`<p class="t">${esc(m.review)}</p>`:''}${m.free?`<p class="t"><b>Free times:</b> ${esc(m.free)}</p>`:''}${m.alert?`<p class="t"><b>${esc(m.alert)}</b></p>`:''}
+${e.length?`<h3>Exhibitions</h3><ul>${e.map(s=>`<li><span>${s.url?A(s.url,esc(s.title)):esc(s.title)}<small>${s.from&&s.from>today()?'From '+nice(s.from)+(s.to?' to '+nice(s.to):''):s.to?'Until '+nice(s.to)+(days(s.to)<=21?' (ends soon)':''):''}${s.note?'. '+esc(s.note):''}</small></span>${s.price!=null?`<b>${esc(money(m.cur,s.price))}</b>`:''}</li>`).join('')}</ul>`:''}
+<p class="src">${m.rating&&m.src?'Rating: '+(m.srcUrl?A(m.srcUrl,esc(m.src)):esc(m.src))+'. ':''}Checked ${nice(m.checked)}.</p>
+<div class="acts">${A(off[0]?.url||find('official site',m),off[0]?(m.price===0?'Visit ':'Tickets at ')+esc(off[0].name):'Find official site','book')}<button data-cmp="${esc(k)}" aria-pressed="${inC}">${inC?'Added':'Compare'}</button></div>
+<details data-k="${esc(k)}" ${open.has(k)?'open':''}><summary>Opening times and all sellers</summary>${hoursList(m)}<div class="sell"><h3>Tickets and guides</h3><p class="warn">${m.price===0?'General entry is free, so don’t pay another site for a basic ticket.':'Other sellers often add a fee or a tour. Check the official price first.'}</p>${[...off,...oth].map(row).join('')}${['GetYourGuide','Tiqets','Viator'].filter(n=>!m.links.some(l=>host(l.url).includes(n.toLowerCase()))).map(n=>A(find(n,m),`<b>${n}</b><span>search this museum</span>`)).join('')}</div>
+<button class="chk" data-chk="${esc(k)}" ${job||ready!=='yes'?'disabled':''}>Check this place again</button></details></article>`}
+function draw(){
+ const c=cur(),all=c.items,l=pick(),f=document.activeElement?.dataset,fk=f&&(f.star?`[data-star="${f.star}"]`:f.cmp?`[data-cmp="${f.cmp}"]`:null),can=ready==='yes'&&!job;
+ $('list').innerHTML=l.map(card).join('');if(fk)$('list').querySelector(fk)?.focus({preventScroll:true});
+ $('offers').innerHTML=c.offers.filter(o=>!(o.ends&&o.ends<today())).map(o=>{const h=`<b>${esc(o.text)}</b><span>${esc(o.detail||'')}</span>`;return o.url?A(o.url,h,'tag'):`<div class="tag">${h}</div>`}).join('');
+ $('count').textContent=all.length?`${l.length===all.length?all.length:l.length+' of '+all.length} ${all.length===1?'place':'places'} in ${co===ALL?'all saved countries':co}`:'';
+ const e=$('empty');e.hidden=!!l.length||(!!job&&!all.length);
+ if(!all.length)e.innerHTML=`<h2>Nothing loaded for ${esc(co)} yet</h2><p>Search the web for the main museums and galleries, with prices, opening times and exhibitions. It usually takes a few minutes.</p>${can?'<button data-go>Find museums</button>':''}`;
+ else if(!l.length)e.innerHTML=`<h2>Nothing matches</h2><p>${q?'No loaded place matches “'+esc(q)+'” with these filters.':'No places fit these filters.'}</p>${q&&can&&co!==ALL?'<button data-find>Search the web for it</button> ':''}<button data-clear>Clear filters</button>`;
+ const ts={};for(const m of all)if(m.city)ts[m.city]=(ts[m.city]||0)+1;if(town&&!ts[town])town='';
+ $('town').innerHTML='<option value="">All cities</option>'+Object.keys(ts).sort((a,b)=>ts[b]-ts[a]||a.localeCompare(b)).map(t=>`<option value="${esc(t)}" ${t===town?'selected':''}>${esc(t)} (${ts[t]})</option>`).join('');
+ const x=$('chips').scrollLeft;$('chips').innerHTML=CH.map(([k,n])=>`<button id="chip-${k}" data-chip="${k}" aria-pressed="${on.has(k)}">${n}</button>`).join('');$('chips').scrollLeft=x;
+ $('go').disabled=!can||co===ALL;$('go').textContent=job?'Searching…':'Refresh listings';
+ $('when').textContent=co===ALL?'Pick one country to refresh it.':c.at?`Last updated ${new Date(c.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${Date.now()-new Date(c.at)>6048e5?'. Refresh for current prices.':''}`:'';
+ tray();prog()}
+const byId=k=>names().flatMap(c=>one1(c).items).find(m=>id(m)===k);
+function tray(){$('tray').hidden=!cmp.length;$('trayT').textContent=cmp.length===1?'1 chosen. Add up to 3 more.':cmp.length+' chosen'+(cmp.length===4?' (maximum)':'');$('cmpGo').disabled=cmp.length<2}
+function compare(){const ms=cmp.map(byId).filter(Boolean),mn=a=>{a=a.filter(x=>x!=null);return a.length?Math.min(...a):null},lo=mn(ms.map(gbp)),hi=Math.max(...ms.map(m=>m.rating||0));
+ const R=(n,f,b=()=>0)=>`<tr><th scope="row">${n}</th>${ms.map(m=>`<td ${b(m)?'class="best"':''}>${f(m)||'–'}</td>`).join('')}</tr>`;
+ $('cmp').innerHTML=`<table><thead><tr><th scope="row"></th>${ms.map(m=>`<th scope="col">${esc(m.title)}</th>`).join('')}</tr></thead><tbody>${R('Entry',m=>m.price==null?'':esc(money(m.cur,m.price))+(about(m)?'<br>'+about(m):''),m=>gbp(m)!=null&&gbp(m)===lo)}${R('Good to know',m=>esc(m.priceNote||''))}${R('Rating',m=>m.rating?m.rating.toFixed(1)+' out of 5':'',m=>m.rating&&m.rating===hi)}${R('Where',m=>esc([m.city,m.country].filter(Boolean).join(', ')))}${R('Today',m=>esc(status(m)))}${R('Late nights',m=>m.hours?m.hours.map((h,i)=>h&&h.split('-')[1]>='20:00'?DAY[i].slice(0,3)+' to '+h.split('-')[1]:'').filter(Boolean).join('<br>'):'')}${R('Free times',m=>m.price===0?'Always free':esc(m.free||''))}${R('Offer',m=>esc(deal(m)?.text||''))}${R('Exhibitions',m=>exh(m).map(s=>esc(s.title)+(s.price!=null?', '+esc(money(m.cur,s.price)):'')).join('<br>'))}${R('Tickets',m=>{const o=m.links.find(l=>l.kind==='official');return A(o?.url||find('official site',m),'Official site')})}</tbody></table>`;$('dlg').showModal()}
+function prog(){const p=$('prog');p.hidden=!job&&!note;if(job)p.innerHTML=job.lanes.map(l=>`<p><b>${esc(l.name)}:</b> ${esc(l.msg)}</p>`).join('')+'<p>Places appear below as they are found.</p><button data-stop>Stop</button>';else if(note)p.innerHTML=`<p>${esc(note)}</p><button data-ok>Dismiss</button>`}
+function countries(){$('country').innerHTML=names().map(c=>`<option ${c===co?'selected':''}>${esc(c)}</option>`).join('')+`<option ${co===ALL?'selected':''}>${ALL}</option><option value="+">Another country…</option>`}
+let pt=0;function savePrefs(){pr={...pr,co,sort,stars};store.set('prefs',pr);clearTimeout(pt);pt=setTimeout(()=>put('prefs',pr),800)}
+const put=(k,v)=>db&&uid&&db.doc('data/users/'+uid+'/'+k).set(JSON.parse(JSON.stringify(v))).catch(()=>{});
+
+// ---- live search
+const SHAPE=c=>`Output ONLY JSON lines: one complete JSON object per line, no code fence, no commentary. One line per museum or gallery:
+{"title":"","city":"","kind":"art" or "history" or "science","price":standard adult general entry as a number (0 if free),"cur":"ISO currency code such as GBP","priceNote":"short note on who pays less","hours":["10:00-17:00", ... exactly 7 entries Monday to Sunday, null when closed],"closed":["YYYY-MM-DD closure dates in the next 3 months"],"tz":"IANA time zone","free":"free entry days or times","rating":visitor rating out of 5,"n":number of reviews,"src":"rating site","srcUrl":"https://...","review":"two plain sentences: what visitors praise and complain about","alert":"important closure if any","deal":{"text":"discount or cheaper ticket","detail":"conditions","ends":"YYYY-MM-DD","url":"https://..."},"shows":[{"title":"exhibition","from":"YYYY-MM-DD","to":"YYYY-MM-DD","price":number,"url":"https://...","note":"short"}],"links":[{"name":"","url":"https://...","kind":"official" or "seller","price":number}]}
+Rules: use null for anything you did not find; never guess a price, time, rating or date. Use only URLs that appeared in your search results. Prefer the museum's own site. Today is ${today()}. Country: ${c}.`;
+const ERR={not_granted:'Claude was not allowed to search, so listings stay as they were. Reload the page to be asked again.',rate_limited:'Your Claude limit was reached. Try again later.',session_expired:'Please sign in to Claude again.',web_search_unavailable:'Web search is not available on this account.',sampling_disabled:'Claude is not available on this account.',cancelled:'Stopped.'};
+async function search(lanes,country=co){
+ if(job||!sample||country===ALL)return;const c=one1(country),ctl=new AbortController(),j=job={ctl,lanes:lanes.map(l=>({...l,msg:'searching the web…',got:0}))};note='';draw();let bad='',t=0;
+ const later=()=>{if(!t)t=setTimeout(()=>{t=0;draw()},600)};
+ await Promise.all(j.lanes.map(async l=>{let done=0;
+  const eat=(text,end)=>{const ls=text.slice(done).split('\n'),last=end?'':ls.pop();done=text.length-last.length;for(const x of ls){const a=x.indexOf('{'),b=x.lastIndexOf('}');if(a<0||b<a)continue;let o;try{o=JSON.parse(x.slice(a,b+1))}catch{continue}if(o.offer){const f=offer({...o,text:o.offer});if(f){const i=c.offers.findIndex(y=>key(y.text)===key(f.text)||f.url&&y.url===f.url);i<0?c.offers.push(f):c.offers[i]=f}}else if(merge(c,o,country))l.got++;l.msg=l.got+' found so far…'}later()};
+  try{const r=await sample(l.ask+'\n\n'+SHAPE(country),{webSearch:true,cache:false,signal:ctl.signal,onText:({text})=>eat(text)});eat(r.text,true);l.msg=l.got+' found'}
+  catch(e){if(e?.text)eat(e.text,true);bad=e?.code||'x';l.msg=ERR[bad]||'the search failed'}later()}));
+ clearTimeout(t);const got=j.lanes.reduce((a,l)=>a+l.got,0);
+ if(got){if(lanes.length>1||!c.at)c.at=new Date().toISOString();store.set(ck(country),c);put(ck(country),c)}
+ job=null;note=bad?(ERR[bad]||'Part of the search failed.')+(got?` ${got} results were still saved.`:' Nothing was changed.'):got?`Done. ${got} results checked.`:'The search came back empty. Nothing was changed.';draw()}
+const refresh=()=>{const known=one1(co).items.map(m=>m.title).slice(0,40).join('; ');search([
+ {name:'Art galleries',ask:`Search the web for the main art museums and galleries in ${co}, across several cities. List up to 12 with current entry price, opening hours and rating.`},
+ {name:'Museums and artefacts',ask:`Search the web for the main history, archaeology, national and science museums in ${co}, across several cities. List up to 12 with current entry price, opening hours and rating.`},
+ {name:'Exhibitions and offers',ask:`Search the web for major current and upcoming exhibitions at museums in ${co}, and for discounts, passes and free entry days. ${known?'Places already known, update these first: '+known+'. ':''}List up to 12 places. Also, for each pass or offer that covers many museums, output one line {"offer":"name and saving","detail":"conditions and price","ends":"YYYY-MM-DD","url":"https://..."}.`}])};
+const one=(t,c)=>search([{name:t,ask:`Search the web for the museum or gallery "${t}" in ${c}: official site, entry prices, opening hours, closures, current exhibitions, discounts, other ticket sellers with prices, and visitor rating. If it names an exhibition or artist, output the places showing it. Output nothing if there is no match.`}],c);
+
+// ---- events
+$('go').onclick=refresh;
+$('country').onchange=e=>{if(e.target.value==='+'){$('cForm').hidden=false;$('cName').focus();countries()}else setC(e.target.value)};
+function setC(c){if(job)job.ctl.abort();co=c;town='';note='';open.clear();$('cForm').hidden=true;countries();savePrefs();draw();pull(c)}
+$('cForm').onsubmit=e=>{e.preventDefault();const v=$('cName').value.trim().replace(/["\n{}]/g,'');if(!v)return;const hit=names().find(x=>x.toLowerCase()===v.toLowerCase());if(!hit)pr.more=[...(pr.more||[]),v];$('cName').value='';setC(hit||v)};
+$('q').oninput=e=>{q=e.target.value.trim();draw()};$('town').onchange=e=>{town=e.target.value;draw()};$('sort').onchange=e=>{sort=e.target.value;savePrefs();draw()};
+$('cmpGo').onclick=compare;$('cmpX').onclick=()=>{cmp=[];draw()};$('dlgX').onclick=()=>$('dlg').close();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.chip){on.has(d.chip)?on.delete(d.chip):on.add(d.chip);if(d.chip==='art')on.delete('hist');if(d.chip==='hist')on.delete('art');draw();$('chip-'+d.chip).focus({preventScroll:true})}
+ if(d.star){stars[d.star]={v:!stars[d.star]?.v,t:Date.now()};savePrefs();draw()}
+ if(d.cmp){if(cmp.includes(d.cmp))cmp=cmp.filter(x=>x!==d.cmp);else if(cmp.length<4)cmp.push(d.cmp);draw()}
+ if(d.chk){const m=byId(d.chk);if(m){scrollTo(0,0);one(m.title,m.country)}}
+ if('go' in d)refresh();if('find' in d)one(q.replace(/["\n]/g,''),co);if('clear' in d){on.clear();town='';q=$('q').value='';draw()}
+ if('stop' in d)job?.ctl.abort();if('ok' in d){note='';prog()}});
+$('list').addEventListener('toggle',e=>{const k=e.target.dataset.k;if(k)e.target.open?open.add(k):open.delete(k)},true);
+
+// ---- saved copies that follow the person between devices
+async function pull(c){if(!db||!uid)return;for(const n of c===ALL?names():[c])try{const s=await db.doc('data/users/'+uid+'/'+ck(n)).get();if(s.exists&&!job){const v=structuredClone(s.data());if(v.at&&v.at>(one1(n).at||'')){data[n]=v;store.set(ck(n),v);draw()}}}catch{}}
+function boot(h){if(h?.q)q=$('q').value=h.q;if(h?.on)on=new Set(h.on);if(h?.town)town=h.town;if(h?.cmp)cmp=h.cmp;countries();$('sort').value=sort;draw()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({q,town,cmp,on:[...on]}));hot?.ready?hot.ready(boot):boot(hot?.data);
+(async()=>{const s=await window.claude?.use?.('sample').catch(()=>null),l=s&&await s.limits().catch(()=>null);sample=s;ready=l?.webSearch?'yes':'no';
+ if(ready==='no')note='Live refresh needs the Claude app or claude.ai with web search on. The saved listings below still work.';draw()})();
+(async()=>{const[d,u]=await Promise.all(['db','user'].map(n=>window.claude?.use?.(n).catch(()=>null)));if(!d||!u)return;const i=await u.id().catch(()=>null);if(!i)return;
+ uid=i;try{const s=await d.doc('data/users/'+i+'/prefs').get();if(s.exists){const v=s.data();for(const[k,x]of Object.entries(v.stars||{}))if(!stars[k]||x.t>stars[k].t)stars[k]={...x};pr.more=[...new Set([...(pr.more||[]),...(v.more||[])])];if(!store.get('prefs')){co=v.co||co;sort=v.sort||sort}}db=d;countries();$('sort').value=sort;draw();pull(co)}catch{}})();
+}
+</script></body></html>
