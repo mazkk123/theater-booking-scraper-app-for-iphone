@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Front row museums</title>
-<meta name="claude:search" content="A phone-sized finder for museums and art galleries by country. It lists each place with entry price, today's opening times, visitor rating, current exhibitions, offers and links to official and other ticket sellers. Pick up to four to compare side by side, filter by city, free entry or open today, and refresh to search the web. Ultramarine gallery wall header with gilt-framed pictures. Also: museum price comparison, exhibition guide.">
+<meta name="claude:search" content="A phone-sized finder for museums and art galleries by country. Each place has a photo, entry price, opening times, rating, exhibitions, offers and ticket links. Choose an artist or civilisation to see pictures, videos and where to find the work, keep a shortlist, compare up to four side by side, and refresh to search the web. Ultramarine gallery wall header with gilt-framed pictures. Also: museum price comparison, exhibition guide.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600;700&display=swap">
 <style>
@@ -59,6 +59,26 @@ dialog{border:0;padding:0;margin:auto;width:min(100vw,1000px);max-width:100vw;ma
 .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px}.dh h2{font-size:28px}
 .scroll{overflow-x:auto;padding:0 0 16px}table{border-collapse:collapse;font-size:15px;min-width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line);min-width:150px}
 th[scope=row]{position:sticky;left:0;background:var(--panel);min-width:92px;width:92px;font-weight:600}td.best{background:var(--tag);color:var(--tagink);font-weight:700}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel);border-radius:14px;padding:4px;margin-top:16px}
+.views button{border:0;background:none;font-weight:600;border-radius:11px}.views [aria-pressed=true]{background:#1f3fc4;color:#fff}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}#q{margin:0;width:100%}#fOpen{font-weight:600}
+#pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#pills:empty{display:none}#pills button{font-size:15px;background:var(--panel);border:0;padding:0 12px}
+#cats{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:16px 2px 6px;scrollbar-width:none}
+#cats button{flex:none;width:128px;height:96px;padding:0;border:0;border-radius:12px;overflow:hidden;position:relative;scroll-snap-align:start;background:#1f3fc4;color:#fff;text-align:left}
+#cats img,.shot img,.tile img,.mini img{width:100%;height:100%;object-fit:cover;display:block}
+#cats span{position:absolute;inset:auto 0 0;padding:22px 10px 7px;color:#fff;font-weight:700;font-size:15px;line-height:1.15;background:linear-gradient(#0000,#000c 55%)}#cats button:not(:has(img)) span{background:none;color:inherit}
+#cats [aria-pressed=true]{outline:3px solid var(--act);outline-offset:-3px}
+#media{margin-top:12px}#media h2{font-size:28px}#media p{margin:6px 0 0;color:var(--soft)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 6px}
+.tile{flex:none;width:min(62vw,230px);scroll-snap-align:start;color:inherit;text-decoration:none}.tile>div{height:190px;border-radius:12px;overflow:hidden;position:relative;background:var(--panel)}.tile b{display:block;margin-top:6px;line-height:1.25}.tile small{color:var(--soft);font-size:14px}
+.play{position:absolute;left:10px;bottom:10px;background:#000c;color:#fff;border-radius:22px;padding:0 14px 0 11px;min-height:44px;display:flex;align-items:center;gap:7px;font-weight:600;font-size:15px;text-decoration:none}.play:before{content:"";border:solid #0000;border-width:7px 0 7px 11px;border-left-color:#fff}
+.shot{position:relative;height:210px;border-radius:14px;overflow:hidden;background:var(--panel);margin:0 0 12px}.shot.no{height:112px;background:#1f3fc4;color:#fff}.shot.no i{position:absolute;right:14px;top:0;font:400 92px/112px Gloock,serif;opacity:.32}
+.shot .star{position:absolute;right:10px;top:10px;background:var(--bg);color:var(--ink);border:0}.cap{font-size:14px;color:var(--soft);margin:-6px 0 10px}
+.mini{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.mini>div:first-child{height:92px;border-radius:10px;overflow:hidden;background:#1f3fc4;color:#fff;display:grid;place-items:center;font:400 40px Gloock,serif}.mini h2{font-size:20px}.mini p{margin:4px 0 0;font-size:15px}.mini .go{display:flex;gap:10px;margin-top:10px}.mini .book{flex:1;min-height:44px}
+#sum{background:var(--panel);border-radius:14px;padding:14px 16px;margin-top:16px}#sum b{font-size:20px;display:block}
+#fil{border:0;padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px));margin:auto auto 0;width:min(100vw,560px);max-width:100vw;max-height:88dvh;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink)}#fil::backdrop{background:#0009}
+#fil h2{font-size:26px}#fil label{display:block;font-weight:600;margin:14px 0 6px}#fil select{width:100%}#fil #chips{flex-wrap:wrap;overflow:visible;margin-top:16px}.end{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:20px}#fDone{background:#1f3fc4;color:#fff;border:0;font-weight:700}
+.cred{font-size:14px}.cred li{padding:6px 0;display:block;border-bottom:1px solid var(--line)}.cred ul{list-style:none;padding:0;margin:0}
 </style></head><body>
 <header><div class="in"><h1>Front row museums</h1>
 <div class="bar"><select id="country" aria-label="Country"></select><button id="go">Refresh listings</button></div>
@@ -74,13 +94,15 @@ th[scope=row]{position:sticky;left:0;background:var(--panel);min-width:92px;widt
 <path fill="#16294f" d="M581 25h78v62h-78z"/><circle cx="640" cy="40" r="8" fill="#ffe58a"/><path fill="none" stroke="#6f93e8" stroke-width="3" d="M584 50q14-14 26 0t26 0 22-2M584 60q14-10 26 0t26 0 22 0"/><path fill="#0c1730" d="M592 87q-3-32 7-50 9 18 6 50zM581 78h78v9h-78z"/>
 <path fill="#cfe0d8" d="M715 13h58v82h-58z"/><path fill="#6b8f7f" d="M715 80h58v15h-58z"/><path fill="#fff" d="M732 60h24l-4 24h-16z"/><path stroke="#35604c" stroke-width="3" fill="none" d="M744 60V38M744 52l-11-14M744 50l12-16"/><circle cx="744" cy="33" r="9" fill="#ff6a45"/><circle cx="731" cy="36" r="7" fill="#f2c230"/><circle cx="757" cy="33" r="7" fill="#f7a3b5"/>
 <path fill="#f3e2c4" d="M829 29h48v56h-48z"/><path fill="#a8471f" d="M838 85V58l15-14 15 14v27z"/><path fill="#5c240d" d="M849 85V68h8v17z"/></svg></header>
-<div class="in"><input id="q" type="search" placeholder="Search museum, city, artist or exhibition" aria-label="Search"></div>
-<div id="tools"><div class="in"><div class="row"><select id="town" aria-label="City"></select><select id="sort" aria-label="Sort by"><option value="top">Top picks</option><option value="price">Lowest entry price</option><option value="rate">Highest rated</option><option value="end">Exhibitions ending soon</option><option value="late">Open latest today</option><option value="az">A to Z</option></select></div><div id="chips"></div></div></div>
-<main class="in"><div id="prog" role="status" hidden></div><div id="offers"></div><p id="count"></p><div id="list"></div><div id="empty"></div>
-<div class="foot"><p>Top picks weigh the visitor rating, how many reviews sit behind it, entry price, offers and whether it is open today. Places you star always come first.</p>
-<p>Pound figures for other currencies are approximate, using rates from 28 December 2026. Refresh asks Claude to search the web and uses your Claude allowance. Holiday closures and prices change, so check the official site before you travel.</p></div></main>
+<div class="in"><div class="views"><button id="vB">Browse</button><button id="vS">Shortlist</button></div></div>
+<div id="tools"><div class="in"><div class="find"><input id="q" type="search" placeholder="Search museum or artist" aria-label="Search"><button id="fOpen">Filters</button></div><div id="pills"></div></div></div>
+<dialog id="fil" aria-labelledby="filT"><h2 id="filT">Filters</h2><label for="town">City</label><select id="town"></select><label for="sort">Sort by</label><select id="sort" aria-label="Sort by"><option value="top">Top picks</option><option value="price">Lowest entry price</option><option value="rate">Highest rated</option><option value="end">Exhibitions ending soon</option><option value="late">Open latest today</option><option value="az">A to Z</option></select><div id="chips"></div><div class="end"><button id="fClear">Clear</button><button id="fDone">Show</button></div></dialog>
+<main class="in"><div id="cats"></div><div id="short" hidden></div><div id="prog" role="status" hidden></div><div id="offers"></div><div id="media"></div><p id="count"></p><div id="list"></div><div id="empty"></div>
+<div class="foot"><p>Top picks weigh the visitor rating, how many reviews sit behind it, entry price, offers and whether it is open today. Places on your shortlist always come first.</p>
+<p>Pound figures for other currencies are approximate, using rates from 28 December 2026. Refresh asks Claude to search the web and uses your Claude allowance. Holiday closures and prices change, so check the official site before you travel.</p><details><summary>Photo credits</summary><div class="cred" id="creds"></div><p>Photos come from Wikimedia Commons and are resized and cropped here. They may show an earlier event or production.</p></details></div></main>
 <div id="tray" hidden><span id="trayT"></span><button id="cmpGo">Compare</button><button id="cmpX">Clear</button></div>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><h2 id="dlgT">Side by side</h2><button id="dlgX">Close</button></div><div class="scroll" id="cmp"></div></dialog>
+<script src="media.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -135,7 +157,7 @@ for(const[c,v]of Object.entries(seed)){v.at='2026-12-28T17:05:43Z';v.offers??=[]
 
 // ---- state
 const ALL='All countries',CO=[...Object.keys(seed),'Ireland','Japan','Austria','Turkey'];
-const CH=[['free','Free entry'],['open','Open today'],['art','Art'],['hist','History and artefacts'],['show','Exhibitions on'],['deal','Offers and free times'],['four','Rated 4.5 and up'],['star','My priorities']];
+const CH=[['free','Free entry'],['open','Open today'],['art','Art'],['hist','History and artefacts'],['show','Exhibitions on'],['deal','Offers and free times'],['four','Rated 4.5 and up']];
 const store={get:k=>{try{return JSON.parse(localStorage.getItem('mus-'+k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem('mus-'+k,JSON.stringify(v))}catch{}}};
 let pr=store.get('prefs')||{},co=pr.co||'United Kingdom',sort=pr.sort||'top',stars=pr.stars||{},town='',q='',on=new Set(),open=new Set(),cmp=[],data={},job=null,sample=null,ready='wait',db=null,uid=null,note='';
 const ck=c=>'country-'+c.toLowerCase().replace(/[^a-z0-9]+/g,'-');
@@ -154,13 +176,13 @@ const zone=t=>{try{new Intl.DateTimeFormat('en',{timeZone:t});return typeof t===
 const offer=d=>d&&str(d.text,120)?{text:str(d.text,120),detail:str(d.detail,220),ends:date(d.ends),url:url(d.url)}:null;
 function clean(o){
  const title=str(o.title,120);if(!title)return null;const code=/^[A-Z]{3}$/.test(o.cur)?o.cur:null;
- return{title,city:str(o.city,60),kind:['art','history','science'].includes(o.kind)?o.kind:'art',price:code?num(o.price,0,1e6):o.price===0?0:null,priceNote:str(o.priceNote,80),cur:code,hours:Array.isArray(o.hours)&&o.hours.length===7&&o.hours.some(span)?o.hours.map(span):null,closed:Array.isArray(o.closed)?o.closed.filter(date).slice(0,30):null,tz:zone(o.tz),free:str(o.free,200),rating:num(o.rating,.5,5),n:num(o.n,1,1e7),src:str(o.src,60),srcUrl:url(o.srcUrl),review:str(o.review,400),alert:str(o.alert,240),deal:offer(o.deal),
+ return{title,city:str(o.city,60),kind:['art','history','science'].includes(o.kind)?o.kind:'art',price:code?num(o.price,0,1e6):o.price===0?0:null,priceNote:str(o.priceNote,80),cur:code,hours:Array.isArray(o.hours)&&o.hours.length===7&&o.hours.some(span)?o.hours.map(span):null,closed:Array.isArray(o.closed)?o.closed.filter(date).slice(0,30):null,tz:zone(o.tz),free:str(o.free,200),rating:num(o.rating,.5,5),n:num(o.n,1,1e7),src:str(o.src,60),srcUrl:url(o.srcUrl),review:str(o.review,400),video:url(o.video),artists:Array.isArray(o.artists)?o.artists.map(a=>str(a,60)).filter(Boolean).slice(0,15):null,alert:str(o.alert,240),deal:offer(o.deal),
  shows:Array.isArray(o.shows)?o.shows.map(x=>x&&str(x.title,140)?{title:str(x.title,140),from:date(x.from),to:date(x.to),price:num(x.price,0,1e6),url:url(x.url),note:str(x.note,200)}:null).filter(Boolean).slice(0,8):[],
  links:(Array.isArray(o.links)?o.links:[]).map(l=>{const u=url(l?.url);return u&&{name:str(l.name,50)||host(u),url:u,kind:AG.test(host(u))?'seller':l.kind==='official'?'official':l.kind==='seller'?'seller':'guide',price:num(l.price,0,1e6)}}).filter(Boolean).slice(0,10),checked:today()}}
 function merge(c,o,country){
  const m=clean(o);if(!m)return false;m.country=country;const old=c.items.find(x=>key(x.title)===key(m.title)||key(x.title).replace(/museum|gallery|galleries/g,'')===key(m.title).replace(/museum|gallery|galleries/g,'')&&key(x.city)===key(m.city));
  if(!old){c.items.push(m);return true}
- for(const k of['city','priceNote','hours','closed','tz','free','review'])if(m[k]!=null)old[k]=m[k];
+ for(const k of['city','priceNote','hours','closed','tz','free','review','video','artists'])if(m[k]!=null)old[k]=m[k];
  if(m.price!=null){old.price=m.price;if(m.cur)old.cur=m.cur}if(m.rating){old.rating=m.rating;old.n=m.n;old.src=m.src;old.srcUrl=m.srcUrl}
  if(m.deal)old.deal=m.deal;if(m.alert)old.alert=m.alert;
  for(const s of m.shows){const i=old.shows.findIndex(x=>key(x.title)===key(s.title));if(i<0)old.shows.push(s);else for(const k in s)if(s[k]!=null)old.shows[i][k]=s[k]}
@@ -183,8 +205,8 @@ const score=m=>{const n=m.n||0,r=m.rating?(m.rating*n+4.2*500)/(n+500):4.2;retur
 const S={top:(a,b)=>score(b)-score(a),price:(a,b)=>(gbp(a)??1e9)-(gbp(b)??1e9)||score(b)-score(a),rate:(a,b)=>(b.rating||0)-(a.rating||0)||(b.n||0)-(a.n||0),end:(a,b)=>{const f=m=>exOn(m).map(s=>s.to).filter(Boolean).sort()[0]||'9';return f(a).localeCompare(f(b))},late:(a,b)=>(todayH(b)?.split('-')[1]||'').localeCompare(todayH(a)?.split('-')[1]||'')||score(b)-score(a),az:(a,b)=>a.title.localeCompare(b.title)};
 if(!S[sort])sort='top';
 const T={free:m=>m.price===0,open:todayH,art:m=>m.kind==='art',hist:m=>m.kind==='history',show:m=>exOn(m).length,deal:m=>deal(m)||m.free,four:m=>m.rating>=4.5,star:starred};
-const hay=m=>[m.title,m.city,m.country,m.review,m.kind,m.kind==='history'&&'artefacts artifacts',m.free,m.price===0&&'free',deal(m)&&'discount offer '+deal(m).text,...exh(m).map(s=>s.title)].join(' ').toLowerCase();
-const pick=()=>{const w=q.toLowerCase().split(/\s+/).filter(Boolean);return cur().items.filter(m=>(!town||m.city===town)&&[...on].every(k=>T[k](m))&&w.every(x=>hay(m).includes(x))).sort((a,b)=>(sort==='top'&&starred(b)-starred(a))||S[sort](a,b))};
+const hay=m=>[m.title,m.city,m.country,m.review,m.kind,m.kind==='history'&&'artefacts artifacts',...MEDIA.artists.filter(a=>HAS(m,a.k)).map(a=>a.n),m.free,m.price===0&&'free',deal(m)&&'discount offer '+deal(m).text,...exh(m).map(s=>s.title)].join(' ').toLowerCase();
+const pick=()=>{const w=q.toLowerCase().split(/\s+/).filter(Boolean);return cur().items.filter(m=>(!town||m.city===town)&&(!cat||HAS(m,cat))&&[...on].every(k=>T[k](m))&&w.every(x=>hay(m).includes(x))).sort((a,b)=>(sort==='top'&&starred(b)-starred(a))||S[sort](a,b))};
 
 // ---- drawing
 const A=(u,h,c='')=>`<a ${c&&`class="${c}"`} href="${esc(u)}" target="_blank" rel="noopener">${h}</a>`;
@@ -192,15 +214,15 @@ const find=(s,m)=>'https://www.google.com/search?q='+encodeURIComponent(s+' "'+m
 function card(m){
  const k=id(m),d=deal(m),off=m.links.filter(l=>l.kind==='official'),oth=m.links.filter(l=>l.kind!=='official'),inC=cmp.includes(k),e=exh(m);
  const row=l=>A(l.url,`<b>${esc(l.name)}</b><span>${l.price!=null?'from '+esc(money(m.cur,l.price)):l.kind==='official'?'official':l.kind==='guide'?'visitor guide':'see prices'}</span>`);
- return `<article><div class="top"><div><h2>${esc(m.title)}</h2><p class="now">${esc(status(m))}</p><p class="meta">${esc([m.city,co===ALL?m.country:''].filter(Boolean).join(', '))}</p></div>
-<button class="star" data-star="${esc(k)}" aria-pressed="${starred(m)}" aria-label="Priority: ${esc(m.title)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="${starred(m)?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L12 16.900 6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></svg></button></div>
+ return `<article>${shot(m,k)}<div><h2>${esc(m.title)}</h2><p class="now">${esc(status(m))}</p><p class="meta">${esc([m.city,co===ALL?m.country:''].filter(Boolean).join(', '))}</p></div>
 <div class="nums"><div><b>${m.price==null?'–':esc(money(m.cur,m.price))}</b><span>${m.price==null?'entry price not found':m.priceNote?esc(m.priceNote):m.price===0?'general entry':'adult entry'}${about(m)?'<br>'+about(m):''}</span></div>${m.rating?`<div><b>${m.rating.toFixed(1)}</b><span>out of 5${m.n?'<br>'+Math.round(m.n).toLocaleString('en-GB')+' reviews':''}</span></div>`:''}</div>
 ${d?(d.url?A(d.url,`<b>${esc(d.text)}</b><span>${esc(d.detail||'')}</span>`,'tag'):`<div class="tag"><b>${esc(d.text)}</b><span>${esc(d.detail||'')}</span></div>`):''}
 ${m.review?`<p class="t">${esc(m.review)}</p>`:''}${m.free?`<p class="t"><b>Free times:</b> ${esc(m.free)}</p>`:''}${m.alert?`<p class="t"><b>${esc(m.alert)}</b></p>`:''}
-${e.length?`<h3>Exhibitions</h3><ul>${e.map(s=>`<li><span>${s.url?A(s.url,esc(s.title)):esc(s.title)}<small>${s.from&&s.from>today()?'From '+nice(s.from)+(s.to?' to '+nice(s.to):''):s.to?'Until '+nice(s.to)+(days(s.to)<=21?' (ends soon)':''):''}${s.note?'. '+esc(s.note):''}</small></span>${s.price!=null?`<b>${esc(money(m.cur,s.price))}</b>`:''}</li>`).join('')}</ul>`:''}
-<p class="src">${m.rating&&m.src?'Rating: '+(m.srcUrl?A(m.srcUrl,esc(m.src)):esc(m.src))+'. ':''}Checked ${nice(m.checked)}.</p>
+${exOn(m).length?`<p class="t"><b>On now:</b> ${exOn(m).slice(0,3).map(x=>esc(x.title)+(x.price!=null?' ('+esc(money(m.cur,x.price))+')':'')).join(', ')}${exOn(m).length>3?' and more':''}.</p>`:''}
+
 <div class="acts">${A(off[0]?.url||find('official site',m),off[0]?(m.price===0?'Visit ':'Tickets at ')+esc(off[0].name):'Find official site','book')}<button data-cmp="${esc(k)}" aria-pressed="${inC}">${inC?'Added':'Compare'}</button></div>
-<details data-k="${esc(k)}" ${open.has(k)?'open':''}><summary>Opening times and all sellers</summary>${hoursList(m)}<div class="sell"><h3>Tickets and guides</h3><p class="warn">${m.price===0?'General entry is free, so don’t pay another site for a basic ticket.':'Other sellers often add a fee or a tour. Check the official price first.'}</p>${[...off,...oth].map(row).join('')}${['GetYourGuide','Tiqets','Viator'].filter(n=>!m.links.some(l=>host(l.url).includes(n.toLowerCase()))).map(n=>A(find(n,m),`<b>${n}</b><span>search this museum</span>`)).join('')}</div>
+<details data-k="${esc(k)}" ${open.has(k)?'open':''}><summary>Exhibitions, times and sellers</summary>${e.length?`<h3>Exhibitions</h3><ul>${e.map(s=>`<li><span>${s.url?A(s.url,esc(s.title)):esc(s.title)}<small>${s.from&&s.from>today()?'From '+nice(s.from)+(s.to?' to '+nice(s.to):''):s.to?'Until '+nice(s.to)+(days(s.to)<=21?' (ends soon)':''):''}${s.note?'. '+esc(s.note):''}</small></span>${s.price!=null?`<b>${esc(money(m.cur,s.price))}</b>`:''}</li>`).join('')}</ul>`:''}${m.hours?'<h3>Opening times</h3>':''}${hoursList(m)}<div class="sell"><h3>Tickets and guides</h3><p class="warn">${m.price===0?'General entry is free, so don’t pay another site for a basic ticket.':'Other sellers often add a fee or a tour. Check the official price first.'}</p>${[...off,...oth].map(row).join('')}${['GetYourGuide','Tiqets','Viator'].filter(n=>!m.links.some(l=>host(l.url).includes(n.toLowerCase()))).map(n=>A(find(n,m),`<b>${n}</b><span>search this museum</span>`)).join('')}</div>
+<p class="src">${m.rating&&m.src?'Rating: '+(m.srcUrl?A(m.srcUrl,esc(m.src)):esc(m.src))+'. ':''}Checked ${nice(m.checked)}.</p>
 <button class="chk" data-chk="${esc(k)}" ${job||ready!=='yes'?'disabled':''}>Check this place again</button></details></article>`}
 function draw(){
  const c=cur(),all=c.items,l=pick(),f=document.activeElement?.dataset,fk=f&&(f.star?`[data-star="${f.star}"]`:f.cmp?`[data-cmp="${f.cmp}"]`:null),can=ready==='yes'&&!job;
@@ -215,7 +237,7 @@ function draw(){
  const x=$('chips').scrollLeft;$('chips').innerHTML=CH.map(([k,n])=>`<button id="chip-${k}" data-chip="${k}" aria-pressed="${on.has(k)}">${n}</button>`).join('');$('chips').scrollLeft=x;
  $('go').disabled=!can||co===ALL;$('go').textContent=job?'Searching…':'Refresh listings';
  $('when').textContent=co===ALL?'Pick one country to refresh it.':c.at?`Last updated ${new Date(c.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${Date.now()-new Date(c.at)>6048e5?'. Refresh for current prices.':''}`:'';
- tray();prog()}
+ tray();prog();extras(all,l)}
 const byId=k=>names().flatMap(c=>one1(c).items).find(m=>id(m)===k);
 function tray(){$('tray').hidden=!cmp.length;$('trayT').textContent=cmp.length===1?'1 chosen. Add up to 3 more.':cmp.length+' chosen'+(cmp.length===4?' (maximum)':'');$('cmpGo').disabled=cmp.length<2}
 function compare(){const ms=cmp.map(byId).filter(Boolean),mn=a=>{a=a.filter(x=>x!=null);return a.length?Math.min(...a):null},lo=mn(ms.map(gbp)),hi=Math.max(...ms.map(m=>m.rating||0));
@@ -226,9 +248,46 @@ function countries(){$('country').innerHTML=names().map(c=>`<option ${c===co?'se
 let pt=0;function savePrefs(){pr={...pr,co,sort,stars};store.set('prefs',pr);clearTimeout(pt);pt=setTimeout(()=>put('prefs',pr),800)}
 const put=(k,v)=>db&&uid&&db.doc('data/users/'+uid+'/'+k).set(JSON.parse(JSON.stringify(v))).catch(()=>{});
 
+const VQ=()=>' museum tour',ALLN='All places',SUBT=m=>m.city;
+const HAS=(m,k)=>{const a=MEDIA.artists.find(a=>a.k===k);return!!a&&(a.at.includes(key(m.title))||new RegExp(a.re,'i').test([...(m.artists||[]),...exh(m).map(s=>s.title)].join(' ')))};
+const CATS=all=>MEDIA.artists.map(a=>({...a,p:MEDIA.pics[a.pic],c:all.filter(m=>HAS(m,a.k)).length})).filter(a=>a.c);
+const MEDIAROW=(C,l)=>`<h2>${esc(C.n)}</h2><p>${esc(C.about)} Pieces move and go on loan, so check before a special trip.</p><div class="strip"><a class="tile" href="${esc(C.vid||'https://www.youtube.com/results?search_query='+encodeURIComponent(C.n+' art explained'))}" target="_blank" rel="noopener"><div>${C.p?img(C.p):''}<span class="play">${C.vid?'Watch':'Find videos'}</span></div><b>${esc(C.p?.cap||C.n)}</b><small>Opens in YouTube</small></a>${l.map(tile).join('')}</div>${co!==ALL?'<button data-all>See this in every country</button>':''}`;
+const saved=()=>names().flatMap(c=>one1(c).items).map(m=>({m,k:id(m)})).filter(x=>stars[x.k]?.v).sort((a,b)=>a.m.country.localeCompare(b.m.country)||a.m.city.localeCompare(b.m.city));
+const SUM=l=>{let t=0,no=0,fr=0;for(const{m}of l){const p=gbp(m);p==null?no++:p?t+=p:fr++}return `<div id="sum"><b>${l.length} on your shortlist</b>${t?`About £${Math.round(t)} for one adult entry to each`:fr?'Entry is free':'No prices found yet'}${t&&fr?`, with ${fr} free`:''}${no&&(t||fr)?`, plus ${no} with no price yet`:''}.${l.length>1?`<br><button data-cmpall style="margin-top:10px">Compare ${l.length>4?'first 4 ':''}side by side</button>`:''}</div>`};
+const MINI=({m,k})=>{const o=m.links.find(l=>l.kind==='official');return mini(m,k,esc(status(m))+'<br>'+esc([m.city,m.country].filter(Boolean).join(', ')),m.price==null?'No price yet':esc(money(m.cur,m.price))+(about(m)?', '+about(m):''),A(o?.url||find('official site',m),m.price===0?'Visit':'Tickets','book'))};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('all' in b.dataset){const k=cat;setC(ALL);cat=k;draw()}if('cmpall' in b.dataset){cmp=saved().slice(0,4).map(x=>x.k);draw();compare()}});
+
+// ---- pictures, videos, categories and the shortlist
+const PIC=t=>MEDIA.pics[MEDIA.items[key(t)]],img=(p,big)=>`<img src="img/${p.f}.jpg" alt="${esc(p.cap)}" ${big?'loading="lazy"':''} style="object-position:${p.pos||'50% 25%'}">`;
+const yt=u=>u&&/(^|\.)(youtube\.com|youtu\.be)$/.test(host(u))?u:null;
+const vid=s=>{const v=yt(url(s.video))||MEDIA.vids[key(s.title)];return v?{url:v,t:'Watch'}:{url:'https://www.youtube.com/results?search_query='+encodeURIComponent(s.title+VQ(s)),t:'Find videos'}};
+const starBtn=(k,on,t)=>`<button class="star" data-star="${esc(k)}" aria-pressed="${on}" aria-label="Shortlist: ${esc(t)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.500a4.800 4.800 0 0 1 9.500-1.500 4.800 4.800 0 0 1 9.500 1.500c0 3.500-2.500 7-9.500 12z"/></svg></button>`;
+const shot=(s,k)=>{const p=PIC(s.title),v=vid(s);return `<div class="shot ${p?'':'no'}">${p?img(p,1):`<i aria-hidden="true">${esc(s.title[0])}</i>`}${A(v.url,v.t,'play')}${starBtn(k,starred(s),s.title)}</div>${p&&key(p.cap)!==key(s.title)?`<p class="cap">Photo: ${esc(p.cap)}</p>`:''}`};
+const thumb=s=>{const p=PIC(s.title);return p?img(p,1):esc(s.title[0])};
+let cat='',view='browse';
+function extras(all,l){
+ const cs=CATS(all);if(cat&&!cs.some(c=>c.k===cat))cat='';const sv=saved(),sh=view==='short';
+ for(const i of['tools','cats','media','count','list'])$(i).hidden=sh;$('offers').hidden=sh||!!cat||!$('offers').innerHTML;$('short').hidden=!sh;if(sh)$('empty').hidden=true;
+ $('vB').setAttribute('aria-pressed',!sh);$('vS').setAttribute('aria-pressed',sh);$('vS').textContent=`Shortlist (${sv.length})`;
+ const x=$('cats').scrollLeft;$('cats').innerHTML=cs.length<2?'':[{k:'',n:ALLN,c:all.length},...cs].map(c=>`<button data-cat="${esc(c.k)}" aria-pressed="${c.k===cat}">${c.p?img(c.p):''}<span>${esc(c.n)} (${c.c})</span></button>`).join('');$('cats').scrollLeft=x;
+ const C=cs.find(c=>c.k===cat);$('media').innerHTML=C?MEDIAROW(C,l):'';
+ const ps=[...on].map(k=>[k,CH.find(c=>c[0]===k)?.[1]]).filter(p=>p[1]);$('pills').innerHTML=(town?`<button data-where>${esc(town)} ✕</button>`:'')+ps.map(([k,n])=>`<button data-chip="${k}">${n} ✕</button>`).join('');
+ const n=ps.length+(town?1:0);$('fOpen').textContent=n?`Filters (${n})`:'Filters';$('fDone').textContent=`Show ${l.length}`;
+ if(sh)$('short').innerHTML=sv.length?SUM(sv)+sv.map(MINI).join(''):`<div style="padding:32px 0"><h2>Your shortlist is empty</h2><p>Tap the heart on any picture to keep it here, from any ${country}.</p><button data-browse>Browse</button></div>`}
+const tile=s=>{const p=PIC(s.title),v=vid(s);return `<a class="tile" href="${esc(v.url)}" target="_blank" rel="noopener"><div>${p?img(p,1):''}<span class="play">${v.t}</span></div><b>${esc(s.title)}</b><small>${esc(SUBT(s))}</small></a>`};
+const mini=(s,k,line,price,btn)=>`<div class="mini"><div>${thumb(s)}</div><div><h2>${esc(s.title)}</h2><p>${line}</p><p><b>${price}</b></p><div class="go">${btn}<button data-un="${esc(k)}" aria-label="Remove ${esc(s.title)} from shortlist">Remove</button></div></div></div>`;
+$('creds').innerHTML='<ul>'+Object.values(MEDIA.pics).map(p=>`<li>${A(p.page,esc(p.cap))}: ${esc(p.by)}, ${p.licurl?A(p.licurl,esc(p.lic)):esc(p.lic)}</li>`).join('')+'</ul>';
+$('fOpen').onclick=()=>$('fil').showModal();$('fDone').onclick=()=>$('fil').close();$('fil').addEventListener('click',e=>{if(e.target===$('fil'))$('fil').close()});
+$('fClear').onclick=()=>{on.clear();town='';draw()};
+$('vB').onclick=()=>{view='browse';draw()};$('vS').onclick=()=>{view='short';draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('cat' in d){cat=d.cat===cat?'':d.cat;draw();$('cats').querySelector(`[data-cat="${cat}"]`)?.focus({preventScroll:true})}
+ if('where' in d){town='';draw()}if('browse' in d){view='browse';draw()}
+ if(d.un){stars[d.un]={v:false,t:Date.now()};savePrefs();draw();$('vS').focus()}});
+
 // ---- live search
 const SHAPE=c=>`Output ONLY JSON lines: one complete JSON object per line, no code fence, no commentary. One line per museum or gallery:
-{"title":"","city":"","kind":"art" or "history" or "science","price":standard adult general entry as a number (0 if free),"cur":"ISO currency code such as GBP","priceNote":"short note on who pays less","hours":["10:00-17:00", ... exactly 7 entries Monday to Sunday, null when closed],"closed":["YYYY-MM-DD closure dates in the next 3 months"],"tz":"IANA time zone","free":"free entry days or times","rating":visitor rating out of 5,"n":number of reviews,"src":"rating site","srcUrl":"https://...","review":"two plain sentences: what visitors praise and complain about","alert":"important closure if any","deal":{"text":"discount or cheaper ticket","detail":"conditions","ends":"YYYY-MM-DD","url":"https://..."},"shows":[{"title":"exhibition","from":"YYYY-MM-DD","to":"YYYY-MM-DD","price":number,"url":"https://...","note":"short"}],"links":[{"name":"","url":"https://...","kind":"official" or "seller","price":number}]}
+{"title":"","city":"","kind":"art" or "history" or "science","price":standard adult general entry as a number (0 if free),"cur":"ISO currency code such as GBP","priceNote":"short note on who pays less","hours":["10:00-17:00", ... exactly 7 entries Monday to Sunday, null when closed],"closed":["YYYY-MM-DD closure dates in the next 3 months"],"tz":"IANA time zone","free":"free entry days or times","rating":visitor rating out of 5,"n":number of reviews,"src":"rating site","srcUrl":"https://...","video":"https://www.youtube.com/watch?v=... only if one appeared in your results","artists":["famous artists whose work is there"],"review":"two plain sentences: what visitors praise and complain about","alert":"important closure if any","deal":{"text":"discount or cheaper ticket","detail":"conditions","ends":"YYYY-MM-DD","url":"https://..."},"shows":[{"title":"exhibition","from":"YYYY-MM-DD","to":"YYYY-MM-DD","price":number,"url":"https://...","note":"short"}],"links":[{"name":"","url":"https://...","kind":"official" or "seller","price":number}]}
 Rules: use null for anything you did not find; never guess a price, time, rating or date. Use only URLs that appeared in your search results. Prefer the museum's own site. Today is ${today()}. Country: ${c}.`;
 const ERR={not_granted:'Claude was not allowed to search, so listings stay as they were. Reload the page to be asked again.',rate_limited:'Your Claude limit was reached. Try again later.',session_expired:'Please sign in to Claude again.',web_search_unavailable:'Web search is not available on this account.',sampling_disabled:'Claude is not available on this account.',cancelled:'Stopped.'};
 async function search(lanes,country=co){
@@ -259,14 +318,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.star){stars[d.star]={v:!stars[d.star]?.v,t:Date.now()};savePrefs();draw()}
  if(d.cmp){if(cmp.includes(d.cmp))cmp=cmp.filter(x=>x!==d.cmp);else if(cmp.length<4)cmp.push(d.cmp);draw()}
  if(d.chk){const m=byId(d.chk);if(m){scrollTo(0,0);one(m.title,m.country)}}
- if('go' in d)refresh();if('find' in d)one(q.replace(/["\n]/g,''),co);if('clear' in d){on.clear();town='';q=$('q').value='';draw()}
+ if('go' in d)refresh();if('find' in d)one(q.replace(/["\n]/g,''),co);if('clear' in d){on.clear();cat='';town='';q=$('q').value='';draw()}
  if('stop' in d)job?.ctl.abort();if('ok' in d){note='';prog()}});
 $('list').addEventListener('toggle',e=>{const k=e.target.dataset.k;if(k)e.target.open?open.add(k):open.delete(k)},true);
 
 // ---- saved copies that follow the person between devices
 async function pull(c){if(!db||!uid)return;for(const n of c===ALL?names():[c])try{const s=await db.doc('data/users/'+uid+'/'+ck(n)).get();if(s.exists&&!job){const v=structuredClone(s.data());if(v.at&&v.at>(one1(n).at||'')){data[n]=v;store.set(ck(n),v);draw()}}}catch{}}
-function boot(h){if(h?.q)q=$('q').value=h.q;if(h?.on)on=new Set(h.on);if(h?.town)town=h.town;if(h?.cmp)cmp=h.cmp;countries();$('sort').value=sort;draw()}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({q,town,cmp,on:[...on]}));hot?.ready?hot.ready(boot):boot(hot?.data);
+function boot(h){if(h?.cat)cat=h.cat;if(h?.view)view=h.view;if(h?.q)q=$('q').value=h.q;if(h?.on)on=new Set(h.on);if(h?.town)town=h.town;if(h?.cmp)cmp=h.cmp;countries();$('sort').value=sort;draw()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({cat,view,q,town,cmp,on:[...on]}));hot?.ready?hot.ready(boot):boot(hot?.data);
 (async()=>{const s=await window.claude?.use?.('sample').catch(()=>null),l=s&&await s.limits().catch(()=>null);sample=s;ready=l?.webSearch?'yes':'no';
  if(ready==='no')note='Live refresh needs the Claude app or claude.ai with web search on. The saved listings below still work.';draw()})();
 (async()=>{const[d,u]=await Promise.all(['db','user'].map(n=>window.claude?.use?.(n).catch(()=>null)));if(!d||!u)return;const i=await u.id().catch(()=>null);if(!i)return;
