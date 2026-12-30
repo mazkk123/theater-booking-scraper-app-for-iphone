@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Front row</title>
+<meta name="description" content="Plays and gigs in London, and museums around the world, with prices, ratings and booking links.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7d0f20"><meta name="apple-mobile-web-app-title" content="Front row">
+<link rel="apple-touch-icon" href="plays/img/icon.png"><link rel="icon" href="plays/img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600&family=Gloock&family=Rozha+One&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.4 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{display:grid;grid-template-rows:repeat(3,1fr);min-height:100vh;min-height:100dvh}
+a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;padding:24px 20px;color:#fff;text-decoration:none;background:#111;overflow:hidden}
+a:focus-visible{outline:4px solid #fff;outline-offset:-8px}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+a:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 10%,var(--c) 88%)}
+h2,p{position:relative;z-index:1;margin:0}
+h2{font-size:44px;line-height:1.05;font-weight:400}
+p{margin-top:6px}
+.p{--c:#7d0f20}.p h2{font-family:"Rozha One",serif}
+.g{--c:#ff5a1f;color:#1c0f14}.g h2{font-family:"Bowlby One",sans-serif;font-size:38px}.g p{font-weight:600}
+.m{--c:#1f3fc4}.m h2{font-family:Gloock,serif}
+@media(min-width:800px){main{grid-template:1fr/repeat(3,1fr)}a{padding:32px}}
+</style></head><body>
+<main><h1>Front row</h1>
+<a class="p" href="plays/"><img src="plays/img/palace-theatre-london.jpg" alt=""><h2>Plays</h2><p>What’s on in London theatres</p></a>
+<a class="g" href="gigs/"><img src="gigs/img/foo-fighters.jpg" alt=""><h2>Gigs</h2><p>Concerts across London</p></a>
+<a class="m" href="museums/"><img src="museums/img/sunflowers-van-gogh-series.jpg" alt=""><h2>Museums</h2><p>Museums and galleries by country</p></a>
+</main></body></html>

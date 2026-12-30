@@ -1,0 +1,7 @@
+{
+  "name": "front-row-updater",
+  "private": true,
+  "type": "module",
+  "scripts": { "update": "node update.mjs" },
+  "dependencies": { "@anthropic-ai/sdk": "1.25.0", "playwright-core": "1.66.1" }
+}

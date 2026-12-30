@@ -1,0 +1,38 @@
+# Searches the web for new listings and saves them to data.json in each page's folder.
+# Needs a repository secret called ANTHROPIC_API_KEY.
+# Only runs by hand for now: Actions tab, "Update listings", "Run workflow".
+name: Update listings
+on:
+  workflow_dispatch:
+    inputs:
+      max_usd:
+        description: Stop starting new searches after this many US dollars
+        default: '3'
+permissions:
+  contents: write
+concurrency: update-listings
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+        working-directory: updater
+      - name: Search and update
+        run: node updater/update.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAX_USD: ${{ inputs.max_usd || '3' }}
+      - name: Save the new listings
+        run: |
+          git add plays gigs museums
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update listings"
+          git pull --rebase
+          git push

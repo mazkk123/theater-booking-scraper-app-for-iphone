@@ -4,6 +4,7 @@
 <meta name="claude:search" content="A phone-sized finder for museums and art galleries by country. Each place has a photo, entry price, opening times, rating, exhibitions, offers and ticket links. Choose an artist or civilisation to see pictures, videos and where to find the work, keep a shortlist, compare up to four side by side, and refresh to search the web. Ultramarine gallery wall header with gilt-framed pictures. Also: museum price comparison, exhibition guide.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600;700&display=swap">
+<meta name="theme-color" content="#1f3fc4"><meta name="apple-mobile-web-app-title" content="Museums"><link rel="apple-touch-icon" href="img/icon.png"><link rel="icon" href="img/icon.png">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1226);--ink:light-dark(#12173a,#f1f2ff);--soft:light-dark(#575d80,#b0b6db);--line:light-dark(#dfe2f0,#2d3462);--main:light-dark(#1f3fc4,#4c6bf0);--act:light-dark(#1f3fc4,#a9b9ff);--panel:light-dark(#eef1ff,#1a2146);--tag:#ffcdbd;--tagink:#4a1204}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -101,6 +102,7 @@ body{padding-bottom:64px}
 .dx{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:7px 12px;background:var(--bg);border-bottom:1px solid var(--line)}.dx button{font-weight:600}
 @media(min-width:700px){#wall{height:130px;width:max(100%,900px)}#det{margin:auto;border-radius:20px}}
 header h1{font-size:clamp(18px,5.200vw,44px)}#country{width:146px}
+.web .chk{display:none}
 </style></head><body>
 <header><div class="in"><h1>Front row museums</h1>
 <div class="bar"><select id="country" aria-label="Country"></select><button id="go">Refresh</button></div>
@@ -122,7 +124,7 @@ header h1{font-size:clamp(18px,5.200vw,44px)}#country{width:146px}
 <dialog id="fil" aria-labelledby="filT"><h2 id="filT">Filters</h2><label for="town">City</label><select id="town"></select><label for="day">Open on a date</label><input id="day" type="date" style="width:100%"><label for="sort">Sort by</label><select id="sort" aria-label="Sort by"><option value="top">Top picks</option><option value="price">Lowest entry price</option><option value="rate">Highest rated</option><option value="end">Exhibitions ending soon</option><option value="late">Open latest today</option><option value="az">A to Z</option></select><div id="chips"></div><div class="end"><button id="fClear">Clear</button><button id="fDone">Show</button></div></dialog>
 <main class="in"><div id="cats"></div><div id="short" hidden></div><div id="prog" role="status" hidden></div><div id="offers"></div><div id="media"></div><div class="cnt"><p id="count"></p><div><button id="pickB">Compare</button><button id="sortB" aria-label="Change sort order">Sort</button></div></div><div id="list"></div><div id="empty"></div>
 <div class="foot"><p>Top picks weigh the visitor rating, how many reviews sit behind it, entry price, offers and whether it is open today. Places on your shortlist always come first.</p>
-<p>Pound figures for other currencies are approximate, using rates from 28 December 2026. Refresh asks Claude to search the web and uses your Claude allowance. Holiday closures and prices change, so check the official site before you travel.</p><details><summary>Photo credits</summary><div class="cred" id="creds"></div><p>Photos come from Wikimedia Commons and are resized and cropped here. They may show an earlier event or production.</p></details></div></main>
+<p>Pound figures for other currencies are approximate, using rates from 28 December 2026. <span id="how">Refresh asks Claude to search the web and uses your Claude allowance.</span> Holiday closures and prices change, so check the official site before you travel.</p><details><summary>Photo credits</summary><div class="cred" id="creds"></div><p>Photos come from Wikimedia Commons and are resized and cropped here. They may show an earlier event or production.</p></details></div></main>
 <div id="tray" hidden><span id="trayT"></span><button id="cmpGo">Compare</button><button id="cmpX">Clear</button></div>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><h2 id="dlgT">Side by side</h2><button id="dlgX">Close</button></div><div class="scroll" id="cmp"></div></dialog>
 <script src="media.js"></script>
@@ -181,11 +183,12 @@ for(const[c,v]of Object.entries(seed)){v.at='2026-12-28T17:05:43Z';v.offers??=[]
 // ---- state
 const ALL='All countries',CO=[...Object.keys(seed),'Ireland','Japan','Austria','Turkey'];
 const CH=[['free','Free entry'],['art','Art'],['hist','History and artefacts'],['show','Exhibitions on'],['deal','Offers and free times'],['four','Rated 4.5 and up']];
+const WEB=!window.claude;
 const store={get:k=>{try{return JSON.parse(localStorage.getItem('mus-'+k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem('mus-'+k,JSON.stringify(v))}catch{}}};
-let pr=store.get('prefs')||{},co=pr.co||'United Kingdom',sort=pr.sort||'top',stars=pr.stars||{},town='',q='',on=new Set(),open=new Set(),cmp=[],data={},job=null,sample=null,ready='wait',db=null,uid=null,note='';
+let pr=store.get('prefs')||{},co=pr.co||'United Kingdom',sort=pr.sort||'top',stars=pr.stars||{},town='',q='',on=new Set(),open=new Set(),cmp=[],data={},job=null,loading=false,sample=null,ready='wait',db=null,uid=null,note='';
 const ck=c=>'country-'+c.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const one1=c=>data[c]||(data[c]=store.get(ck(c))||(seed[c]?structuredClone(seed[c]):{at:null,offers:[],items:[]}));
-const names=()=>[...new Set([...CO,...(pr.more||[]),co])].filter(c=>c!==ALL);
+const names=()=>[...new Set([...CO,...(pr.more||[]),co])].filter(c=>c!==ALL&&(!WEB||one1(c).items.length));
 const cur=()=>co===ALL?{at:null,offers:[],items:names().flatMap(c=>one1(c).items)}:one1(co);
 const id=m=>key(m.country)+'-'+key(m.title),starred=m=>!!stars[id(m)]?.v;
 
@@ -258,8 +261,8 @@ function draw(){
  const ts={};for(const m of all)if(m.city)ts[m.city]=(ts[m.city]||0)+1;if(town&&!ts[town])town='';
  $('town').innerHTML='<option value="">All cities</option>'+Object.keys(ts).sort((a,b)=>ts[b]-ts[a]||a.localeCompare(b)).map(t=>`<option value="${esc(t)}" ${t===town?'selected':''}>${esc(t)} (${ts[t]})</option>`).join('');
  const x=$('chips').scrollLeft;$('chips').innerHTML=CH.map(([k,n])=>`<button id="chip-${k}" data-chip="${k}" aria-pressed="${on.has(k)}">${n}</button>`).join('');$('chips').scrollLeft=x;
- $('go').disabled=!can||co===ALL;$('go').textContent=job?'Searching…':'Refresh';
- $('when').textContent=co===ALL?'Pick one country to refresh it.':c.at?`Updated ${new Date(c.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${Date.now()-new Date(c.at)>6048e5?'':''}`:'';
+ $('go').disabled=ready!=='web'&&(!can||co===ALL);$('go').textContent=job?'Searching…':loading?'Loading…':'Refresh';
+ $('when').textContent=co===ALL?(WEB?'Every country listed here':'Pick one country to refresh it.'):c.at?`Updated ${new Date(c.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${Date.now()-new Date(c.at)>6048e5?'':''}`:'';
  tray();prog();extras(all,l);rows(all);if(ready==='no')$('when').textContent=$('when').textContent.split('. ')[0]+'. Refresh works in the Claude app.'}
 const byId=k=>names().flatMap(c=>one1(c).items).find(m=>id(m)===k);
 function tray(){$('pickB').textContent=picking?'Done':'Compare';$('tray').hidden=!cmp.length;$('trayT').textContent=cmp.length===1?'1 chosen. Add up to 3 more.':cmp.length+' chosen'+(cmp.length===4?' (maximum)':'');$('cmpGo').disabled=cmp.length<2}
@@ -267,7 +270,7 @@ function compare(){const ms=cmp.map(byId).filter(Boolean),mn=a=>{a=a.filter(x=>x
  const R=(n,f,b=()=>0)=>`<tr><th scope="row">${n}</th>${ms.map(m=>`<td ${b(m)?'class="best"':''}>${f(m)||'–'}</td>`).join('')}</tr>`;
  $('cmp').innerHTML=`<table><thead><tr><th scope="row"></th>${ms.map(m=>`<th scope="col">${esc(m.title)}</th>`).join('')}</tr></thead><tbody>${R('Entry',m=>m.price==null?'':esc(money(m.cur,m.price))+(about(m)?'<br>'+about(m):''),m=>gbp(m)!=null&&gbp(m)===lo)}${R('Good to know',m=>esc(m.priceNote||''))}${R('Rating',m=>m.rating?m.rating.toFixed(1)+' out of 5':'',m=>m.rating&&m.rating===hi)}${R('Where',m=>esc([m.city,m.country].filter(Boolean).join(', ')))}${R('Today',m=>esc(status(m)))}${R('Late nights',m=>m.hours?m.hours.map((h,i)=>h&&h.split('-')[1]>='20:00'?DAY[i].slice(0,3)+' to '+h.split('-')[1]:'').filter(Boolean).join('<br>'):'')}${R('Free times',m=>m.price===0?'Always free':esc(m.free||''))}${R('Offer',m=>esc(deal(m)?.text||''))}${R('Exhibitions',m=>exh(m).map(s=>esc(s.title)+(s.price!=null?', '+esc(money(m.cur,s.price)):'')).join('<br>'))}${R('Tickets',m=>{const o=m.links.find(l=>l.kind==='official');return A(o?.url||find('official site',m),'Official site')})}</tbody></table>`;$('dlg').showModal()}
 function prog(){const p=$('prog');p.hidden=!job&&!note;if(job)p.innerHTML=job.lanes.map(l=>`<p><b>${esc(l.name)}:</b> ${esc(l.msg)}</p>`).join('')+'<p>Places appear below as they are found.</p><button data-stop>Stop</button>';else if(note)p.innerHTML=`<p>${esc(note)}</p><button data-ok>Dismiss</button>`}
-function countries(){$('country').innerHTML=names().map(c=>`<option ${c===co?'selected':''}>${esc(c)}</option>`).join('')+`<option ${co===ALL?'selected':''}>${ALL}</option><option value="+">Another country…</option>`}
+function countries(){$('country').innerHTML=names().map(c=>`<option ${c===co?'selected':''}>${esc(c)}</option>`).join('')+`<option ${co===ALL?'selected':''}>${ALL}</option>${WEB?'':'<option value="+">Another country…</option>'}`}
 let pt=0;function savePrefs(){pr={...pr,co,sort,stars};store.set('prefs',pr);clearTimeout(pt);pt=setTimeout(()=>put('prefs',pr),800)}
 const put=(k,v)=>db&&uid&&db.doc('data/users/'+uid+'/'+k).set(JSON.parse(JSON.stringify(v))).catch(()=>{});
 
@@ -296,7 +299,7 @@ function extras(all,l){
  const C=cs.find(c=>c.k===cat);$('media').innerHTML=C?MEDIAROW(C,l):'';
  const ps=[...on].map(k=>[k,CH.find(c=>c[0]===k)?.[1]]).filter(p=>p[1]);$('pills').innerHTML=(town?`<button data-where>${esc(town)} ✕</button>`:'')+ps.map(([k,n])=>`<button data-chip="${k}">${n} ✕</button>`).join('');
  const n=ps.length+(town?1:0);$('fOpen').textContent=n?`Filters (${n})`:'Filters';$('fDone').textContent=`Show ${l.length}`;
- if(sh)$('short').innerHTML=sv.length?SUM(sv)+sv.map(MINI).join(''):`<div style="padding:32px 0"><h2>Your shortlist is empty</h2><p>Tap the heart on any picture to keep it here, from any ${country}.</p><button data-browse>Browse</button></div>`}
+ if(sh)$('short').innerHTML=sv.length?SUM(sv)+sv.map(MINI).join(''):`<div style="padding:32px 0"><h2>Your shortlist is empty</h2><p>Tap the heart on any picture to keep it here, from any country.</p><button data-browse>Browse</button></div>`}
 const tile=s=>{const p=PIC(s.title),v=vid(s);return `<a class="tile" href="${esc(v.url)}" target="_blank" rel="noopener"><div>${p?img(p,1):''}<span class="play">${v.t}</span></div><b>${esc(s.title)}</b><small>${esc(SUBT(s))}</small></a>`};
 const mini=(s,k,line,price,btn)=>`<div class="mini"><div>${thumb(s)}</div><div><h2>${esc(s.title)}</h2><p>${line}</p><p><b>${price}</b></p><div class="go">${btn}<button data-un="${esc(k)}" aria-label="Remove ${esc(s.title)} from shortlist">Remove</button></div></div></div>`;
 $('creds').innerHTML='<ul>'+Object.values(MEDIA.pics).map(p=>`<li>${A(p.page,esc(p.cap))}: ${esc(p.by)}, ${p.licurl?A(p.licurl,esc(p.lic)):esc(p.lic)}</li>`).join('')+'</ul>';
@@ -350,7 +353,7 @@ const refresh=()=>{const known=one1(co).items.map(m=>m.title).slice(0,40).join('
 const one=(t,c)=>search([{name:t,ask:`Search the web for the museum or gallery "${t}" in ${c}: official site, entry prices, opening hours, closures, current exhibitions, discounts, other ticket sellers with prices, and visitor rating. If it names an exhibition or artist, output the places showing it. Output nothing if there is no match.`}],c);
 
 // ---- events
-$('go').onclick=refresh;
+$('go').onclick=()=>WEB?latest(true):refresh();
 $('country').onchange=e=>{if(e.target.value==='+'){$('cForm').hidden=false;$('cName').focus();countries()}else setC(e.target.value)};
 function setC(c){if(job)job.ctl.abort();co=c;town='';note='';open.clear();$('cForm').hidden=true;countries();savePrefs();draw();pull(c)}
 $('cForm').onsubmit=e=>{e.preventDefault();const v=$('cName').value.trim().replace(/["\n{}]/g,'');if(!v)return;const hit=names().find(x=>x.toLowerCase()===v.toLowerCase());if(!hit)pr.more=[...(pr.more||[]),v];$('cName').value='';setC(hit||v)};
@@ -365,11 +368,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if('stop' in d)job?.ctl.abort();if('ok' in d){note='';prog()}});
 document.addEventListener('toggle',e=>{const k=e.target.dataset.k;if(k)e.target.open?open.add(k):open.delete(k)},true);
 
+// ---- outside Claude (GitHub Pages): listings come from data.json, which updater/ writes
+async function latest(tap){
+ if(loading)return;loading=true;note='';draw();let got=0,ok=false,old=false;
+ const gh=location.hostname.match(/^([\w-]+)\.github\.io$/),repo=location.pathname.split('/')[1],opt={cache:'no-cache'};
+ const here=()=>{old=!!gh;return fetch('data.json',opt)},get=()=>gh?fetch(`https://raw.githubusercontent.com/${gh[1]}/${repo}/main/museums/data.json`,opt).then(r=>r.ok||r.status===404?r:here(),here):here();
+ try{const r=await get();if(r.status===404)ok=!old;if(r.ok){const d=await r.json();ok=!old;for(const[k,c]of CO.filter(c=>c!==ALL).map(c=>[ck(c),c])){const v=d[k];if(Array.isArray(v?.items)&&v.at>(one1(c)?.at||'')){data[c]=v;got++}}}}catch{}
+ loading=false;if(tap)note=got?'New listings loaded.':ok?'You already have the newest listings.':'The newest listings could not be loaded. Check your connection and try again.';countries();draw()}
+
 // ---- saved copies that follow the person between devices
 async function pull(c){if(!db||!uid)return;for(const n of c===ALL?names():[c])try{const s=await db.doc('data/users/'+uid+'/'+ck(n)).get();if(s.exists&&!job){const v=structuredClone(s.data());if(v.at&&v.at>(one1(n).at||'')){data[n]=v;store.set(ck(n),v);draw()}}}catch{}}
 function boot(h){if(h?.cat)cat=h.cat;if(h?.view)view=h.view;if(h?.when)when=h.when;if(h?.q)q=$('q').value=h.q;if(h?.on)on=new Set(h.on);if(h?.town)town=h.town;if(h?.cmp)cmp=h.cmp;countries();$('sort').value=sort;draw()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({cat,view,when,q,town,cmp,on:[...on]}));hot?.ready?hot.ready(boot):boot(hot?.data);
-(async()=>{const s=await window.claude?.use?.('sample').catch(()=>null),l=s&&await s.limits().catch(()=>null);sample=s;ready=l?.webSearch?'yes':'no';
+if(WEB){ready='web';document.documentElement.classList.add('web');$('how').innerHTML='Listings come from an automatic web search by Claude, and Refresh loads the newest one. <a href="../">Plays, gigs and museums</a>.';latest()}
+else (async()=>{const s=await window.claude?.use?.('sample').catch(()=>null),l=s&&await s.limits().catch(()=>null);sample=s;ready=l?.webSearch?'yes':'no';
  draw()})();
 (async()=>{const[d,u]=await Promise.all(['db','user'].map(n=>window.claude?.use?.(n).catch(()=>null)));if(!d||!u)return;const i=await u.id().catch(()=>null);if(!i)return;
  uid=i;try{const s=await d.doc('data/users/'+i+'/prefs').get();if(s.exists){const v=s.data();for(const[k,x]of Object.entries(v.stars||{}))if(!stars[k]||x.t>stars[k].t)stars[k]={...x};pr.more=[...new Set([...(pr.more||[]),...(v.more||[])])];if(!store.get('prefs')){co=v.co||co;sort=v.sort||sort}}db=d;countries();$('sort').value=sort;draw();pull(co)}catch{}})();

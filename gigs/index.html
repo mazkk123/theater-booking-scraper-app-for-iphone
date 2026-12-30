@@ -4,6 +4,7 @@
 <meta name="claude:search" content="A phone-sized finder for concerts in a chosen city. It lists each gig by venue with dates, a short live review, price drops, sold-out status and links to official sellers and resale sites, and a refresh button searches the web for updates. Filter by venue and sort. Choose a music style to see photos and video links, and keep a shortlist. Tangerine stage-light header with a crowd silhouette. Also: gig guide, concert ticket comparison.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Bowlby+One&display=swap">
+<meta name="theme-color" content="#ff5a1f"><meta name="apple-mobile-web-app-title" content="Gigs"><link rel="apple-touch-icon" href="img/icon.png"><link rel="icon" href="img/icon.png">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#170e10);--ink:light-dark(#1c0f14,#fff1ea);--soft:light-dark(#66545a,#cdb3aa);--line:light-dark(#e8dcd8,#43302f);--red:#ff5a1f;--act:light-dark(#b23200,#ff9a70);--panel:light-dark(#fff1ea,#281a1a);--tix:#7fe3df;--tixink:#04312f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -96,6 +97,7 @@ body{padding-bottom:64px}
 #det article{display:block;border:0;padding:0 16px 32px}#det .shot{border-radius:0;margin:0 -16px 12px;height:250px}#det .shot .star{right:12px;top:12px}#det article h2{font-size:28px}
 .dx{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:7px 12px;background:var(--bg);border-bottom:1px solid var(--line)}.dx button{font-weight:600}
 @media(min-width:700px){#det{margin:auto;border-radius:20px}}
+.web .chk{display:none}
 </style></head><body>
 <header><svg id="stage" aria-hidden="true" preserveAspectRatio="none"></svg><div class="in"><h1>Front row gigs</h1>
 <div class="bar"><select id="city" aria-label="City"></select><button id="go">Refresh</button></div>
@@ -107,7 +109,7 @@ body{padding-bottom:64px}
 <dialog id="fil" aria-labelledby="filT"><h2 id="filT">Filters</h2><label for="venue">Venue</label><select id="venue"></select><label for="day">On a date</label><input id="day" type="date" style="width:100%"><label for="sort">Sort by</label><select id="sort" aria-label="Sort by"><option value="top">Top picks</option><option value="date">Soonest</option><option value="rate">Highest rated</option><option value="new">Newest review</option><option value="deal">Biggest deal</option><option value="price">Cheapest</option></select><div id="chips"></div><div class="end"><button id="fClear">Clear</button><button id="fDone">Show</button></div></dialog>
 <main class="in"><div id="cats"></div><div id="short" hidden></div><div id="prog" role="status" hidden></div><div id="sales"></div><div id="media"></div><div class="cnt"><p id="count"></p><div><button id="sortB" aria-label="Change sort order">Sort</button></div></div><div id="list"></div><div id="empty"></div>
 <div class="foot"><p>Top picks weigh the live-show rating, price drops, how soon the gig is and whether tickets are left. Gigs on your shortlist always come first.</p>
-<p>Ratings come from each artist’s most recent reviewed shows, since most of these gigs have not happened yet. Refresh asks Claude to search the web and uses your Claude allowance. Prices change constantly, so confirm on the seller’s page before paying.</p><details><summary>Photo credits</summary><div class="cred" id="creds"></div><p>Photos come from Wikimedia Commons and are resized and cropped here. They may show an earlier event or production.</p></details></div></main>
+<p>Ratings come from each artist’s most recent reviewed shows, since most of these gigs have not happened yet. <span id="how">Refresh asks Claude to search the web and uses your Claude allowance.</span> Prices change constantly, so confirm on the seller’s page before paying.</p><details><summary>Photo credits</summary><div class="cred" id="creds"></div><p>Photos come from Wikimedia Commons and are resized and cropped here. They may show an earlier event or production.</p></details></div></main>
 <script src="media.js"></script>
 <script>
 {
@@ -148,8 +150,9 @@ const seed={at:'2026-12-28T10:00:06Z',sales:[],shows:[
 // ---- state
 const CITIES=['London','Manchester','Birmingham','Glasgow','Leeds','Liverpool','Cardiff','Dublin','New York','Los Angeles'];
 const CH=[['deal','Price drops'],['avail','Not sold out'],['soon','Next 60 days'],['fresh','Reviewed in last 3 months'],['four','4 stars and up']];
+const WEB=!window.claude;
 const store={get:k=>{try{return JSON.parse(localStorage.getItem('gig-'+k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem('gig-'+k,JSON.stringify(v))}catch{}}};
-let pr=store.get('prefs')||{},city=pr.city||'London',sort=pr.sort||'top',stars=pr.stars||{},q='',venue='',on=new Set(),open=new Set(),data={},job=null,sample=null,ready='wait',db=null,uid=null,note='';
+let pr=store.get('prefs')||{},city=pr.city||'London',sort=pr.sort||'top',stars=pr.stars||{},q='',venue='',on=new Set(),open=new Set(),data={},job=null,loading=false,sample=null,ready='wait',db=null,uid=null,note='';
 const ck=c=>'city-'+c.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const cur=()=>data[city]||(data[city]=store.get(ck(city))||(city==='London'?structuredClone(seed):{at:null,sales:[],shows:[]}));
 const vk=v=>{v=String(v||'');return/\bo2\b/i.test(v)&&!/academy|empire|forum|indigo|shepherd|islington|institute|apollo|ritz|city hall/i.test(v)?'The O2':/wembley arena|ovo arena|sse arena/i.test(v)?'OVO Arena Wembley':/wembley stadium/i.test(v)?'Wembley Stadium':v.split(',')[0].trim()},id=s=>key(s.title)+'-'+key(vk(s.venue)),starred=s=>!!stars[ck(city)+id(s)]?.v;
@@ -217,12 +220,12 @@ function draw(){
  else if(!l.length)e.innerHTML=`<h2>Nothing matches</h2><p>${q?'No loaded gig matches “'+esc(q)+'” with these filters.':'No gigs fit these filters.'}</p>${q&&can?`<button data-find>Search the web for it</button> `:''}<button data-clear>Clear filters</button>`;
  const vs={};for(const s of all){const v=vk(s.venue);vs[v]=(vs[v]||0)+1}if(venue&&!vs[venue])venue='';$('venue').innerHTML='<option value="">All venues</option>'+Object.keys(vs).sort((a,b)=>vs[b]-vs[a]||a.localeCompare(b)).map(v=>`<option value="${esc(v)}" ${v===venue?'selected':''}>${esc(v)} (${vs[v]})</option>`).join('');
  $('chips').innerHTML=CH.map(([k,n])=>`<button id="chip-${k}" data-chip="${k}" aria-pressed="${on.has(k)}">${n}</button>`).join('');
- $('go').disabled=!!job||ready!=='yes';$('go').textContent=job?'Searching…':'Refresh';
+ $('go').disabled=!!job||ready!=='yes'&&ready!=='web';$('go').textContent=job?'Searching…':loading?'Loading…':'Refresh';
  const old=c.at&&Date.now()-new Date(c.at)>864e5;
  $('when').textContent=c.at?`Updated ${new Date(c.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${old?'':''}`:'';
  prog();extras(all,l);rows(all);if(ready==='no')$('when').textContent=$('when').textContent.split('. ')[0]+'. Refresh works in the Claude app.'}
 function prog(){const p=$('prog');p.hidden=!job&&!note;if(job){p.innerHTML=job.lanes.map(l=>`<p><b>${esc(l.name)}:</b> ${esc(l.msg)}</p>`).join('')+'<p>Gigs appear below as they are found.</p><button data-stop>Stop</button>'}else if(note)p.innerHTML=`<p>${esc(note)}</p><button data-ok>Dismiss</button>`}
-function cities(){const l=[...new Set([...CITIES,...(pr.cities||[]),city])];$('city').innerHTML=l.map(c=>`<option ${c===city?'selected':''}>${esc(c)}</option>`).join('')+'<option value="+">Another city…</option>'}
+function cities(){const l=[...new Set([...CITIES,...(pr.cities||[]),city])].filter(c=>!WEB||c==='London'||data[c]?.shows.length);$('city').innerHTML=l.map(c=>`<option ${c===city?'selected':''}>${esc(c)}</option>`).join('')+(WEB?'':'<option value="+">Another city…</option>')}
 let prT=0;function savePrefs(){pr={...pr,city,sort,stars};store.set('prefs',pr);clearTimeout(prT);prT=setTimeout(()=>put('prefs',pr),800)}
 const put=(k,v)=>db&&uid&&db.doc('data/users/'+uid+'/'+k).set(JSON.parse(JSON.stringify(v))).catch(()=>{});
 
@@ -251,7 +254,7 @@ function extras(all,l){
  const C=cs.find(c=>c.k===cat);$('media').innerHTML=C?MEDIAROW(C,l):'';
  const ps=[...on].map(k=>[k,CH.find(c=>c[0]===k)?.[1]]).filter(p=>p[1]);$('pills').innerHTML=(venue?`<button data-where>${esc(venue)} ✕</button>`:'')+ps.map(([k,n])=>`<button data-chip="${k}">${n} ✕</button>`).join('');
  const n=ps.length+(venue?1:0);$('fOpen').textContent=n?`Filters (${n})`:'Filters';$('fDone').textContent=`Show ${l.length}`;
- if(sh)$('short').innerHTML=sv.length?SUM(sv)+sv.map(MINI).join(''):`<div style="padding:32px 0"><h2>Your shortlist is empty</h2><p>Tap the heart on any picture to keep it here, from any ${city}.</p><button data-browse>Browse</button></div>`}
+ if(sh)$('short').innerHTML=sv.length?SUM(sv)+sv.map(MINI).join(''):`<div style="padding:32px 0"><h2>Your shortlist is empty</h2><p>Tap the heart on any picture to keep it here, from any city.</p><button data-browse>Browse</button></div>`}
 const tile=s=>{const p=PIC(s.title),v=vid(s);return `<a class="tile" href="${esc(v.url)}" target="_blank" rel="noopener"><div>${p?img(p,1):''}<span class="play">${v.t}</span></div><b>${esc(s.title)}</b><small>${esc(SUBT(s))}</small></a>`};
 const mini=(s,k,line,price,btn)=>`<div class="mini"><div>${thumb(s)}</div><div><h2>${esc(s.title)}</h2><p>${line}</p><p><b>${price}</b></p><div class="go">${btn}<button data-un="${esc(k)}" aria-label="Remove ${esc(s.title)} from shortlist">Remove</button></div></div></div>`;
 $('creds').innerHTML='<ul>'+Object.values(MEDIA.pics).map(p=>`<li>${A(p.page,esc(p.cap))}: ${esc(p.by)}, ${p.licurl?A(p.licurl,esc(p.lic)):esc(p.lic)}</li>`).join('')+'</ul>';
@@ -305,7 +308,7 @@ const refresh=()=>{const known=cur().shows.filter(live).map(s=>s.title).slice(0,
 const one=(t,v)=>search([{name:t,ask:`Search the web for ${t}${v?' at '+v:''} in ${city}: upcoming concert dates, official venue page, every ticket agent and resale site with prices, any price drop, and the newest live reviews. Output one line per venue, or nothing if no concert is announced there.`}]);
 
 // ---- events
-$('go').onclick=refresh;
+$('go').onclick=()=>WEB?latest(true):refresh();
 $('city').onchange=e=>{if(e.target.value==='+'){$('cityForm').hidden=false;$('cityName').focus();e.target.value=city}else setCity(e.target.value)};
 function setCity(c){if(job)job.ctl.abort();city=c;venue='';note='';open.clear();$('cityForm').hidden=true;cities();savePrefs();draw();pull(c)}
 $('cityForm').onsubmit=e=>{e.preventDefault();const v=$('cityName').value.trim().replace(/["\n{}]/g,'');if(!v)return;const hit=[...CITIES,...(pr.cities||[])].find(x=>x.toLowerCase()===v.toLowerCase());if(!hit)pr.cities=[...(pr.cities||[]),v];$('cityName').value='';setCity(hit||v)};
@@ -320,6 +323,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if('stop' in d)job?.ctl.abort();if('ok' in d){note='';prog()}});
 document.addEventListener('toggle',e=>{const k=e.target.dataset.k;if(k)e.target.open?open.add(k):open.delete(k)},true);
 
+// ---- outside Claude (GitHub Pages): listings come from data.json, which updater/ writes
+async function latest(tap){
+ if(loading)return;loading=true;note='';draw();let got=0,ok=false,old=false;
+ const gh=location.hostname.match(/^([\w-]+)\.github\.io$/),repo=location.pathname.split('/')[1],opt={cache:'no-cache'};
+ const here=()=>{old=!!gh;return fetch('data.json',opt)},get=()=>gh?fetch(`https://raw.githubusercontent.com/${gh[1]}/${repo}/main/gigs/data.json`,opt).then(r=>r.ok||r.status===404?r:here(),here):here();
+ try{const r=await get();if(r.status===404)ok=!old;if(r.ok){const d=await r.json();ok=!old;for(const[k,c]of CITIES.map(c=>[ck(c),c])){const v=d[k];if(Array.isArray(v?.shows)&&v.at>((data[c]||(c==='London'?seed:null))?.at||'')){data[c]=v;got++}}}}catch{}
+ loading=false;if(tap)note=got?'New listings loaded.':ok?'You already have the newest listings.':'The newest listings could not be loaded. Check your connection and try again.';cities();draw()}
+
 // ---- saved copies that follow the person between devices
 async function pull(c){if(!db||!uid)return;try{const s=await db.doc('data/users/'+uid+'/'+ck(c)).get();if(s.exists){const v=structuredClone(s.data());if(v.at&&v.at>(cur0(c)||'')&&!job){data[c]=v;store.set(ck(c),v);if(c===city)draw()}}}catch{}}
 const cur0=c=>data[c]?.at;
@@ -330,7 +341,8 @@ const cur0=c=>data[c]?.at;
  g.innerHTML=x},ro=new ResizeObserver(paint);ro.observe(g)}
 function boot(h){if(h?.cat)cat=h.cat;if(h?.view)view=h.view;if(h?.when)when=h.when;if(h?.q){q=$('q').value=h.q}if(h?.on)on=new Set(h.on);if(h?.venue)venue=h.venue;cities();$('sort').value=sort;draw()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({cat,view,when,q,venue,on:[...on]}));hot?.ready?hot.ready(boot):boot(hot?.data);
-(async()=>{const s=await window.claude?.use?.('sample').catch(()=>null);const l=s&&await s.limits().catch(()=>null);sample=s;ready=l?.webSearch?'yes':'no';
+if(WEB){ready='web';document.documentElement.classList.add('web');$('how').innerHTML='Listings come from an automatic web search by Claude, and Refresh loads the newest one. <a href="../">Plays, gigs and museums</a>.';latest()}
+else (async()=>{const s=await window.claude?.use?.('sample').catch(()=>null);const l=s&&await s.limits().catch(()=>null);sample=s;ready=l?.webSearch?'yes':'no';
  draw()})();
 (async()=>{const[d,u]=await Promise.all(['db','user'].map(n=>window.claude?.use?.(n).catch(()=>null)));if(!d||!u)return;const id=await u.id().catch(()=>null);if(!id)return;
  uid=id;try{const s=await d.doc('data/users/'+id+'/prefs').get();if(s.exists){const v=s.data();for(const[k,x]of Object.entries(v.stars||{}))if(!stars[k]||x.t>stars[k].t)stars[k]={...x};pr.cities=[...new Set([...(pr.cities||[]),...(v.cities||[])])];if(!store.get('prefs')){city=v.city||city;sort=v.sort||sort}}db=d;cities();$('sort').value=sort;draw();pull(city)}catch{}})();
