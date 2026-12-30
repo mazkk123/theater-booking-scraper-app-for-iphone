@@ -1,0 +1,1059 @@
+{
+ "city-london": {
+  "at": "2026-12-30T20:32:24.622Z",
+  "sales": [],
+  "shows": [
+   {
+    "who": "critics",
+    "status": "low",
+    "title": "Charli xcx",
+    "by": "with Audrey Hobert",
+    "genre": "Pop",
+    "venue": "The O2",
+    "dates": [
+     "2027-02-19",
+     "2027-02-20"
+    ],
+    "rated": "2026-10-01",
+    "src": "The Harvard Crimson",
+    "srcUrl": "https://www.thecrimson.com/article/2026/10/1/charli-xcx-concert-review/",
+    "review": "US critics called this tour electrifying and well paced, mixing the new album with Brat hits. Live Nation shows at least one night sold out.",
+    "links": [
+     {
+      "name": "The O2",
+      "url": "https://www.theo2.co.uk/events/detail/charli-xcx-2027",
+      "kind": "official"
+     },
+     {
+      "name": "AXS, 20 Feb",
+      "url": "https://www.axs.com/uk/events/1608487/charli-xcx-extra-date-added-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "Live Nation",
+      "url": "https://www.livenation.co.uk/event/charli-xcx-music-fashion-film-tour-london-tickets-edp1698143",
+      "kind": "agent"
+     },
+     {
+      "name": "StubHub, 20 Feb",
+      "url": "https://www.stubhub.co.uk/charli-xcx-tickets-london-the-o2-arena-20-2-2027/event/107669390/",
+      "kind": "resale",
+      "price": 104
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "on",
+    "title": "N-Dubz",
+    "genre": "Hip-hop and R&B",
+    "venue": "The O2",
+    "dates": [
+     "2027-03-03",
+     "2027-03-04",
+     "2027-03-05"
+    ],
+    "price": 59.13,
+    "review": "Three nights at The O2, the first added by demand. No recent live reviews found.",
+    "links": [
+     {
+      "name": "The O2",
+      "url": "https://www.theo2.co.uk/events/detail/n-dubz-2027",
+      "kind": "official"
+     },
+     {
+      "name": "AXS, 5 Mar",
+      "url": "https://www.axs.com/uk/events/1644660/n-dubz-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "Gigantic, 5 Mar",
+      "url": "https://www.gigantic.com/n-dubz-tickets/london-the-o2-arena/2027-03-05-18-30",
+      "kind": "agent",
+      "price": 59.13
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": null,
+    "title": "Rush",
+    "genre": "Rock",
+    "venue": "The O2",
+    "dates": [
+     "2027-03-16",
+     "2027-03-18",
+     "2027-03-21"
+    ],
+    "price": 76.75,
+    "rated": "2026-11-02",
+    "src": "Parklife DC",
+    "srcUrl": "https://parklifedc.com/2026/11/02/live-review-rush-capital-one-arena-10-25-26/",
+    "review": "Reviewers of the Fifty Something tour praise new drummer Anika Nilles and a set list that changes heavily each night. Variety called it a triumphant comeback.",
+    "links": [
+     {
+      "name": "The O2",
+      "url": "https://www.theo2.co.uk/events",
+      "kind": "official"
+     },
+     {
+      "name": "Stereoboard, 16 Mar",
+      "url": "https://www.stereoboard.com/rush-tickets/london/2027-03-16",
+      "kind": "agent",
+      "price": 76.75
+     },
+     {
+      "name": "Ticketle price comparison, 18 Mar",
+      "url": "https://www.ticketle.co.uk/rush-london-tickets-18-03-2027/event/667949",
+      "kind": "resale",
+      "price": 80
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "low",
+    "title": "Olivia Rodrigo",
+    "genre": "Pop",
+    "venue": "The O2",
+    "dates": [
+     "2027-04-05",
+     "2027-04-09",
+     "2027-04-12",
+     "2027-04-14",
+     "2027-04-15",
+     "2027-04-20",
+     "2027-05-09",
+     "2027-05-10"
+    ],
+    "review": "Ten London nights closing The Unraveled Tour; the dates found so far are listed here. Resale prices are very high, so watch AXS for returns.",
+    "links": [
+     {
+      "name": "AXS, 10 May",
+      "url": "https://www.axs.com/events/1431305/olivia-rodrigo-the-unraveled-tour-extra-date-added-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "Live Nation",
+      "url": "https://www.livenation.co.uk/event/olivia-rodrigo-the-unraveled-tour-london-tickets-edp1670558",
+      "kind": "agent"
+     },
+     {
+      "name": "viagogo, 9 Apr",
+      "url": "https://www.viagogo.com/Concert-Tickets/Pop-Rock/Pop/Olivia-Rodrigo-Tickets/E-161041557",
+      "kind": "resale"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": null,
+    "title": "Chase & Status",
+    "genre": "Dance",
+    "venue": "The O2",
+    "dates": [
+     "2027-04-03"
+    ],
+    "review": "Drum and bass duo at arena scale. No recent live reviews found.",
+    "links": [
+     {
+      "name": "The O2",
+      "url": "https://www.theo2.co.uk/events",
+      "kind": "official"
+     },
+     {
+      "name": "viagogo",
+      "url": "https://www.viagogo.com/ww/Concert-Tickets/E-162195728",
+      "kind": "resale"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": null,
+    "title": "Rod Stewart",
+    "genre": "Rock",
+    "venue": "The O2",
+    "dates": [
+     "2027-05-11",
+     "2027-05-14",
+     "2027-05-15"
+    ],
+    "review": "Billed as The Final Encore, his farewell run. Listings disagree on the exact nights, so check The O2.",
+    "links": [
+     {
+      "name": "The O2",
+      "url": "https://www.theo2.co.uk/events",
+      "kind": "official"
+     },
+     {
+      "name": "Tickets.com, 15 May",
+      "url": "https://www.tickets.com/events/771093",
+      "kind": "resale"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": null,
+    "title": "Tame Impala",
+    "by": "with Wet Leg",
+    "genre": "Psychedelic pop",
+    "venue": "The O2",
+    "dates": [
+     "2027-06-01",
+     "2027-06-02",
+     "2027-06-03"
+    ],
+    "review": "Three nights of the Deadbeat Tour. No live reviews found yet.",
+    "links": [
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/the-o2",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": null,
+    "title": "Backstreet Boys",
+    "genre": "Pop",
+    "venue": "The O2",
+    "dates": [
+     "2027-06-08",
+     "2027-06-09",
+     "2027-06-11",
+     "2027-06-12",
+     "2027-06-13",
+     "2027-06-15",
+     "2027-06-16",
+     "2027-06-18",
+     "2027-06-19",
+     "2027-06-20",
+     "2027-08-04",
+     "2027-08-06",
+     "2027-08-07",
+     "2027-08-08",
+     "2027-08-10",
+     "2027-08-11",
+     "2027-08-13",
+     "2027-08-14",
+     "2027-08-15",
+     "2027-08-17"
+    ],
+    "review": "A 20-night Into the Millennium residency across June and August, which gives you the widest choice of dates on this list.",
+    "links": [
+     {
+      "name": "The O2",
+      "url": "https://www.theo2.co.uk/events/detail/backstreet-boys-2027",
+      "kind": "official"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "on",
+    "title": "Fall Out Boy",
+    "by": "with A Day To Remember and Neck Deep",
+    "genre": "Rock",
+    "venue": "Tottenham Hotspur Stadium",
+    "dates": [
+     "2027-06-05"
+    ],
+    "review": "Pop-punk stadium bill called Twilight of the Punks. The tour has not started, so there are no reviews.",
+    "links": [
+     {
+      "name": "Tottenham Hotspur Stadium",
+      "url": "https://www.tottenhamhotspurstadium.com/news/1185002/fall-out-boy-to-perform-at-tottenham-hotspur-stadium-in-2027",
+      "kind": "official"
+     },
+     {
+      "name": "Live Nation",
+      "url": "https://www.livenation.co.uk/event/fall-out-boy-twilight-of-the-punks-london-tickets-edp1711524",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "on",
+    "title": "U2",
+    "by": "with Wolf Alice",
+    "genre": "Rock",
+    "venue": "Tottenham Hotspur Stadium",
+    "dates": [
+     "2027-06-18",
+     "2027-06-19",
+     "2027-06-22",
+     "2027-06-25"
+    ],
+    "review": "The tour’s only UK stop. It has not started, so there are no reviews. Official price listings vary widely.",
+    "deal": {
+     "pct": 62,
+     "text": "Resale down from £260 to £97",
+     "detail": "SeatPick, in November. Cheapest seats; compare with the box office.",
+     "url": "https://seatpick.com/blog/u2-tottenham-tickets-2027-presale-times-prices-and-seats",
+     "ends": "2027-01-31"
+    },
+    "links": [
+     {
+      "name": "Tottenham Hotspur Stadium",
+      "url": "https://www.tottenhamhotspurstadium.com/events/1181495/u2",
+      "kind": "official"
+     },
+     {
+      "name": "SeatPick comparison",
+      "url": "https://seatpick.com/blog/u2-tottenham-tickets-2027-presale-times-prices-and-seats",
+      "kind": "resale",
+      "price": 97
+     },
+     {
+      "name": "StubHub, 18 Jun",
+      "url": "https://www.stubhub.co.uk/u2-tickets-london-tottenham-hotspur-stadium-18-6-2027/event/107678744/",
+      "kind": "resale"
+     },
+     {
+      "name": "viagogo",
+      "url": "https://www.viagogo.com/Concert-Tickets/Rock-and-Pop/U2-Tickets/E-162522700",
+      "kind": "resale"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "on",
+    "title": "Stray Kids",
+    "genre": "K-pop",
+    "venue": "Tottenham Hotspur Stadium",
+    "dates": [
+     "2027-07-13",
+     "2027-07-14"
+    ],
+    "review": "On sale since November. Time Out expects prices like last time, when they ran from about £110 to £600.",
+    "links": [
+     {
+      "name": "Time Out ticket guide",
+      "url": "https://www.timeout.com/london/news/stray-kids-tottenham-stadium-july-2027-dates-tickets-prices-presale-110926",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "on",
+    "title": "Sam Fender",
+    "genre": "Rock",
+    "venue": "Wembley Stadium",
+    "dates": [
+     "2027-06-18",
+     "2027-06-20",
+     "2027-09-02"
+    ],
+    "price": 64.75,
+    "rated": "2025-06-06",
+    "src": "Photopitlive",
+    "srcUrl": "https://www.photopitlive.com/reviews/2025/6/6/sam-fender-live-review",
+    "review": "His 2025 London Stadium show was praised for making a huge venue feel intimate. The added 2 September night has the cheapest seats.",
+    "links": [
+     {
+      "name": "Wembley Stadium",
+      "url": "https://www.wembleystadium.com/events",
+      "kind": "official"
+     },
+     {
+      "name": "Gigantic, 2 Sep",
+      "url": "https://www.gigantic.com/sam-fender-tickets/london-wembley-stadium/2027-09-02-17-00",
+      "kind": "agent",
+      "price": 64.75
+     },
+     {
+      "name": "Gigantic, 18 Jun",
+      "url": "https://www.gigantic.com/sam-fender-tickets/london-wembley-stadium/2027-06-18-17-00",
+      "kind": "agent",
+      "price": 108.75
+     },
+     {
+      "name": "AXS, 18 Jun",
+      "url": "https://www.axs.com/uk/events/1666582/sam-fender-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "AXS, 20 Jun",
+      "url": "https://www.axs.com/uk/events/1666583/sam-fender-tickets",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "on",
+    "title": "Slipknot",
+    "genre": "Metal",
+    "venue": "Wembley Stadium",
+    "dates": [
+     "2027-07-03"
+    ],
+    "price": 90.7,
+    "review": "Their only UK and European date on this stadium tour. No recent live reviews found.",
+    "links": [
+     {
+      "name": "Wembley Stadium",
+      "url": "https://www.wembleystadium.com/events",
+      "kind": "official"
+     },
+     {
+      "name": "Songkick",
+      "url": "https://www.songkick.com/concerts/43435107-slipknot-at-wembley-stadium",
+      "kind": "agent"
+     },
+     {
+      "name": "Ticketle price comparison",
+      "url": "https://www.ticketle.co.uk/slipknot-london-tickets-03-07-2027/event/795215",
+      "kind": "resale",
+      "price": 130
+     },
+     {
+      "name": "StubHub",
+      "url": "https://www.stubhub.co.uk/slipknot-tickets-london-wembley-stadium-3-7-2027/event/107670588/",
+      "kind": "resale",
+      "price": 150
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "on",
+    "title": "Noah Kahan",
+    "genre": "Folk rock",
+    "venue": "Wembley Stadium",
+    "dates": [
+     "2027-07-23",
+     "2027-07-24",
+     "2027-07-25"
+    ],
+    "rated": "2026-08-10",
+    "src": "CPR",
+    "srcUrl": "https://www.cpr.org/2026/08/10/concert-review-noah-kahans-first-of-two-sold-out-nights-at-coors-field/",
+    "review": "US reviewers say he keeps stadiums intimate, with crowds singing from the third song. Sets lean on Stick Season.",
+    "links": [
+     {
+      "name": "Wembley Stadium",
+      "url": "https://www.wembleystadium.com/events/2027/Noah-Kahan",
+      "kind": "official"
+     },
+     {
+      "name": "AXS",
+      "url": "https://www.axs.com/noah-kahan-wembley-stadium-2027",
+      "kind": "agent"
+     },
+     {
+      "name": "See Tickets",
+      "url": "https://stereoboard.seetickets.com/event/noah-kahan-the-last-of-the-bugs-tour/wembley-stadium/3707299",
+      "kind": "agent"
+     },
+     {
+      "name": "StubHub, 24 Jul",
+      "url": "https://www.stubhub.co.uk/noah-kahan-tickets-london-wembley-stadium-24-7-2027/event/107482950/",
+      "kind": "resale",
+      "price": 158
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "low",
+    "title": "Harry Styles",
+    "genre": "Pop",
+    "venue": "Wembley Stadium",
+    "dates": [
+     "2027-08-25",
+     "2027-08-27",
+     "2027-08-28"
+    ],
+    "rating": 4.3,
+    "n": 3,
+    "rated": "2026-06-22",
+    "src": "The Telegraph, Standard and Independent",
+    "srcUrl": "https://www.aol.com/news/harry-styles-wembley-review-megastar-081302876.html",
+    "review": "His 2026 Wembley run won five stars from the Telegraph and four from two others. High ticket prices drew criticism. 28 August is reported sold out.",
+    "links": [
+     {
+      "name": "Ticketmaster",
+      "url": "https://www.ticketmaster.co.uk/harry-styles-tickets/artist/5228999?venueId=287574",
+      "kind": "agent"
+     },
+     {
+      "name": "Wembley Stadium",
+      "url": "https://www.wembleystadium.com/events",
+      "kind": "official"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "on",
+    "title": "Foo Fighters",
+    "genre": "Rock",
+    "venue": "Wembley Stadium",
+    "dates": [
+     "2027-09-09",
+     "2027-09-11"
+    ],
+    "review": "Two nights of the Take Cover Tour. No major-outlet review of the 2026 UK shows turned up; one fan write-up called Anfield “a top gig”.",
+    "deal": {
+     "pct": 69,
+     "text": "Resale down from £246 to £76",
+     "detail": "SeatPick, cheapest Wembley seats since general sale.",
+     "url": "https://seatpick.com/blog/foo-fighters-take-cover-tour-2027-how-much-are-tickets",
+     "ends": "2027-01-31"
+    },
+    "links": [
+     {
+      "name": "Wembley Stadium",
+      "url": "https://www.wembleystadium.com/events",
+      "kind": "official"
+     },
+     {
+      "name": "AXS, 11 Sep",
+      "url": "https://www.axs.com/uk/events/1698557/foo-fighters-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "SeatPick comparison",
+      "url": "https://seatpick.com/blog/foo-fighters-take-cover-tour-2027-how-much-are-tickets",
+      "kind": "resale",
+      "price": 76
+     },
+     {
+      "name": "StubHub, 11 Sep",
+      "url": "https://www.stubhub.co.uk/foo-fighters-tickets-london-wembley-stadium-11-9-2027/event/107681040/",
+      "kind": "resale",
+      "price": 121
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": null,
+    "title": "A Boogie Wit da Hoodie",
+    "genre": "Hip-hop and R&B",
+    "venue": "OVO Arena Wembley",
+    "dates": [
+     "2027-02-02"
+    ],
+    "review": "New York rapper in Wembley’s arena. No recent live reviews found.",
+    "links": [
+     {
+      "name": "OVO Arena Wembley",
+      "url": "https://www.ovoarena.co.uk/",
+      "kind": "official"
+     },
+     {
+      "name": "Live Nation",
+      "url": "https://www.livenation.co.uk/ovo-arena-wembley-tickets-vdp4092",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "low",
+    "title": "Kacey Musgraves",
+    "genre": "Country",
+    "venue": "OVO Arena Wembley",
+    "dates": [
+     "2027-02-26"
+    ],
+    "review": "Few resale seats left and they are expensive, so check official sellers for returns. No recent live reviews found.",
+    "links": [
+     {
+      "name": "OVO Arena Wembley",
+      "url": "https://www.ovoarena.co.uk/",
+      "kind": "official"
+     },
+     {
+      "name": "AXS",
+      "url": "https://www.axs.com/events/1438362/kacey-musgraves-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/ovo-arena-wembley/kacey-musgraves/7484031",
+      "kind": "agent"
+     },
+     {
+      "name": "StubHub",
+      "url": "https://www.stubhub.co.uk/kacey-musgraves-tickets-london-ovo-arena-wembley-26-2-2027/event/107162746/",
+      "kind": "resale",
+      "price": 195
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": null,
+    "title": "FLO",
+    "genre": "Hip-hop and R&B",
+    "venue": "OVO Arena Wembley",
+    "dates": [
+     "2027-03-12"
+    ],
+    "review": "British R&B trio’s arena night. No recent live reviews found.",
+    "links": [
+     {
+      "name": "OVO Arena Wembley",
+      "url": "https://www.ovoarena.co.uk/",
+      "kind": "official"
+     },
+     {
+      "name": "Live Nation",
+      "url": "https://www.livenation.co.uk/ovo-arena-wembley-tickets-vdp4092",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": null,
+    "title": "The Who",
+    "by": "for Teenage Cancer Trust",
+    "genre": "Rock",
+    "venue": "Royal Albert Hall",
+    "dates": [
+     "2027-03-17",
+     "2027-03-19"
+    ],
+    "alert": "Buy only from Ticketmaster, Gigs and Tours or the Hall. A festival guide says tickets from viagogo and other sellers will be cancelled; Twickets is the official resale partner.",
+    "review": "Charity shows in a small hall for a band this size. On sale since 11 December.",
+    "links": [
+     {
+      "name": "Ticketmaster, 17 Mar",
+      "url": "https://www.ticketmaster.co.uk/teenage-cancer-trust-presents-the-who-london-17-03-2027/event/1F00658893E11DE9",
+      "kind": "agent"
+     },
+     {
+      "name": "Teenage Cancer Trust",
+      "url": "https://www.teenagecancertrust.org/events/music-and-entertainment/teenage-cancer-trust-concert-royal-albert-hall",
+      "kind": "official"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": null,
+    "title": "Garbage",
+    "by": "for Teenage Cancer Trust",
+    "genre": "Rock",
+    "venue": "Royal Albert Hall",
+    "dates": [
+     "2027-03-20"
+    ],
+    "alert": "Same rule as The Who: official sellers only, with Twickets for face-value resale.",
+    "review": "Shirley Manson curates the whole week. No recent live reviews found.",
+    "links": [
+     {
+      "name": "Teenage Cancer Trust",
+      "url": "https://www.teenagecancertrust.org/events/music-and-entertainment/teenage-cancer-trust-concert-royal-albert-hall",
+      "kind": "official"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "sold",
+    "title": "First Aid Kit",
+    "genre": "Folk",
+    "venue": "Eventim Apollo",
+    "dates": [
+     "2027-01-28",
+     "2027-01-29"
+    ],
+    "price": 43.25,
+    "review": "Live Nation shows both nights sold out, though other sellers still list seats. No recent live reviews found.",
+    "links": [
+     {
+      "name": "AXS",
+      "url": "https://www.axs.com/events/1642648/first-aid-kit-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "Live Nation, 28 Jan",
+      "url": "https://www.livenation.co.uk/event/first-aid-kit-visions-of-the-past-tour-london-tickets-edp1702118",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": null,
+    "title": "Holly Humberstone",
+    "genre": "Pop",
+    "venue": "O2 Academy Brixton",
+    "dates": [
+     "2027-01-26"
+    ],
+    "review": "Cruel World tour with Chloe Qisha supporting. No recent live reviews found.",
+    "links": [
+     {
+      "name": "StubHub",
+      "url": "https://www.stubhub.co.uk/holly-humberstone-tickets-london-o2-academy-brixton-26-1-2027/event/107665127/",
+      "kind": "resale",
+      "price": 97
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "low",
+    "title": "Bonobo",
+    "genre": "Electronic",
+    "venue": "Alexandra Palace",
+    "dates": [
+     "2027-02-26",
+     "2027-02-27"
+    ],
+    "price": 35,
+    "review": "Live band show for Distance In Static. DICE has the 26th sold out but still listed the 27th. No recent live reviews found.",
+    "links": [
+     {
+      "name": "DICE, 27 Feb",
+      "url": "https://dice.fm/event/xegq53-bonobo-distance-in-static-live-27th-feb-alexandra-palace-london-tickets",
+      "kind": "agent",
+      "price": 42.3
+     },
+     {
+      "name": "Songkick, 27 Feb",
+      "url": "https://www.songkick.com/concerts/43414176-bonobo-at-alexandra-palace",
+      "kind": "agent",
+      "price": 35
+     },
+     {
+      "name": "StubHub, 27 Feb",
+      "url": "https://www.stubhub.co.uk/bonobo-tickets-london-alexandra-palace-27-2-2027/event/107666293/",
+      "kind": "resale",
+      "price": 81
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "who": "critics",
+    "status": "low",
+    "title": "Fontaines D.C.",
+    "by": "with Little Simz and Viagra Boys",
+    "genre": "Rock",
+    "venue": "London Stadium",
+    "dates": [
+     "2027-07-09"
+    ],
+    "price": 61.25,
+    "review": "Their biggest London headline show, with a strong support bill. No recent live reviews found.",
+    "links": [
+     {
+      "name": "Time Out ticket guide",
+      "url": "https://www.timeout.com/uk/news/fontaines-dc-stadium-tour-2027-dates-tickets-prices-113026",
+      "kind": "agent",
+      "price": 61.25
+     },
+     {
+      "name": "Songkick",
+      "url": "https://songkick.com/concerts/43397416-fontaines-dc-at-london-stadium-queen-elizabeth",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "Nothing But Thieves",
+    "by": "grandson, Tom A. Smith",
+    "venue": "The O2",
+    "dates": [
+     "2027-02-05"
+    ],
+    "genre": "Rock",
+    "status": "on",
+    "sale": null,
+    "alert": null,
+    "price": null,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": "The Stray Dogs World Tour. Standing is 16 and over, and under 15s in seats need an adult.",
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "Live Nation",
+      "url": "https://www.livenation.co.uk/event/nothing-but-thieves-the-stray-dogs-world-tour-london-tickets-edp1676241",
+      "kind": "agent",
+      "price": null
+     },
+     {
+      "name": "AXS",
+      "url": "https://www.axs.com/events/1464741/nothing-but-thieves-tickets",
+      "kind": "agent",
+      "price": null
+     },
+     {
+      "name": "StubHub",
+      "url": "https://www.stubhub.co.uk/nothing-but-thieves-tickets-london-the-o2-arena-5-2-2027/event/107198109/",
+      "kind": "resale",
+      "price": 92.01
+     }
+    ],
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Deep Purple",
+    "by": null,
+    "venue": "Royal Albert Hall",
+    "dates": [
+     "2027-03-04"
+    ],
+    "genre": "Rock",
+    "status": "on",
+    "sale": null,
+    "alert": null,
+    "price": 55,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": "Moved to this date from November 2026. The hall says it will contact people who already have tickets.",
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "Royal Albert Hall",
+      "url": "https://www.royalalberthall.com/tickets/events/2027/deep-purple",
+      "kind": "official",
+      "price": 55
+     }
+    ],
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Deep Purple",
+    "by": null,
+    "venue": "Eventim Apollo",
+    "dates": [
+     "2027-03-03"
+    ],
+    "genre": "Rock",
+    "status": "on",
+    "sale": null,
+    "alert": null,
+    "price": null,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": "Moved to this date from November 2026.",
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "AXS",
+      "url": "https://www.axs.com/events/1223737/deep-purple-rescheduled-tickets",
+      "kind": "agent",
+      "price": null
+     },
+     {
+      "name": "StubHub",
+      "url": "https://www.stubhub.ie/deep-purple-tickets-london-eventim-apollo-3-3-2027/event/107016523/",
+      "kind": "resale",
+      "price": null
+     }
+    ],
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "BABYMONSTER",
+    "by": null,
+    "venue": "OVO Arena Wembley",
+    "dates": [
+     "2027-03-31"
+    ],
+    "genre": "Pop",
+    "status": "on",
+    "sale": null,
+    "alert": null,
+    "price": null,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": "The only UK date announced on the group’s CHOOM world tour.",
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "OVO Arena Wembley",
+      "url": "https://www.ovoarena.co.uk/",
+      "kind": "official",
+      "price": null
+     }
+    ],
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Anthrax",
+    "by": null,
+    "venue": "OVO Arena Wembley",
+    "dates": [
+     "2027-04-10"
+    ],
+    "genre": "Rock",
+    "status": "on",
+    "sale": null,
+    "alert": null,
+    "price": null,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": null,
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "OVO Arena Wembley",
+      "url": "https://www.ovoarena.co.uk/",
+      "kind": "official",
+      "price": null
+     }
+    ],
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Ren",
+    "by": null,
+    "venue": "OVO Arena Wembley",
+    "dates": [
+     "2027-04-17"
+    ],
+    "genre": "Hip-hop",
+    "status": "on",
+    "sale": null,
+    "alert": null,
+    "price": null,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": "An extra date added by the venue.",
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "OVO Arena Wembley",
+      "url": "https://www.ovoarena.co.uk/",
+      "kind": "official",
+      "price": null
+     }
+    ],
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Within Temptation",
+    "by": null,
+    "venue": "OVO Arena Wembley",
+    "dates": [
+     "2027-11-13"
+    ],
+    "genre": "Rock",
+    "status": "on",
+    "sale": null,
+    "alert": null,
+    "price": null,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": "Part of the Through Fire & Ashes Tour.",
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "OVO Arena Wembley",
+      "url": "https://www.ovoarena.co.uk/",
+      "kind": "official",
+      "price": null
+     }
+    ],
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

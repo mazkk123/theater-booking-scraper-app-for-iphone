@@ -1,0 +1,628 @@
+{
+ "city-london": {
+  "at": "2026-12-30T20:32:24.324Z",
+  "sales": [
+   {
+    "text": "London Theatre Direct winter sale",
+    "detail": "Up to 50% off, tickets from £15. Ends 3 January.",
+    "ends": "2027-01-03",
+    "url": "https://www.londontheatredirect.com/news/winter-theatre-sale"
+   },
+   {
+    "text": "Official London Theatre New Year Sale",
+    "detail": "Prices revealed Tuesday 5 January, 10am.",
+    "ends": "2027-02-28",
+    "url": "https://officiallondontheatre.com/sale/"
+   }
+  ],
+  "shows": [
+   {
+    "title": "The Mousetrap",
+    "by": "Agatha Christie",
+    "venue": "St Martin's Theatre",
+    "to": "2027-07-17",
+    "price": 31,
+    "rating": 4.5,
+    "n": 5180,
+    "who": "audience",
+    "src": "London Theatre",
+    "srcUrl": "https://www.londontheatre.co.uk/show/333-mousetrap-tickets",
+    "review": "Audiences praise the acting, pacing and the old theatre itself. Common complaints are tight legroom upstairs and a dated feel.",
+    "deal": {
+     "pct": 38,
+     "text": "Save 38% on selected dates",
+     "detail": "Listed on London Theatre. TodayTix shows £25 for 6 January.",
+     "url": "https://www.londontheatre.co.uk/whats-on/theatre-ticket-offers/jan"
+    },
+    "links": [
+     {
+      "name": "The Mousetrap",
+      "url": "https://uk.the-mousetrap.co.uk/",
+      "kind": "official"
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/333-mousetrap",
+      "kind": "agent",
+      "price": 25
+     },
+     {
+      "name": "Official London Theatre",
+      "url": "https://officiallondontheatre.com/show/the-mousetrap-92715/",
+      "kind": "agent"
+     },
+     {
+      "name": "London Box Office",
+      "url": "https://www.londonboxoffice.co.uk/mousetrap-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "SeatPlan",
+      "url": "https://seatplan.com/london/the-mousetrap-tickets/",
+      "kind": "agent"
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/333-mousetrap-tickets",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "Witness for the Prosecution",
+    "by": "Agatha Christie",
+    "venue": "London County Hall",
+    "to": "2027-09-19",
+    "price": 20,
+    "rating": 4.8,
+    "n": 3136,
+    "who": "audience",
+    "src": "London Theatre Direct",
+    "srcUrl": "https://www.londontheatredirect.com/play/witness-for-the-prosecution-tickets",
+    "review": "A courtroom thriller staged in a real council chamber, and among the best audience scores in the city. Some listings still give an April end date.",
+    "links": [
+     {
+      "name": "Witness County Hall",
+      "url": "https://witnesscountyhall.com/",
+      "kind": "official"
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/25334-witness-for-the-prosecution",
+      "kind": "agent",
+      "price": 20
+     },
+     {
+      "name": "London Theatre Direct",
+      "url": "https://www.londontheatredirect.com/play/witness-for-the-prosecution-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/25334-witness-for-the-prosecution-tickets",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "Harry Potter and the Cursed Child",
+    "by": "Jack Thorne",
+    "venue": "Palace Theatre",
+    "to": "2027-09-05",
+    "price": 31,
+    "rating": 4.8,
+    "n": 2968,
+    "who": "audience",
+    "src": "SeatPlan",
+    "srcUrl": "https://seatplan.com/london/harry-potter-and-the-cursed-child-tickets/",
+    "review": "Now one show instead of two parts. Audiences love the effects and cast, though some balcony seats miss part of the staging.",
+    "links": [
+     {
+      "name": "Harry Potter the Play",
+      "url": "https://www.harrypottertheplay.com/uk/",
+      "kind": "official"
+     },
+     {
+      "name": "London Theatre Direct",
+      "url": "https://www.londontheatredirect.com/play/harry-potter-and-the-cursed-child-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "London Box Office",
+      "url": "https://www.londonboxoffice.co.uk/harry-potter-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "SeatPlan",
+      "url": "https://seatplan.com/london/harry-potter-and-the-cursed-child-tickets/",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "The Rise and Fall of Little Voice",
+    "by": "Jim Cartwright",
+    "venue": "National Theatre, Dorfman",
+    "to": "2027-01-23",
+    "price": 20,
+    "rating": 4.3,
+    "n": 11,
+    "who": "critics",
+    "rated": "2026-12-11",
+    "src": "Best of Theatre round-up",
+    "srcUrl": "https://www.bestoftheatre.co.uk/blog/post/review-roundup-the-rise-and-fall-of-little-voice-national-theatre",
+    "review": "Francesca Mills is the reason to go: critics agree on her singing and her lead performance. A few found the comedy too broad.",
+    "links": [
+     {
+      "name": "National Theatre",
+      "url": "https://www.nationaltheatre.org.uk/productions/the-rise-and-fall-of-little-voice/",
+      "kind": "official",
+      "price": 20
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "Cloud 9",
+    "by": "Caryl Churchill",
+    "venue": "National Theatre, Lyttelton",
+    "to": "2027-01-13",
+    "rating": 5,
+    "n": 1,
+    "who": "critics",
+    "rated": "2026-12-03",
+    "src": "West End Best Friend",
+    "srcUrl": "https://www.westendbestfriend.co.uk/news/review-cloud-9-national-theatre",
+    "review": "Dominic Cooke’s revival is widely admired and still provocative. Two reviewers found its two halves an awkward fit. The score comes from a single critic.",
+    "links": [
+     {
+      "name": "National Theatre",
+      "url": "https://www.nationaltheatre.org.uk/whats-on/",
+      "kind": "official"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "Mother Russia",
+    "by": "Lauren Yee",
+    "venue": "Hampstead Theatre",
+    "to": "2027-02-06",
+    "rating": 4.3,
+    "n": 3,
+    "who": "critics",
+    "rated": "2026-12-18",
+    "src": "London Theatre and two others",
+    "srcUrl": "https://www.londontheatre.co.uk/reviews/mother-russia-review-hampstead-theatre",
+    "review": "A camp, fast comedy about 1990s Russia, with Lucy McCormick singled out in the title role. It takes a while to settle. No interval.",
+    "links": [
+     {
+      "name": "Hampstead Theatre",
+      "url": "https://www.hampsteadtheatre.com/",
+      "kind": "official"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "Jumpers",
+    "by": "Tom Stoppard",
+    "venue": "Hampstead Theatre",
+    "to": "2027-01-23",
+    "rating": 3,
+    "n": 2,
+    "who": "critics",
+    "rated": "2026-12-08",
+    "src": "Time Out and London Box Office",
+    "srcUrl": "https://www.timeout.com/london/theatre/jumpers-2-review",
+    "review": "Critics are split. The staging and acrobatics impress, but several felt the ideas swamp the drama.",
+    "links": [
+     {
+      "name": "Hampstead Theatre",
+      "url": "https://www.hampsteadtheatre.com/",
+      "kind": "official"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "The Jungle Book",
+    "by": "Anupama Chandrasekhar",
+    "venue": "National Theatre, Olivier",
+    "to": "2027-02-06",
+    "price": 30,
+    "rating": 3.5,
+    "n": 2,
+    "who": "critics",
+    "rated": "2026-12-01",
+    "src": "Time Out and London Theatre",
+    "srcUrl": "https://www.londontheatre.co.uk/reviews/the-jungle-book-review-national-theatre",
+    "review": "A big family spectacle with beautiful puppets. Some critics found the storytelling hollow underneath.",
+    "links": [
+     {
+      "name": "National Theatre",
+      "url": "https://www.nationaltheatre.org.uk/productions/the-jungle-book/",
+      "kind": "official"
+     },
+     {
+      "name": "SeatPlan",
+      "url": "https://seatplan.com/london/the-jungle-book-tickets/",
+      "kind": "agent",
+      "price": 30
+     },
+     {
+      "name": "London Box Office",
+      "url": "https://www.londonboxoffice.co.uk/jungle-book-tickets",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "The Guilty",
+    "venue": "Harold Pinter Theatre",
+    "from": "2027-01-16",
+    "to": "2027-04-03",
+    "price": 33,
+    "review": "Russell Tovey’s 65-minute solo thriller about a 999 call, moving up from a sold-out Donmar run. The Guardian called him “commanding”.",
+    "links": [
+     {
+      "name": "The Guilty",
+      "url": "https://theguiltyplay.com/",
+      "kind": "official"
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/48398-the-guilty",
+      "kind": "agent",
+      "price": 33
+     },
+     {
+      "name": "West End Theatre",
+      "url": "https://www.westendtheatre.com/334446/shows/the-guilty-tickets/",
+      "kind": "agent",
+      "price": 36
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/48398-the-guilty",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "John Proctor is the Villain",
+    "by": "Kimberly Belflower",
+    "venue": "Wyndham's Theatre",
+    "from": "2027-02-02",
+    "to": "2027-04-24",
+    "price": 54,
+    "rating": 4.3,
+    "n": 6,
+    "who": "critics",
+    "src": "West End Theatre",
+    "srcUrl": "https://www.westendtheatre.com/319987/shows/john-proctor-is-the-villain-tickets/",
+    "review": "Students take apart The Crucible in this Broadway hit. The rating carries over from its sold-out Royal Court run.",
+    "links": [
+     {
+      "name": "SeatPlan",
+      "url": "https://seatplan.com/london/john-proctor-is-the-villain-tickets/",
+      "kind": "agent",
+      "price": 54
+     },
+     {
+      "name": "London Theatre Direct",
+      "url": "https://www.londontheatredirect.com/play/john-proctor-is-the-villain-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "London Box Office",
+      "url": "https://www.londonboxoffice.co.uk/john-proctor-is-the-villain-tickets",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "Purpose",
+    "by": "Branden Jacobs-Jenkins",
+    "venue": "Royal Court Theatre",
+    "from": "2027-01-16",
+    "to": "2027-02-27",
+    "price": 15,
+    "review": "Pulitzer and Tony winner about a political family, in its European premiere, directed by Phylicia Rashad. No London reviews yet.",
+    "deal": {
+     "text": "Every ticket £15 on Mondays",
+     "detail": "On sale from 9am on the day, box office only.",
+     "url": "https://royalcourttheatre.com/events/purpose/"
+    },
+    "links": [
+     {
+      "name": "Royal Court",
+      "url": "https://royalcourttheatre.com/events/purpose/",
+      "kind": "official",
+      "price": 15
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/48502-purpose",
+      "kind": "agent"
+     },
+     {
+      "name": "tixuk",
+      "url": "https://boxoffice.tixuk.com/london/shows/48502-purpose",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "Henry V",
+    "by": "William Shakespeare",
+    "venue": "The Old Vic",
+    "from": "2027-01-27",
+    "to": "2027-03-27",
+    "review": "Damian Lewis leads Rupert Goold’s first Old Vic production. No reviews yet, and listed prices vary widely between sellers.",
+    "links": [
+     {
+      "name": "The Old Vic",
+      "url": "https://www.oldvictheatre.com/",
+      "kind": "official"
+     },
+     {
+      "name": "London Box Office",
+      "url": "https://www.londonboxoffice.co.uk/henry-v-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "SeatPlan",
+      "url": "https://seatplan.com/london/henry-v-tickets/",
+      "kind": "agent"
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/48607-henry-v-old-vic",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "Oh, Mary!",
+    "by": "Cole Escola",
+    "venue": "Trafalgar Theatre",
+    "to": "2027-06-05",
+    "rating": 4.6,
+    "n": 5000,
+    "who": "audience",
+    "src": "TodayTix",
+    "srcUrl": "https://www.todaytix.com/london/shows/45447-oh-mary",
+    "review": "A dark 80-minute farce about Mary Todd Lincoln that divides people. Jane Krakowski plays Mary until 16 January, then Catherine Tate from 18 January to 27 February.",
+    "links": [
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/45447-oh-mary",
+      "kind": "agent"
+     },
+     {
+      "name": "Ticketmaster",
+      "url": "https://www.ticketmaster.co.uk/oh-mary-tickets/artist/5636518",
+      "kind": "agent"
+     },
+     {
+      "name": "London Box Office",
+      "url": "https://www.londonboxoffice.co.uk/oh-mary-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "SeatPlan",
+      "url": "https://seatplan.com/london/oh-mary-tickets/",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Jaja's African Hair Braiding",
+    "by": "Jocelyn Bioh",
+    "venue": "Lyric Hammersmith",
+    "from": "2027-01-28",
+    "to": "2027-02-27",
+    "price": 10,
+    "review": "One hot day in a Harlem salon, back after a well-liked 2026 run. No scored reviews of the return yet.",
+    "deal": {
+     "text": "£10 preview tickets",
+     "detail": "Direct from the Lyric, on preview performances.",
+     "url": "https://lyric.co.uk/shows/jajas-african-hair-braiding-2027/"
+    },
+    "links": [
+     {
+      "name": "Lyric Hammersmith",
+      "url": "https://lyric.co.uk/shows/jajas-african-hair-braiding-2027/",
+      "kind": "official",
+      "price": 10
+     },
+     {
+      "name": "Gigantic",
+      "url": "https://www.gigantic.com/jaja-s-african-hair-braiding-tickets",
+      "kind": "agent"
+     },
+     {
+      "name": "SeatPlan",
+      "url": "https://seatplan.com/london/jajas-african-hair-braiding-tickets/",
+      "kind": "agent"
+     },
+     {
+      "name": "London Box Office",
+      "url": "https://www.londonboxoffice.co.uk/jajas-african-hair-braiding-tickets",
+      "kind": "agent"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "Suddenly Last Summer",
+    "by": "Tennessee Williams",
+    "venue": "National Theatre, Olivier",
+    "from": "2027-02-19",
+    "to": "2027-04-24",
+    "review": "Emma Corrin and Harriet Walter, directed by Michael Grandage. Not open yet.",
+    "links": [
+     {
+      "name": "National Theatre",
+      "url": "https://www.nationaltheatre.org.uk/whats-on/",
+      "kind": "official"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "Mr Loverman",
+    "by": "Natasha Gordon",
+    "venue": "National Theatre, Lyttelton",
+    "from": "2027-02-25",
+    "to": "2027-04-24",
+    "review": "World premiere, adapted from Bernardine Evaristo’s novel. Not open yet.",
+    "links": [
+     {
+      "name": "National Theatre",
+      "url": "https://www.nationaltheatre.org.uk/whats-on/",
+      "kind": "official"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "Samira",
+    "by": "Carmen Nasr",
+    "venue": "National Theatre, Dorfman",
+    "from": "2027-02-04",
+    "to": "2027-03-13",
+    "review": "New play set during the Arab Spring, directed by Emily Burns. Not open yet.",
+    "links": [
+     {
+      "name": "National Theatre",
+      "url": "https://www.nationaltheatre.org.uk/whats-on/",
+      "kind": "official"
+     }
+    ],
+    "cur": "£",
+    "checked": "2026-12-28"
+   },
+   {
+    "title": "August: Osage County",
+    "by": "Tracy Letts",
+    "genre": "Drama",
+    "venue": "Noël Coward Theatre",
+    "from": "2027-01-20",
+    "to": "2027-04-10",
+    "price": 15,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": "Lesley Manville and Anna Maxwell Martin lead Jeremy Herrin’s revival of this American family drama. No reviews yet, and it runs about 3 hours 20 minutes.",
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "August: Osage County",
+      "url": "https://augustosagecountyplay.com/ticket-info/",
+      "kind": "official",
+      "price": 15
+     },
+     {
+      "name": "Noël Coward Theatre",
+      "url": "https://www.noelcowardtheatre.co.uk/",
+      "kind": "official",
+      "price": null
+     },
+     {
+      "name": "Official London Theatre",
+      "url": "https://officiallondontheatre.com/show/august-osage-county-111475259/",
+      "kind": "agent",
+      "price": null
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/48743-august-osage-county",
+      "kind": "agent",
+      "price": null
+     },
+     {
+      "name": "London Theatre Direct",
+      "url": "https://www.londontheatredirect.com/play/august-osage-county-tickets",
+      "kind": "agent",
+      "price": null
+     }
+    ],
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "The King's Ransom",
+    "by": "Stuart Slade",
+    "genre": "Comedy",
+    "venue": "Donmar Warehouse",
+    "from": null,
+    "to": "2027-02-06",
+    "price": null,
+    "cur": "£",
+    "rating": 2.8,
+    "n": 9,
+    "who": "critics",
+    "rated": "2026-12-20",
+    "src": "Best of Theatre round-up and other critics",
+    "srcUrl": "https://www.bestoftheatre.co.uk/blog/post/review-roundup-the-kings-ransom-donmar-warehouse",
+    "review": "Critics enjoy Charlie Cox and the true story of a 1977 plot to steal Elvis’s body. Many found the script silly and uneven.",
+    "video": null,
+    "deal": null,
+    "links": [],
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Monument",
+    "by": null,
+    "genre": "Drama",
+    "venue": "Royal Court Theatre, Upstairs",
+    "from": null,
+    "to": "2027-01-23",
+    "price": null,
+    "cur": "£",
+    "rating": 4.3,
+    "n": 3,
+    "who": "critics",
+    "rated": "2026-12-16",
+    "src": "Time Out, London Theatre and London Box Office",
+    "srcUrl": "https://www.timeout.com/london/theatre/monument-1-review",
+    "review": "An immersive play that casts the audience as a village meeting after a tragedy, widely called gripping. Time Out found some speeches a little blunt.",
+    "video": null,
+    "deal": null,
+    "links": [],
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}
