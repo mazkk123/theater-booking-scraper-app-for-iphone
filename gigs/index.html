@@ -98,13 +98,14 @@ body{padding-bottom:64px}
 .dx{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:7px 12px;background:var(--bg);border-bottom:1px solid var(--line)}.dx button{font-weight:600}
 @media(min-width:700px){#det{margin:auto;border-radius:20px}}
 .web .chk{display:none}
+.scan{display:none}.web .scan{display:grid;place-items:center;width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;color:inherit}.web .find{grid-template-columns:minmax(0,1fr) auto auto}
 </style></head><body>
 <header><svg id="stage" aria-hidden="true" preserveAspectRatio="none"></svg><div class="in"><h1>Front row gigs</h1>
 <div class="bar"><select id="city" aria-label="City"></select><button id="go">Refresh</button></div>
 <form id="cityForm" hidden><input id="cityName" placeholder="Type any city" aria-label="City name" maxlength="50"><button>Go</button></form>
 <p id="when"></p></div></header>
 <div class="in"><div class="views"><button id="vB">Browse</button><button id="vS">Shortlist</button></div></div>
-<div id="tools"><div class="in"><div class="find"><input id="q" type="search" placeholder="Search artist or venue" aria-label="Search"><button id="fOpen">Filters</button></div><div id="quick"></div><div id="pills"></div></div></div>
+<div id="tools"><div class="in"><div class="find"><input id="q" type="search" placeholder="Search artist or venue" aria-label="Search"><a class="scan" href="../scan/" aria-label="Scan a poster"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg></a><button id="fOpen">Filters</button></div><div id="quick"></div><div id="pills"></div></div></div>
 <dialog id="det" aria-label="Details"><div class="dx"><button id="detX">Close</button></div><div id="detIn"></div></dialog>
 <dialog id="fil" aria-labelledby="filT"><h2 id="filT">Filters</h2><label for="venue">Venue</label><select id="venue"></select><label for="day">On a date</label><input id="day" type="date" style="width:100%"><label for="sort">Sort by</label><select id="sort" aria-label="Sort by"><option value="top">Top picks</option><option value="date">Soonest</option><option value="rate">Highest rated</option><option value="new">Newest review</option><option value="deal">Biggest deal</option><option value="price">Cheapest</option></select><div id="chips"></div><div class="end"><button id="fClear">Clear</button><button id="fDone">Show</button></div></dialog>
 <main class="in"><div id="cats"></div><div id="short" hidden></div><div id="prog" role="status" hidden></div><div id="sales"></div><div id="media"></div><div class="cnt"><p id="count"></p><div><button id="sortB" aria-label="Change sort order">Sort</button></div></div><div id="list"></div><div id="empty"></div>

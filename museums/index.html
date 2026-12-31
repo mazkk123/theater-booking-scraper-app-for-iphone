@@ -103,6 +103,7 @@ body{padding-bottom:64px}
 @media(min-width:700px){#wall{height:130px;width:max(100%,900px)}#det{margin:auto;border-radius:20px}}
 header h1{font-size:clamp(18px,5.200vw,44px)}#country{width:146px}
 .web .chk{display:none}
+.scan{display:none}.web .scan{display:grid;place-items:center;width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;color:inherit}.web .find{grid-template-columns:minmax(0,1fr) auto auto}
 </style></head><body>
 <header><div class="in"><h1>Front row museums</h1>
 <div class="bar"><select id="country" aria-label="Country"></select><button id="go">Refresh</button></div>
@@ -119,7 +120,7 @@ header h1{font-size:clamp(18px,5.200vw,44px)}#country{width:146px}
 <path fill="#cfe0d8" d="M715 13h58v82h-58z"/><path fill="#6b8f7f" d="M715 80h58v15h-58z"/><path fill="#fff" d="M732 60h24l-4 24h-16z"/><path stroke="#35604c" stroke-width="3" fill="none" d="M744 60V38M744 52l-11-14M744 50l12-16"/><circle cx="744" cy="33" r="9" fill="#ff6a45"/><circle cx="731" cy="36" r="7" fill="#f2c230"/><circle cx="757" cy="33" r="7" fill="#f7a3b5"/>
 <path fill="#f3e2c4" d="M829 29h48v56h-48z"/><path fill="#a8471f" d="M838 85V58l15-14 15 14v27z"/><path fill="#5c240d" d="M849 85V68h8v17z"/></svg></header>
 <div class="in"><div class="views"><button id="vB">Browse</button><button id="vS">Shortlist</button></div></div>
-<div id="tools"><div class="in"><div class="find"><input id="q" type="search" placeholder="Search museum or artist" aria-label="Search"><button id="fOpen">Filters</button></div><div id="quick"></div><div id="pills"></div></div></div>
+<div id="tools"><div class="in"><div class="find"><input id="q" type="search" placeholder="Search museum or artist" aria-label="Search"><a class="scan" href="../scan/" aria-label="Scan a poster"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg></a><button id="fOpen">Filters</button></div><div id="quick"></div><div id="pills"></div></div></div>
 <dialog id="det" aria-label="Details"><div class="dx"><button id="detX">Close</button></div><div id="detIn"></div></dialog>
 <dialog id="fil" aria-labelledby="filT"><h2 id="filT">Filters</h2><label for="town">City</label><select id="town"></select><label for="day">Open on a date</label><input id="day" type="date" style="width:100%"><label for="sort">Sort by</label><select id="sort" aria-label="Sort by"><option value="top">Top picks</option><option value="price">Lowest entry price</option><option value="rate">Highest rated</option><option value="end">Exhibitions ending soon</option><option value="late">Open latest today</option><option value="az">A to Z</option></select><div id="chips"></div><div class="end"><button id="fClear">Clear</button><button id="fDone">Show</button></div></dialog>
 <main class="in"><div id="cats"></div><div id="short" hidden></div><div id="prog" role="status" hidden></div><div id="offers"></div><div id="media"></div><div class="cnt"><p id="count"></p><div><button id="pickB">Compare</button><button id="sortB" aria-label="Change sort order">Sort</button></div></div><div id="list"></div><div id="empty"></div>

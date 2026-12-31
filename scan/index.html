@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Scan a poster</title>
+<meta name="description" content="Photograph a poster or banner for a play, film, museum or gig and go straight to booking.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7d0f20"><meta name="apple-mobile-web-app-title" content="Scan"><link rel="apple-touch-icon" href="../plays/img/icon.png"><link rel="icon" href="../plays/img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Rozha+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0a0e);--ink:light-dark(#260a10,#fbeef0);--soft:light-dark(#6d4a51,#d0aab1);--line:light-dark(#ead9dc,#47222a);--act:light-dark(#9c1228,#ffb3bf);--panel:light-dark(#fbf1f2,#2a1217);--red:#7d0f20;--tix:#ffd43b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+header{background:var(--red);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 0 16px}header a{color:#fff;display:inline-flex;align-items:center;min-height:44px}header h1{font-size:34px}
+.in{max-width:620px;margin:auto;padding-inline:16px}
+main{padding-block:18px calc(40px + env(safe-area-inset-bottom,0px))}
+button,input,.btn{font:inherit;color:inherit;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 14px}
+button,.btn{cursor:pointer;font-weight:600;touch-action:manipulation;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+:focus-visible,.btn:focus-within{outline:3px solid var(--tix);outline-offset:2px}
+.main{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:10px}.btn input{position:absolute;width:1px;height:1px;opacity:0}
+p{margin:0 0 12px}.soft{color:var(--soft);font-size:15px}
+#shot{position:relative;margin-top:16px;border-radius:12px;overflow:hidden;background:var(--panel);width:fit-content;max-width:100%;margin-inline:auto}
+#shot canvas{display:block;max-width:100%;max-height:46vh;-webkit-user-select:none;user-select:none}
+#shot.pick canvas{touch-action:none;cursor:crosshair}#box{position:absolute;border:3px solid var(--tix);box-shadow:0 0 0 2000px #0008;pointer-events:none}
+#pickB{margin:10px auto 0}
+#status{margin:14px 0 0;font-weight:600}progress{width:100%;height:8px;accent-color:var(--act)}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}label{display:block;font-weight:600;margin:20px 0 6px}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.kinds button{padding:0 4px;font-size:15px}.kinds [aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+section{margin-top:22px}section>h2{font-size:24px}
+article{padding:16px 0;border-bottom:1px solid var(--line)}article h2{font-size:26px}article p{margin:4px 0 12px}article .btn+.btn{margin-top:8px}
+.sell a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.sell span{color:var(--soft);font-size:14px;text-align:right}
+</style></head><body>
+<header><div class="in"><a href="../">Front row</a><h1>Scan a poster</h1></div></header>
+<main class="in">
+<p>Photograph a poster or banner for a play, film, museum or gig. Get close, so the title fills most of the picture.</p>
+<div class="two"><label class="btn main" style="margin:0">Take a photo<input id="cam" type="file" accept="image/*" capture="environment"></label><label class="btn" style="margin:0">Choose photo<input id="lib" type="file" accept="image/*"></label></div>
+<div id="shot" hidden><canvas id="cv"></canvas><div id="box" hidden></div></div>
+<button id="pickB" hidden>Read just the title</button>
+<div aria-live="polite"><p id="status" hidden></p></div><progress id="bar" max="1" value="0" aria-label="Reading the photo" hidden></progress>
+<div id="ask" hidden>
+<form id="form"><label for="t" style="grid-column:1/-1;margin-bottom:-4px">Title</label><input id="t" autocomplete="off" enterkeyhint="search" maxlength="120"><button>Find</button></form>
+<div class="kinds" id="kinds" role="group" aria-label="What is it?"></div></div>
+<section id="out"></section>
+<p class="soft" style="margin-top:28px">The photo is read on your phone and is not uploaded. The first scan downloads about 7 MB. <button id="typeB" style="display:inline;border:0;padding:0;min-height:0;background:none;text-decoration:underline;color:var(--act)">Type a title instead</button></p>
+</main>
+<script src="ocr/tesseract.min.js"></script>
+<script src="match.js"></script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KIND={play:'Play',film:'Film',museum:'Museum',gig:'Gig'},today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());
+const nice=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const safe=u=>{try{return new URL(u).protocol==='https:'?u:null}catch{return null}};
+let kind='play',items=[],found=[],busy=0,worker=null,pick=false;
+
+// ---- the listings the other pages use
+const ready=(async()=>{
+ const get=async p=>{const gh=location.hostname.match(/^([\w-]+)\.github\.io$/),o={cache:'no-cache'};
+  if(gh)try{const r=await fetch(`https://raw.githubusercontent.com/${gh[1]}/${location.pathname.split('/')[1]}/main/${p}/data.json`,o);if(r.ok)return await r.json()}catch{}
+  try{const r=await fetch(`../${p}/data.json`,o);return r.ok?await r.json():{}}catch{return{}}};
+ const[p,g,m]=await Promise.all(['plays','gigs','museums'].map(get)),t=today();
+ for(const v of Object.values(p))for(const s of v.shows||[])if(!s.to||s.to>=t)items.push({kind:'play',title:s.title,where:s.venue,when:s.from>t?`Opens ${nice(s.from)}${s.to?', until '+nice(s.to):''}`:s.to?'Until '+nice(s.to):'',price:s.price,links:s.links||[]});
+ for(const v of Object.values(g))for(const s of v.shows||[]){const d=(s.dates||[]).filter(x=>x>=t);if(d.length)items.push({kind:'gig',title:s.title,where:s.venue,when:nice(d[0])+(d.length>1?` and ${d.length-1} more date${d.length>2?'s':''}`:'')+(s.status==='sold'?'. Sold out':''),price:s.price,links:s.links||[]})}
+ for(const v of Object.values(m))for(const s of v.items||[]){const links=s.links||[];items.push({kind:'museum',title:s.title,where:s.city,when:'',price:s.price,links});
+  for(const x of s.shows||[])if(!x.to||x.to>=t)items.push({kind:'museum',title:x.title,where:s.title,when:x.from>t?`Opens ${nice(x.from)}${x.to?', until '+nice(x.to):''}`:x.to?'Until '+nice(x.to):'',price:x.price,links:[...(x.url?[{name:s.title,url:x.url,kind:'official'}]:[]),...links]})}
+})();
+
+// ---- reading the photo
+async function reader(){
+ if(!worker)worker=Tesseract.createWorker('eng',1,{workerPath:new URL('ocr/worker.min.js',location).href,workerBlobURL:false,corePath:new URL('ocr/tesseract-core-simd-lstm.wasm.js',location).href,langPath:new URL('ocr',location).href,logger:m=>{if(m.status==='recognizing text')$('bar').value=Math.max($('bar').value,m.progress)}});
+ try{return await worker}catch(e){worker=null;throw e}}
+// Grey copy of the picture (or of one box in it) with stretched contrast. Posters print titles in any colour, so
+// one version uses brightness and the other the strongest colour channel.
+function grey(src,b,mode){
+ const k=Math.min(3,1500/Math.max(b.w,b.h)),w=Math.max(1,Math.round(b.w*k)),h=Math.max(1,Math.round(b.h*k)),c=document.createElement('canvas');c.width=w;c.height=h;
+ const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,b.x,b.y,b.w,b.h,0,0,w,h);const im=x.getImageData(0,0,w,h),d=im.data,n=new Uint32Array(256);
+ for(let i=0;i<d.length;i+=4){const v=mode==='max'?Math.max(d[i],d[i+1],d[i+2]):mode==='min'?Math.min(d[i],d[i+1],d[i+2]):(d[i]*3+d[i+1]*6+d[i+2])/10|0;d[i]=v;n[v]++}
+ const at=q=>{let s=0;for(let v=0;v<256;v++){s+=n[v];if(s>=q*w*h)return v}return 255},lo=at(.02),hi=Math.max(lo+1,at(.98));
+ for(let i=0;i<d.length;i+=4)d[i]=d[i+1]=d[i+2]=Math.max(0,Math.min(255,(d[i]-lo)*255/(hi-lo)));
+ x.putImageData(im,0,0);return c}
+let photo=null;
+async function read(b){
+ const me=++busy;$('out').innerHTML='';$('ask').hidden=true;$('pickB').hidden=true;$('status').hidden=false;$('bar').hidden=false;$('bar').value=0;$('status').textContent='Reading the photo…';
+ let lines=[],passes=[],hits=[];
+ try{const w=await reader();await ready;const end=Date.now()+15000;
+  for(const mode of['grey','max','min']){
+   if(me!==busy)return;$('bar').value=0;await w.setParameters({tessedit_pageseg_mode:'11'});
+   const pic=grey(photo,b,mode),r=await Promise.race([w.recognize(pic,{},{blocks:true,text:false}),new Promise(k=>setTimeout(k,Math.max(0,end-Date.now())))]);
+   if(!r){worker=null;w.terminate();if(me!==busy)return;break} // very busy pictures can take a minute, so stop and offer the box
+   if(me!==busy)return;
+   passes.push(linesOf(r.data.blocks,pic.height));lines=passes.flat();hits=match(lines,items);if(hits[0]?.score>1)break}
+ }catch(e){console.error(e);if(me!==busy)return;$('status').textContent='The photo could not be read. Check your connection and try again, or type the title below.';$('bar').hidden=true;$('pickB').hidden=false;show([],'',kind);return}
+ $('bar').hidden=true;$('pickB').hidden=false;
+ const there=hits.length?[]:atVenue(lines,items);if(there.length){const v=there[0].item;
+  $('status').textContent=`This looks like ${v.where}. These are on or coming there. For something else, tap “Read just the title”.`;show(there.map(h=>h.item),'',v.kind);$('status').scrollIntoView({block:'start',behavior:'smooth'});return}
+ const g=guess(passes),k=kindOf(lines)||hits[0]?.item.kind||kind,title=hits[0]&&!(k==='film'&&hits[0].item.kind!=='film')?hits[0].item.title:g;
+ $('status').textContent=hits.length?(k==='play'&&hits[0].score<=1?'Found a match on stage. If this is a film poster, tap Film.':'Found a match.'):title?'Not in the listings. Check the title, then pick where to book.':'No title could be read. Tap “Read just the title” and draw a box round it, or type it below.';
+ show(hits.map(h=>h.item),title,k);$('status').scrollIntoView({block:'start',behavior:'smooth'})}
+async function open(file){
+ if(!file)return;const u=URL.createObjectURL(file),im=new Image();im.src=u;
+ try{await im.decode()}catch{busy++;$('bar').hidden=true;$('status').hidden=false;$('status').textContent='That file could not be opened as a photo.';return}finally{URL.revokeObjectURL(u)}
+ const k=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),c=$('cv');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ photo=c;$('shot').hidden=false;stopPick();read({x:0,y:0,w:c.width,h:c.height})}
+for(const i of['cam','lib'])$(i).onchange=e=>{const f=e.target.files[0];e.target.value='';open(f)};
+
+// ---- draw a box round the title
+let from=null;
+const stopPick=()=>{pick=false;from=null;$('shot').classList.remove('pick');$('box').hidden=true;$('pickB').textContent='Read just the title'};
+$('pickB').onclick=()=>{if(pick)return stopPick();pick=true;$('shot').classList.add('pick');$('pickB').textContent='Drag across the title, or tap here to cancel';$('shot').scrollIntoView({block:'nearest'})};
+const spot=e=>{const r=$('cv').getBoundingClientRect();return{x:Math.max(0,Math.min(r.width,e.clientX-r.left)),y:Math.max(0,Math.min(r.height,e.clientY-r.top)),k:$('cv').width/r.width}};
+const area=(a,b)=>({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)});
+$('cv').onpointerdown=e=>{if(!pick)return;from=spot(e);$('cv').setPointerCapture(e.pointerId)};
+$('cv').onpointermove=e=>{if(!from)return;const r=area(from,spot(e)),s=$('box').style;$('box').hidden=false;s.left=r.x+'px';s.top=r.y+'px';s.width=r.w+'px';s.height=r.h+'px'};
+$('cv').onpointercancel=()=>{from=null;$('box').hidden=true};
+$('cv').onpointerup=e=>{if(!from)return;const p=spot(e),r=area(from,p);from=null;if(r.w<20||r.h<10){$('box').hidden=true;return}stopPick();read({x:r.x*p.k,y:r.y*p.k,w:r.w*p.k,h:r.h*p.k})};
+
+// ---- results
+const A=(u,h,c='')=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener">${h}</a>`,g=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+function listing(s){
+ const l=s.links.filter(x=>safe(x.url)&&x.kind!=='resale'),main=l.find(x=>x.kind==='official')||l[0],rest=l.filter(x=>x!==main&&x.url!==main.url).slice(0,4),free=s.kind==='museum'&&s.price===0;
+ return `<article><h2>${esc(s.title)}</h2><p>${[KIND[s.kind],s.where,s.when].filter(Boolean).map(esc).join('<br>')}${free?'<br><b>Free entry</b>':s.price!=null?`<br><b>from £${s.price%1?s.price.toFixed(2):s.price}</b>`:''}</p>
+${main?A(main.url,(main.kind==='official'?(free?'Visit ':'Book at '):'Book with ')+esc(main.name),'btn main'):A(g(`"${s.title}" ${s.where||''} tickets`),'Find tickets','btn main')}
+${rest.length?`<div class="sell">${rest.map(x=>A(x.url,`<b>${esc(x.name)}</b><span>${x.price!=null?'from £'+x.price:'see prices'}</span>`)).join('')}</div>`:''}</article>`}
+const SITES={
+ film:t=>[['Showtimes near you',g(t+' film showtimes near me')],...['ODEON','Vue','Cineworld','Everyman','Picturehouse'].map(n=>[n,g(`${n} cinema "${t}" book tickets`)])],
+ play:t=>[['Tickets and dates',g(`"${t}" play tickets London`)],...['Official London Theatre','TodayTix','Ticketmaster'].map(n=>[n,g(`${n} "${t}" tickets`)])],
+ museum:t=>[['Official site and tickets',g(`"${t}" museum exhibition tickets official`)],['Art Fund',g(`Art Fund "${t}"`)]],
+ gig:t=>[['Tickets and dates',g(`"${t}" London concert tickets`)],...['Ticketmaster','AXS','See Tickets'].map(n=>[n,g(`${n} "${t}" London tickets`)])]};
+function show(list,title,k){found=list;kind=k;$('t').value=title;$('ask').hidden=false;draw()}
+function draw(){
+ $('kinds').innerHTML=Object.entries(KIND).map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===kind}">${n}</button>`).join('');
+ const t=$('t').value.trim(),same=found.filter(s=>s.kind===kind),other=found.filter(s=>s.kind!==kind);
+ const search=t?`<section><h2>${same.length?'Search elsewhere':'Book “'+esc(t)+'”'}</h2><div class="sell">${SITES[kind](t).map(([n,u])=>A(u,`<b>${n}</b><span>search</span>`)).join('')}</div></section>`:'';
+ $('out').innerHTML=same.map(listing).join('')+search+(other.length?`<section><h2>${same.length?'Other matches':'In our listings'}</h2>${other.map(listing).join('')}</section>`:'')}
+$('kinds').onclick=e=>{const k=e.target.dataset.k;if(k){kind=k;draw();$('kinds').querySelector(`[data-k="${k}"]`).focus()}};
+$('form').onsubmit=async e=>{e.preventDefault();$('t').blur();await ready;const t=$('t').value.trim();if(!t)return;found=match([{text:t,size:1}],items,.45).map(h=>h.item);if(found[0]&&!found.some(s=>s.kind===kind)&&kind!=='film')kind=found[0].kind;$('status').hidden=true;draw()};
+$('typeB').onclick=()=>{$('ask').hidden=false;draw();$('t').focus()};
+</script></body></html>
