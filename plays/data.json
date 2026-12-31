@@ -1,6 +1,6 @@
 {
  "city-london": {
-  "at": "2026-12-30T20:32:24.324Z",
+  "at": "2026-12-31T06:21:07.549Z",
   "sales": [
    {
     "text": "London Theatre Direct winter sale",
@@ -186,10 +186,23 @@
       "name": "National Theatre",
       "url": "https://www.nationaltheatre.org.uk/whats-on/",
       "kind": "official"
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/44291-cloud-9",
+      "kind": "agent",
+      "price": null
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/44291-cloud-9",
+      "kind": "agent",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2026-12-31",
+    "price": 28
    },
    {
     "title": "Mother Russia",
@@ -397,11 +410,25 @@
      {
       "name": "London Theatre",
       "url": "https://www.londontheatre.co.uk/show/48607-henry-v-old-vic",
-      "kind": "agent"
+      "kind": "agent",
+      "price": 21
+     },
+     {
+      "name": "Time Out",
+      "url": "https://www.timeout.com/london/theatre/henry-v-24",
+      "kind": "agent",
+      "price": 14.5
+     },
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/the-old-vic/henry-v/7563403",
+      "kind": "agent",
+      "price": 18
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2026-12-31",
+    "price": 14.5
    },
    {
     "title": "Oh, Mary!",
@@ -622,6 +649,144 @@
     "deal": null,
     "links": [],
     "checked": "2026-12-30"
+   },
+   {
+    "title": "The Popinjay Cavalier",
+    "by": "Quentin Tarantino",
+    "genre": null,
+    "venue": "Phoenix Theatre",
+    "from": "2027-02-23",
+    "to": "2027-06-13",
+    "price": 30,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": "Quentin Tarantino's first stage play, starring Sacha Baron Cohen. Previews start on 23 February and the official opening is 18 March, so there are no reviews yet.",
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "Official London Theatre",
+      "url": "https://officiallondontheatre.com/show/the-popinjay-cavalier-111478626/",
+      "kind": "agent",
+      "price": null
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/47823-the-popinjay-cavalier",
+      "kind": "agent",
+      "price": 54
+     },
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/phoenix-theatre/the-popinjay-cavalier/7547011",
+      "kind": "agent",
+      "price": 30
+     },
+     {
+      "name": "London Box Office",
+      "url": "https://www.londonboxoffice.co.uk/popinjay-cavalier-tickets",
+      "kind": "agent",
+      "price": 75
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/47823",
+      "kind": "agent",
+      "price": null
+     }
+    ],
+    "checked": "2026-12-31"
+   },
+   {
+    "title": "Murder in the Cathedral",
+    "by": "T. S. Eliot",
+    "genre": "Classic",
+    "venue": "Apollo Theatre",
+    "from": "2027-03-11",
+    "to": "2027-04-17",
+    "price": 28,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": "David Suchet plays Thomas Becket in a five-week run directed by Tom Littler. It has not opened in the West End yet.",
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/48788-murder-in-the-cathedral",
+      "kind": "agent",
+      "price": 28
+     },
+     {
+      "name": "London Box Office",
+      "url": "https://www.londonboxoffice.co.uk/murder-in-the-cathedral-tickets",
+      "kind": "agent",
+      "price": 30
+     },
+     {
+      "name": "London Theatre Direct",
+      "url": "https://www.londontheatredirect.com/play/murder-in-the-cathedral-tickets",
+      "kind": "agent",
+      "price": 31
+     },
+     {
+      "name": "Official London Theatre",
+      "url": "https://officiallondontheatre.com/show/murder-in-the-cathedral-111479506/",
+      "kind": "agent",
+      "price": null
+     }
+    ],
+    "checked": "2026-12-31"
+   },
+   {
+    "title": "King John",
+    "by": "William Shakespeare",
+    "genre": "Classic",
+    "venue": "Shakespeare's Globe, Sam Wanamaker Playhouse",
+    "from": "2027-02-20",
+    "to": "2027-04-11",
+    "price": 5,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": "Not open yet. The cheapest tickets are standing places at £5 to £10; the Globe lists gallery seats from £28.",
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "Shakespeare's Globe",
+      "url": "https://www.shakespearesglobe.com/whats-on/king-john/",
+      "kind": "official",
+      "price": 5
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/47382-king-john-globe",
+      "kind": "agent",
+      "price": 8
+     },
+     {
+      "name": "London Theatre Direct",
+      "url": "https://www.londontheatredirect.com/play/king-john-tickets",
+      "kind": "agent",
+      "price": null
+     }
+    ],
+    "checked": "2026-12-31"
    }
   ]
  }

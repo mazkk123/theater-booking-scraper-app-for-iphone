@@ -1,6 +1,6 @@
 {
  "city-london": {
-  "at": "2026-12-30T20:32:24.622Z",
+  "at": "2026-12-31T06:21:07.962Z",
   "sales": [],
   "shows": [
    {
@@ -674,10 +674,16 @@
       "name": "Teenage Cancer Trust",
       "url": "https://www.teenagecancertrust.org/events/music-and-entertainment/teenage-cancer-trust-concert-royal-albert-hall",
       "kind": "official"
+     },
+     {
+      "name": "Teenage Cancer Trust",
+      "url": "https://www.teenagecancertrust.org/gigs",
+      "kind": "official",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2026-12-31"
    },
    {
     "who": "critics",
@@ -744,10 +750,16 @@
       "url": "https://www.stubhub.co.uk/holly-humberstone-tickets-london-o2-academy-brixton-26-1-2027/event/107665127/",
       "kind": "resale",
       "price": 97
+     },
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/o2-academy-brixton/holly-humberstone/7526133",
+      "kind": "agent",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2026-12-31"
    },
    {
     "who": "critics",
@@ -1053,6 +1065,117 @@
      }
     ],
     "checked": "2026-12-30"
+   },
+   {
+    "title": "Bullet for My Valentine",
+    "by": "with Pendulum and Dark Divine",
+    "venue": "The O2",
+    "dates": [
+     "2027-02-26"
+    ],
+    "genre": "Metal",
+    "status": null,
+    "sale": null,
+    "alert": null,
+    "price": null,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": null,
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/the-o2/bullet-for-my-valentine/7538690",
+      "kind": "agent",
+      "price": null
+     },
+     {
+      "name": "StubHub",
+      "url": "https://stubhub.ie/bullet-for-my-valentine-tickets/performer/139637/",
+      "kind": "resale",
+      "price": null
+     }
+    ],
+    "checked": "2026-12-31"
+   },
+   {
+    "title": "Pet Shop Boys",
+    "by": null,
+    "venue": "The O2",
+    "dates": [
+     "2027-07-09",
+     "2027-07-10"
+    ],
+    "genre": "Pop",
+    "status": null,
+    "sale": null,
+    "alert": null,
+    "price": null,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": null,
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/the-o2/pet-shop-boys/7559625",
+      "kind": "agent",
+      "price": null
+     }
+    ],
+    "checked": "2026-12-31"
+   },
+   {
+    "title": "Jamiroquai",
+    "by": null,
+    "venue": "The O2",
+    "dates": [
+     "2027-07-15",
+     "2027-07-16",
+     "2027-07-19"
+    ],
+    "genre": "Funk",
+    "status": null,
+    "sale": null,
+    "alert": null,
+    "price": null,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": null,
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/the-o2/jamiroquai/7558614",
+      "kind": "agent",
+      "price": null
+     },
+     {
+      "name": "See Tickets",
+      "url": "https://visitgreenwich.seetickets.com/event/jamiroquai/the-o2-arena/3232384",
+      "kind": "resale",
+      "price": null
+     }
+    ],
+    "checked": "2026-12-31"
    }
   ]
  }

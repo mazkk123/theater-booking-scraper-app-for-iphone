@@ -251,13 +251,23 @@
       "title": "Vanessa Bell and Duncan Grant",
       "to": "2027-04-11",
       "price": null,
-      "url": "https://www.tate.org.uk/whats-on"
+      "url": "https://www.tate.org.uk/press/press-releases/vanessa-bell--duncan-grant-inside-bloomsbury",
+      "from": "2026-11-12",
+      "note": "Members free. Half price with a National Art Pass."
      },
      {
       "title": "Zineb Sedira",
       "to": "2027-01-17",
       "price": 0,
       "url": "https://www.tate.org.uk/whats-on"
+     },
+     {
+      "title": "Sonia Boyce",
+      "from": "2027-03-24",
+      "to": "2027-08-22",
+      "price": null,
+      "url": null,
+      "note": null
      }
     ],
     "links": [
@@ -268,7 +278,7 @@
      }
     ],
     "country": "United Kingdom",
-    "checked": "2026-12-28"
+    "checked": "2026-12-31"
    },
    {
     "cur": "GBP",
@@ -309,6 +319,14 @@
       "to": "2027-01-10",
       "price": 17,
       "url": "https://www.vam.ac.uk/whatson"
+     },
+     {
+      "title": "Punk to Pop",
+      "from": "2027-03-13",
+      "to": "2028-01-02",
+      "price": 29,
+      "url": "https://www.vam.ac.uk/articles/about-the-punk-to-pop-exhibition",
+      "note": "Price from a listings site, not yet confirmed by the V&A. Main ticket release is due early in 2027."
      }
     ],
     "links": [
@@ -319,7 +337,7 @@
      }
     ],
     "country": "United Kingdom",
-    "checked": "2026-12-28"
+    "checked": "2026-12-31"
    },
    {
     "cur": "GBP",
@@ -725,9 +743,10 @@
      {
       "title": "Aphrodite: The Making of a Goddess",
       "to": "2027-04-11",
-      "price": null,
-      "url": "https://www.ashmolean.org/",
-      "note": "Ticketed; book ahead."
+      "price": 16.8,
+      "url": "https://www.ashmolean.org/node/4643221",
+      "note": "£19 with Gift Aid; half price with a National Art Pass; under-12s free. Book ahead.",
+      "from": "2026-10-08"
      }
     ],
     "links": [
@@ -738,7 +757,7 @@
      }
     ],
     "country": "United Kingdom",
-    "checked": "2026-12-28"
+    "checked": "2026-12-31"
    },
    {
     "cur": "GBP",
@@ -840,6 +859,6 @@
     "country": "United Kingdom"
    }
   ],
-  "at": "2026-12-30T20:32:24.960Z"
+  "at": "2026-12-31T06:21:08.425Z"
  }
 }
