@@ -3,6 +3,7 @@
 <title>Front row museums</title>
 <meta name="claude:search" content="A phone-sized finder for museums and art galleries by country. Each place has a photo, entry price, opening times, rating, exhibitions, offers and ticket links. Choose an artist or civilisation to see pictures, videos and where to find the work, keep a shortlist, compare up to four side by side, and refresh to search the web. Ultramarine gallery wall header with gilt-framed pictures. Also: museum price comparison, exhibition guide.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600;700&display=swap">
 <meta name="theme-color" content="#1f3fc4"><meta name="apple-mobile-web-app-title" content="Museums"><link rel="apple-touch-icon" href="img/icon.png"><link rel="icon" href="img/icon.png">
 <style>
@@ -374,7 +375,7 @@ async function latest(tap){
  if(loading)return;loading=true;note='';draw();let got=0,ok=false,old=false;
  const gh=location.hostname.match(/^([\w-]+)\.github\.io$/),repo=location.pathname.split('/')[1],opt={cache:'no-cache'};
  const here=()=>{old=!!gh;return fetch('data.json',opt)},get=()=>gh?fetch(`https://raw.githubusercontent.com/${gh[1]}/${repo}/main/museums/data.json`,opt).then(r=>r.ok||r.status===404?r:here(),here):here();
- try{const r=await get();if(r.status===404)ok=!old;if(r.ok){const d=await r.json();ok=!old;for(const[k,c]of CO.filter(c=>c!==ALL).map(c=>[ck(c),c])){const v=d[k];if(Array.isArray(v?.items)&&v.at>(one1(c)?.at||'')){data[c]=v;got++}}}}catch{}
+ try{const r=await get();old||=!!r.headers.get('x-saved');if(r.status===404)ok=!old;if(r.ok){const d=await r.json();ok=!old;for(const[k,c]of CO.filter(c=>c!==ALL).map(c=>[ck(c),c])){const v=d[k];if(Array.isArray(v?.items)&&v.at>(one1(c)?.at||'')){data[c]=v;got++}}}}catch{}
  loading=false;if(tap)note=got?'New listings loaded.':ok?'You already have the newest listings.':'The newest listings could not be loaded. Check your connection and try again.';countries();draw()}
 
 // ---- saved copies that follow the person between devices
@@ -387,4 +388,4 @@ else (async()=>{const s=await window.claude?.use?.('sample').catch(()=>null),l=s
 (async()=>{const[d,u]=await Promise.all(['db','user'].map(n=>window.claude?.use?.(n).catch(()=>null)));if(!d||!u)return;const i=await u.id().catch(()=>null);if(!i)return;
  uid=i;try{const s=await d.doc('data/users/'+i+'/prefs').get();if(s.exists){const v=s.data();for(const[k,x]of Object.entries(v.stars||{}))if(!stars[k]||x.t>stars[k].t)stars[k]={...x};pr.more=[...new Set([...(pr.more||[]),...(v.more||[])])];if(!store.get('prefs')){co=v.co||co;sort=v.sort||sort}}db=d;countries();$('sort').value=sort;draw();pull(co)}catch{}})();
 }
-</script></body></html>
+</script><script src="../offline.js"></script></body></html>

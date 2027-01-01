@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#7d0f20"><meta name="apple-mobile-web-app-title" content="Front row">
 <link rel="apple-touch-icon" href="plays/img/icon.png"><link rel="icon" href="plays/img/icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600&family=Gloock&family=Rozha+One&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -23,10 +24,12 @@ p{margin-top:6px}
 .m{--c:#1f3fc4}.m h2{font-family:Gloock,serif}
 .s{--c:#0000;min-height:0;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));background:#ffd43b;color:#2b1600}.s h2{font-size:24px;font-family:"Rozha One",serif}.s p{margin-top:2px}.s:focus-visible{outline-color:#2b1600}
 @media(min-width:800px){main{grid-template:1fr auto/repeat(3,1fr)}a{padding:32px}.s{grid-column:1/-1;padding:20px 32px}}
+#save{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));background:#260a10;color:#fff}#save[hidden],#saveB[hidden]{display:none}#save p{flex:1 1 200px;margin:0;font-size:15px}#saveB{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:#260a10;cursor:pointer}#saveB:focus-visible{outline:3px solid #ffd43b;outline-offset:2px}#saveB:disabled{opacity:.6}
 </style></head><body>
 <main><h1>Front row</h1>
 <a class="p" href="plays/"><img src="plays/img/palace-theatre-london.jpg" alt=""><h2>Plays</h2><p>What’s on in London theatres</p></a>
 <a class="g" href="gigs/"><img src="gigs/img/foo-fighters.jpg" alt=""><h2>Gigs</h2><p>Concerts across London</p></a>
 <a class="m" href="museums/"><img src="museums/img/sunflowers-van-gogh-series.jpg" alt=""><h2>Museums</h2><p>Museums and galleries by country</p></a>
 <a class="s" href="scan/"><h2>Scan a poster</h2><p>Photograph a play, film, museum or gig banner to book it</p></a>
-</main></body></html>
+</main>
+<div id="save" hidden><p id="saveT" role="status">Listings are saved for offline use. Add the pictures and poster scanner too, about 14 MB.</p><button id="saveB">Save everything</button></div><script src="offline.js"></script></body></html>

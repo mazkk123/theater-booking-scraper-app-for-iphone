@@ -3,6 +3,7 @@
 <title>Front row gigs</title>
 <meta name="claude:search" content="A phone-sized finder for concerts in a chosen city. It lists each gig by venue with dates, a short live review, price drops, sold-out status and links to official sellers and resale sites, and a refresh button searches the web for updates. Filter by venue and sort. Choose a music style to see photos and video links, and keep a shortlist. Tangerine stage-light header with a crowd silhouette. Also: gig guide, concert ticket comparison.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Bowlby+One&display=swap">
 <meta name="theme-color" content="#ff5a1f"><meta name="apple-mobile-web-app-title" content="Gigs"><link rel="apple-touch-icon" href="img/icon.png"><link rel="icon" href="img/icon.png">
 <style>
@@ -329,7 +330,7 @@ async function latest(tap){
  if(loading)return;loading=true;note='';draw();let got=0,ok=false,old=false;
  const gh=location.hostname.match(/^([\w-]+)\.github\.io$/),repo=location.pathname.split('/')[1],opt={cache:'no-cache'};
  const here=()=>{old=!!gh;return fetch('data.json',opt)},get=()=>gh?fetch(`https://raw.githubusercontent.com/${gh[1]}/${repo}/main/gigs/data.json`,opt).then(r=>r.ok||r.status===404?r:here(),here):here();
- try{const r=await get();if(r.status===404)ok=!old;if(r.ok){const d=await r.json();ok=!old;for(const[k,c]of CITIES.map(c=>[ck(c),c])){const v=d[k];if(Array.isArray(v?.shows)&&v.at>((data[c]||(c==='London'?seed:null))?.at||'')){data[c]=v;got++}}}}catch{}
+ try{const r=await get();old||=!!r.headers.get('x-saved');if(r.status===404)ok=!old;if(r.ok){const d=await r.json();ok=!old;for(const[k,c]of CITIES.map(c=>[ck(c),c])){const v=d[k];if(Array.isArray(v?.shows)&&v.at>((data[c]||(c==='London'?seed:null))?.at||'')){data[c]=v;got++}}}}catch{}
  loading=false;if(tap)note=got?'New listings loaded.':ok?'You already have the newest listings.':'The newest listings could not be loaded. Check your connection and try again.';cities();draw()}
 
 // ---- saved copies that follow the person between devices
@@ -348,4 +349,4 @@ else (async()=>{const s=await window.claude?.use?.('sample').catch(()=>null);con
 (async()=>{const[d,u]=await Promise.all(['db','user'].map(n=>window.claude?.use?.(n).catch(()=>null)));if(!d||!u)return;const id=await u.id().catch(()=>null);if(!id)return;
  uid=id;try{const s=await d.doc('data/users/'+id+'/prefs').get();if(s.exists){const v=s.data();for(const[k,x]of Object.entries(v.stars||{}))if(!stars[k]||x.t>stars[k].t)stars[k]={...x};pr.cities=[...new Set([...(pr.cities||[]),...(v.cities||[])])];if(!store.get('prefs')){city=v.city||city;sort=v.sort||sort}}db=d;cities();$('sort').value=sort;draw();pull(city)}catch{}})();
 }
-</script></body></html>
+</script><script src="../offline.js"></script></body></html>

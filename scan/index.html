@@ -4,6 +4,7 @@
 <meta name="description" content="Photograph a poster or banner for a play, film, museum or gig and go straight to booking.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7d0f20"><meta name="apple-mobile-web-app-title" content="Scan"><link rel="apple-touch-icon" href="../plays/img/icon.png"><link rel="icon" href="../plays/img/icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Rozha+One&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a0a0e);--ink:light-dark(#260a10,#fbeef0);--soft:light-dark(#6d4a51,#d0aab1);--line:light-dark(#ead9dc,#47222a);--act:light-dark(#9c1228,#ffb3bf);--panel:light-dark(#fbf1f2,#2a1217);--red:#7d0f20;--tix:#ffd43b}
@@ -88,7 +89,7 @@ async function read(b){
    if(!r){worker=null;w.terminate();if(me!==busy)return;break} // very busy pictures can take a minute, so stop and offer the box
    if(me!==busy)return;
    passes.push(linesOf(r.data.blocks,pic.height));lines=passes.flat();hits=match(lines,items);if(hits[0]?.score>1)break}
- }catch(e){console.error(e);if(me!==busy)return;$('status').textContent='The photo could not be read. Check your connection and try again, or type the title below.';$('bar').hidden=true;$('pickB').hidden=false;show([],'',kind);return}
+ }catch(e){console.error(e);if(me!==busy)return;$('status').textContent=navigator.onLine?'The photo could not be read. Check your connection and try again, or type the title below.':'The scanner is not saved on this device yet. Type the title below, or use “Save everything” on the home page next time you are online.';$('bar').hidden=true;$('pickB').hidden=false;show([],'',kind);return}
  $('bar').hidden=true;$('pickB').hidden=false;
  const there=hits.length?[]:atVenue(lines,items);if(there.length){const v=there[0].item;
   $('status').textContent=`This looks like ${v.where}. These are on or coming there. For something else, tap “Read just the title”.`;show(there.map(h=>h.item),'',v.kind);$('status').scrollIntoView({block:'start',behavior:'smooth'});return}
@@ -134,4 +135,4 @@ function draw(){
 $('kinds').onclick=e=>{const k=e.target.dataset.k;if(k){kind=k;draw();$('kinds').querySelector(`[data-k="${k}"]`).focus()}};
 $('form').onsubmit=async e=>{e.preventDefault();$('t').blur();await ready;const t=$('t').value.trim();if(!t)return;found=match([{text:t,size:1}],items,.45).map(h=>h.item);if(found[0]&&!found.some(s=>s.kind===kind)&&kind!=='film')kind=found[0].kind;$('status').hidden=true;draw()};
 $('typeB').onclick=()=>{$('ask').hidden=false;draw();$('t').focus()};
-</script></body></html>
+</script><script src="../offline.js"></script></body></html>
