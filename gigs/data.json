@@ -1,6 +1,6 @@
 {
  "city-london": {
-  "at": "2026-12-31T06:21:07.962Z",
+  "at": "2027-01-01T12:48:37.337Z",
   "sales": [],
   "shows": [
    {
@@ -39,10 +39,17 @@
       "url": "https://www.stubhub.co.uk/charli-xcx-tickets-london-the-o2-arena-20-2-2027/event/107669390/",
       "kind": "resale",
       "price": 104
+     },
+     {
+      "name": "Ents24, 19 Feb",
+      "url": "https://www.ents24.com/london-events/the-o2/charli-xcx/7533051",
+      "kind": "agent",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01",
+    "alert": "Ents24 lists 20 February as sold out at the box office."
    },
    {
     "who": "critics",
@@ -585,10 +592,23 @@
       "name": "Live Nation",
       "url": "https://www.livenation.co.uk/ovo-arena-wembley-tickets-vdp4092",
       "kind": "agent"
+     },
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/ovo-arena-wembley/a-boogie-wit-da-hoodie/7563961",
+      "kind": "agent",
+      "price": null
+     },
+     {
+      "name": "StubHub",
+      "url": "https://www.stubhub.co.uk/a-boogie-wit-da-hoodie-tickets/performer/1513026/",
+      "kind": "resale",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01",
+    "by": "with Cash Cobain"
    },
    {
     "who": "critics",
@@ -621,10 +641,16 @@
       "url": "https://www.stubhub.co.uk/kacey-musgraves-tickets-london-ovo-arena-wembley-26-2-2027/event/107162746/",
       "kind": "resale",
       "price": 195
+     },
+     {
+      "name": "OVO Arena Wembley",
+      "url": "https://www.ovoarena.co.uk/events/detail/kacey-musgraves-1",
+      "kind": "official",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01"
    },
    {
     "who": "critics",
@@ -1176,6 +1202,38 @@
      }
     ],
     "checked": "2026-12-31"
+   },
+   {
+    "title": "John Summit",
+    "by": null,
+    "venue": "The O2",
+    "dates": [
+     "2027-02-27"
+    ],
+    "genre": "Dance",
+    "status": null,
+    "sale": null,
+    "alert": null,
+    "price": null,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": null,
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "Ticketmaster guide",
+      "url": "https://guides.ticketmaster.co.uk/concerts-and-tours-guide/",
+      "kind": "agent",
+      "price": null
+     }
+    ],
+    "checked": "2027-01-01"
    }
   ]
  }

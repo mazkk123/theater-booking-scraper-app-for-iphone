@@ -1,6 +1,6 @@
 {
  "city-london": {
-  "at": "2026-12-31T06:21:07.549Z",
+  "at": "2027-01-01T12:48:36.843Z",
   "sales": [
    {
     "text": "London Theatre Direct winter sale",
@@ -21,19 +21,14 @@
     "by": "Agatha Christie",
     "venue": "St Martin's Theatre",
     "to": "2027-07-17",
-    "price": 31,
+    "price": 25,
     "rating": 4.5,
     "n": 5180,
     "who": "audience",
     "src": "London Theatre",
     "srcUrl": "https://www.londontheatre.co.uk/show/333-mousetrap-tickets",
     "review": "Audiences praise the acting, pacing and the old theatre itself. Common complaints are tight legroom upstairs and a dated feel.",
-    "deal": {
-     "pct": 38,
-     "text": "Save 38% on selected dates",
-     "detail": "Listed on London Theatre. TodayTix shows £25 for 6 January.",
-     "url": "https://www.londontheatre.co.uk/whats-on/theatre-ticket-offers/jan"
-    },
+    "deal": null,
     "links": [
      {
       "name": "The Mousetrap",
@@ -42,14 +37,15 @@
      },
      {
       "name": "TodayTix",
-      "url": "https://www.todaytix.com/london/shows/333-mousetrap",
+      "url": "https://www.todaytix.com/london/shows/333-the-mousetrap",
       "kind": "agent",
-      "price": 25
+      "price": 26
      },
      {
       "name": "Official London Theatre",
       "url": "https://officiallondontheatre.com/show/the-mousetrap-92715/",
-      "kind": "agent"
+      "kind": "agent",
+      "price": 28
      },
      {
       "name": "London Box Office",
@@ -58,8 +54,9 @@
      },
      {
       "name": "SeatPlan",
-      "url": "https://seatplan.com/london/the-mousetrap-tickets/",
-      "kind": "agent"
+      "url": "https://seatplan.com/london/the-mousetrap",
+      "kind": "agent",
+      "price": 25
      },
      {
       "name": "London Theatre",
@@ -68,7 +65,7 @@
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01"
    },
    {
     "title": "Witness for the Prosecution",
@@ -103,17 +100,23 @@
       "name": "London Theatre",
       "url": "https://www.londontheatre.co.uk/show/25334-witness-for-the-prosecution-tickets",
       "kind": "agent"
+     },
+     {
+      "name": "London Box Office",
+      "url": "https://www.londonboxoffice.co.uk/witness-for-the-prosecution-by-agatha-christie-tickets",
+      "kind": "agent",
+      "price": 20
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01"
    },
    {
     "title": "Harry Potter and the Cursed Child",
     "by": "Jack Thorne",
     "venue": "Palace Theatre",
     "to": "2027-09-05",
-    "price": 31,
+    "price": 28,
     "rating": 4.8,
     "n": 2968,
     "who": "audience",
@@ -140,10 +143,22 @@
       "name": "SeatPlan",
       "url": "https://seatplan.com/london/harry-potter-and-the-cursed-child-tickets/",
       "kind": "agent"
+     },
+     {
+      "name": "Official London Theatre",
+      "url": "https://officiallondontheatre.com/show/harry-potter-and-the-cursed-child-one-part-111473737/",
+      "kind": "agent",
+      "price": 28
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/47105",
+      "kind": "agent",
+      "price": 28
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01"
    },
    {
     "title": "The Rise and Fall of Little Voice",
@@ -164,10 +179,22 @@
       "url": "https://www.nationaltheatre.org.uk/productions/the-rise-and-fall-of-little-voice/",
       "kind": "official",
       "price": 20
+     },
+     {
+      "name": "South Bank London",
+      "url": "https://southbank.london/whats-on/little-voice",
+      "kind": "agent",
+      "price": 38
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/46967-the-rise-and-fall-of-little-voice",
+      "kind": "agent",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01"
    },
    {
     "title": "Cloud 9",
@@ -215,45 +242,77 @@
     "rated": "2026-12-18",
     "src": "London Theatre and two others",
     "srcUrl": "https://www.londontheatre.co.uk/reviews/mother-russia-review-hampstead-theatre",
-    "review": "A camp, fast comedy about 1990s Russia, with Lucy McCormick singled out in the title role. It takes a while to settle. No interval.",
+    "review": "Critics are very positive, and BroadwayWorld counts it among the best comedies of 2026. It also reports that the extended run has sold out, so check with the theatre for returns.",
     "links": [
      {
       "name": "Hampstead Theatre",
       "url": "https://www.hampsteadtheatre.com/",
       "kind": "official"
+     },
+     {
+      "name": "Time Out",
+      "url": "https://www.timeout.com/london/theatre/mother-russia",
+      "kind": "agent",
+      "price": 28
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/47727-mother-russia",
+      "kind": "agent",
+      "price": 31
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/47727-mother-russia",
+      "kind": "agent",
+      "price": 36
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01",
+    "price": 28
    },
    {
     "title": "Jumpers",
     "by": "Tom Stoppard",
     "venue": "Hampstead Theatre",
     "to": "2027-01-23",
-    "rating": 3,
-    "n": 2,
-    "who": "critics",
-    "rated": "2026-12-08",
-    "src": "Time Out and London Box Office",
-    "srcUrl": "https://www.timeout.com/london/theatre/jumpers-2-review",
+    "rating": 3.9,
+    "n": 15,
+    "who": "audience",
+    "rated": null,
+    "src": "SeatPlan",
+    "srcUrl": "https://seatplan.com/london/jumpers-tickets/tickets/10-dec-2026/7-30pm/",
     "review": "Critics are split. The staging and acrobatics impress, but several felt the ideas swamp the drama.",
     "links": [
      {
       "name": "Hampstead Theatre",
       "url": "https://www.hampsteadtheatre.com/",
       "kind": "official"
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/47723-jumpers",
+      "kind": "agent",
+      "price": 28
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/47723-jumpers",
+      "kind": "agent",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01",
+    "price": 28
    },
    {
     "title": "The Jungle Book",
     "by": "Anupama Chandrasekhar",
     "venue": "National Theatre, Olivier",
     "to": "2027-02-06",
-    "price": 30,
+    "price": 25,
     "rating": 3.5,
     "n": 2,
     "who": "critics",
@@ -277,17 +336,29 @@
       "name": "London Box Office",
       "url": "https://www.londonboxoffice.co.uk/jungle-book-tickets",
       "kind": "agent"
+     },
+     {
+      "name": "South Bank London",
+      "url": "https://southbank.london/whats-on/the-jungle-book",
+      "kind": "agent",
+      "price": 25
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/44283-the-jungle-book",
+      "kind": "agent",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01"
    },
    {
     "title": "The Guilty",
     "venue": "Harold Pinter Theatre",
-    "from": "2027-01-16",
+    "from": "2027-01-18",
     "to": "2027-04-03",
-    "price": 33,
+    "price": 30,
     "review": "Russell Tovey’s 65-minute solo thriller about a 999 call, moving up from a sold-out Donmar run. The Guardian called him “commanding”.",
     "links": [
      {
@@ -311,10 +382,34 @@
       "name": "London Theatre",
       "url": "https://www.londontheatre.co.uk/show/48398-the-guilty",
       "kind": "agent"
+     },
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/the-harold-pinter-theatre/the-guilty/7549780",
+      "kind": "agent",
+      "price": 30
+     },
+     {
+      "name": "London Box Office",
+      "url": "https://www.londonboxoffice.co.uk/the-guilty-tickets",
+      "kind": "agent",
+      "price": 35
+     },
+     {
+      "name": "SeatPlan",
+      "url": "https://seatplan.com/london/the-guilty-tickets/",
+      "kind": "agent",
+      "price": 36
+     },
+     {
+      "name": "Official London Theatre",
+      "url": "https://officiallondontheatre.com/show/the-guilty-111478069/",
+      "kind": "agent",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01"
    },
    {
     "title": "John Proctor is the Villain",

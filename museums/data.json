@@ -109,7 +109,7 @@
       "to": "2027-01-31",
       "price": 15,
       "url": "https://www.nationalgallery.org.uk/whats-on",
-      "note": "£15 for the last hour, Sunday to Thursday; otherwise £20 to £25. The gallery reports five stars from the Guardian and Telegraph."
+      "note": "Pay what you wish, from £1, on Fridays from 5.30pm until 15 January. Otherwise £20, or £25 on Fridays and Saturdays; £15 from 5pm Sunday to Thursday."
      },
      {
       "title": "Van Eyck: The Portraits",
@@ -143,7 +143,7 @@
      }
     ],
     "country": "United Kingdom",
-    "checked": "2026-12-30"
+    "checked": "2027-01-01"
    },
    {
     "cur": "GBP",
@@ -327,6 +327,14 @@
       "price": 29,
       "url": "https://www.vam.ac.uk/articles/about-the-punk-to-pop-exhibition",
       "note": "Price from a listings site, not yet confirmed by the V&A. Main ticket release is due early in 2027."
+     },
+     {
+      "title": "Sculpture in Clay: British Ceramics 1985 to Now",
+      "from": "2027-05-29",
+      "to": "2028-02-06",
+      "price": null,
+      "url": null,
+      "note": null
      }
     ],
     "links": [
@@ -337,7 +345,7 @@
      }
     ],
     "country": "United Kingdom",
-    "checked": "2026-12-31"
+    "checked": "2027-01-01"
    },
    {
     "cur": "GBP",
@@ -368,6 +376,14 @@
       "price": 22.5,
       "url": "https://www.vam.ac.uk/east",
       "note": "£24.50 at weekends."
+     },
+     {
+      "title": "South Asia Now: Fashion. Art. Design.",
+      "from": "2027-04-24",
+      "to": "2028-01-23",
+      "price": null,
+      "url": null,
+      "note": "Tickets available soon."
      }
     ],
     "links": [
@@ -378,7 +394,7 @@
      }
     ],
     "country": "United Kingdom",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01"
    },
    {
     "cur": "GBP",
@@ -451,9 +467,18 @@
      {
       "title": "Becoming America",
       "to": "2027-04-25",
-      "price": null,
-      "url": "https://www.sciencemuseum.org.uk/home",
-      "note": "Needs its own ticket; one guide says free."
+      "price": 0,
+      "url": "https://www.artfund.org/explore/exhibitions/2026/10/23/becoming-america-how-science-shaped-a-nation",
+      "note": "Free, but book a timed ticket.",
+      "from": "2026-10-23"
+     },
+     {
+      "title": "Star Wars Trail",
+      "from": "2027-01-20",
+      "to": "2027-08-31",
+      "price": 0,
+      "url": null,
+      "note": "Free"
      }
     ],
     "links": [
@@ -464,7 +489,7 @@
      }
     ],
     "country": "United Kingdom",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01"
    },
    {
     "cur": "GBP",
@@ -512,7 +537,7 @@
      }
     ],
     "country": "United Kingdom",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01"
    },
    {
     "cur": "GBP",
@@ -699,7 +724,7 @@
       "title": "Mary Magdalene: Woman and Myth",
       "to": "2027-05-23",
       "price": null,
-      "url": "https://www.liverpoolmuseums.org.uk/walker-art-gallery",
+      "url": "https://www.nationalgallery.org.uk/exhibitions/across-the-uk/mary-magdalene-woman-and-myth",
       "note": "",
       "from": "2027-02-06"
      },
@@ -720,7 +745,7 @@
      }
     ],
     "country": "United Kingdom",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01"
    },
    {
     "cur": "GBP",
@@ -780,8 +805,10 @@
      {
       "title": "A Call to Art: William Morris and the Pre-Raphaelites",
       "to": "2027-05-03",
-      "price": null,
-      "url": "https://www.fitzmuseum.cam.ac.uk/"
+      "price": 16,
+      "url": "https://fitzmuseum.cam.ac.uk/plan-your-visit/exhibitions/a-call-to-art-william-morris-and-the-pre-raphaelites",
+      "from": "2026-10-23",
+      "note": "£8 with a National Art Pass. Price from Art Fund."
      }
     ],
     "links": [
@@ -792,7 +819,7 @@
      }
     ],
     "country": "United Kingdom",
-    "checked": "2026-12-28"
+    "checked": "2027-01-01"
    },
    {
     "title": "National Portrait Gallery",
@@ -859,6 +886,6 @@
     "country": "United Kingdom"
    }
   ],
-  "at": "2026-12-31T06:21:08.425Z"
+  "at": "2027-01-01T12:48:37.950Z"
  }
 }
