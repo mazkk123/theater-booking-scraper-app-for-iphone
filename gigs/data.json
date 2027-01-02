@@ -1,6 +1,6 @@
 {
  "city-london": {
-  "at": "2027-01-01T12:48:37.337Z",
+  "at": "2027-01-02T06:20:42.977Z",
   "sales": [],
   "shows": [
    {
@@ -80,10 +80,16 @@
       "url": "https://www.gigantic.com/n-dubz-tickets/london-the-o2-arena/2027-03-05-18-30",
       "kind": "agent",
       "price": 59.13
+     },
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/the-o2/n-dubz/7541623",
+      "kind": "agent",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
    },
    {
     "who": "critics",
@@ -118,10 +124,22 @@
       "url": "https://www.ticketle.co.uk/rush-london-tickets-18-03-2027/event/667949",
       "kind": "resale",
       "price": 80
+     },
+     {
+      "name": "The O2",
+      "url": "https://www.theo2.co.uk/events/detail/rush",
+      "kind": "official",
+      "price": null
+     },
+     {
+      "name": "Stereoboard, 21 Mar",
+      "url": "https://www.stereoboard.com/rush-tickets/london/2027-03-21",
+      "kind": "agent",
+      "price": 76.75
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
    },
    {
     "who": "critics",
@@ -131,10 +149,13 @@
     "venue": "The O2",
     "dates": [
      "2027-04-05",
+     "2027-04-06",
+     "2027-04-08",
      "2027-04-09",
      "2027-04-12",
      "2027-04-14",
      "2027-04-15",
+     "2027-04-19",
      "2027-04-20",
      "2027-05-09",
      "2027-05-10"
@@ -155,10 +176,24 @@
       "name": "viagogo, 9 Apr",
       "url": "https://www.viagogo.com/Concert-Tickets/Pop-Rock/Pop/Olivia-Rodrigo-Tickets/E-161041557",
       "kind": "resale"
+     },
+     {
+      "name": "The O2",
+      "url": "https://www.theo2.co.uk/events/detail/olivia-rodrigo-2027",
+      "kind": "official",
+      "price": null
+     },
+     {
+      "name": "Stereoboard, 9 Apr",
+      "url": "https://www.stereoboard.com/olivia-rodrigo-tickets/london/2027-04-09",
+      "kind": "agent",
+      "price": 76.6
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02",
+    "by": "with Grace Ives (5 to 12 April) or Die Spitz (from 14 April)",
+    "price": 76.6
    },
    {
     "who": "critics",
@@ -167,6 +202,7 @@
     "genre": "Dance",
     "venue": "The O2",
     "dates": [
+     "2027-04-02",
      "2027-04-03"
     ],
     "review": "Drum and bass duo at arena scale. No recent live reviews found.",
@@ -180,10 +216,16 @@
       "name": "viagogo",
       "url": "https://www.viagogo.com/ww/Concert-Tickets/E-162195728",
       "kind": "resale"
+     },
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/the-o2/chase-and-status/7539474",
+      "kind": "agent",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
    },
    {
     "who": "critics",
@@ -654,7 +696,7 @@
    },
    {
     "who": "critics",
-    "status": null,
+    "status": "on",
     "title": "FLO",
     "genre": "Hip-hop and R&B",
     "venue": "OVO Arena Wembley",
@@ -672,10 +714,16 @@
       "name": "Live Nation",
       "url": "https://www.livenation.co.uk/ovo-arena-wembley-tickets-vdp4092",
       "kind": "agent"
+     },
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/ovo-arena-wembley/flo/7543577",
+      "kind": "agent",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
    },
    {
     "who": "critics",
@@ -817,10 +865,22 @@
       "url": "https://www.stubhub.co.uk/bonobo-tickets-london-alexandra-palace-27-2-2027/event/107666293/",
       "kind": "resale",
       "price": 81
+     },
+     {
+      "name": "Stereoboard, 27 Feb",
+      "url": "https://www.stereoboard.com/bonobo-tickets/london/2027-02-27",
+      "kind": "agent",
+      "price": null
+     },
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/alexandra-palace/bonobo/7529408",
+      "kind": "agent",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
    },
    {
     "who": "critics",
@@ -1234,6 +1294,70 @@
      }
     ],
     "checked": "2027-01-01"
+   },
+   {
+    "title": "Slayyyter",
+    "by": null,
+    "venue": "The O2",
+    "dates": [
+     "2027-09-24"
+    ],
+    "genre": "Pop",
+    "status": null,
+    "sale": null,
+    "alert": null,
+    "price": null,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": null,
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "Tour news",
+      "url": "https://www.famemagazine.co.uk/slayyyter-announces-2027-arena-tour-with-uk-and-ireland-dates/",
+      "kind": "agent",
+      "price": null
+     }
+    ],
+    "checked": "2027-01-02"
+   },
+   {
+    "title": "Dream Theater",
+    "by": null,
+    "venue": "The O2",
+    "dates": [
+     "2027-10-08"
+    ],
+    "genre": "Metal",
+    "status": null,
+    "sale": null,
+    "alert": null,
+    "price": null,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": null,
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "Tour news",
+      "url": "https://www.metaltalk.net/dream-theater-announce-2027-european-arena-tour-with-london-o2-date.php",
+      "kind": "agent",
+      "price": null
+     }
+    ],
+    "checked": "2027-01-02"
    }
   ]
  }

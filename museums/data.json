@@ -429,6 +429,14 @@
       "price": 17,
       "url": "https://www.nhm.ac.uk/visit/exhibitions/wildlife-photographer-of-the-year.html",
       "note": "Off-peak price; £19 to £21 at busier times."
+     },
+     {
+      "title": "Jurassic Oceans: Monsters of the Deep",
+      "from": "2026-05-22",
+      "to": "2027-01-03",
+      "price": null,
+      "url": "https://www.artfund.org/explore/exhibitions/2026/05/22/jurassic-oceans-monsters-of-the-deep",
+      "note": "Half price with a National Art Pass."
      }
     ],
     "links": [
@@ -439,7 +447,7 @@
      }
     ],
     "country": "United Kingdom",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
    },
    {
     "cur": "GBP",
@@ -568,6 +576,22 @@
       "price": 16,
       "url": "https://courtauld.ac.uk/",
       "note": "Includes the collection."
+     },
+     {
+      "title": "Paula Rego: Dog Woman",
+      "from": "2027-02-05",
+      "to": "2027-05-23",
+      "price": 18,
+      "url": null,
+      "note": "Price from IanVisits, not yet confirmed by the gallery."
+     },
+     {
+      "title": "Drawing in the Age of Bruegel: New Discoveries",
+      "from": "2027-02-05",
+      "to": "2027-05-16",
+      "price": null,
+      "url": "https://courtauld.ac.uk/?p=173161",
+      "note": null
      }
     ],
     "links": [
@@ -583,7 +607,7 @@
      }
     ],
     "country": "United Kingdom",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
    },
    {
     "cur": "GBP",
@@ -615,7 +639,24 @@
       "to": "2027-04-18",
       "price": 13.5,
       "url": "https://www.nms.ac.uk/exhibitions/roman-scotland-life-on-the-edge-of-empire",
-      "note": "Booked ahead; £15 on the day."
+      "note": "Booked ahead; £15 on the day.",
+      "from": "2026-11-14"
+     },
+     {
+      "title": "Scotland's First Warriors",
+      "from": null,
+      "to": "2027-05-16",
+      "price": 0,
+      "url": "https://www.nms.ac.uk/whats-on/exhibitions",
+      "note": "Free"
+     },
+     {
+      "title": "Mary, Queen of Scots: Renaissance and Resistance",
+      "from": "2027-06-12",
+      "to": "2027-11-14",
+      "price": null,
+      "url": "https://www.nms.ac.uk/whats-on/exhibitions",
+      "note": null
      }
     ],
     "links": [
@@ -626,7 +667,7 @@
      }
     ],
     "country": "United Kingdom",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
    },
    {
     "cur": "GBP",
@@ -886,6 +927,6 @@
     "country": "United Kingdom"
    }
   ],
-  "at": "2027-01-01T12:48:37.950Z"
+  "at": "2027-01-02T06:20:43.368Z"
  }
 }

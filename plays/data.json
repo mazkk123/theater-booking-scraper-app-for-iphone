@@ -1,6 +1,6 @@
 {
  "city-london": {
-  "at": "2027-01-01T12:48:36.843Z",
+  "at": "2027-01-02T06:20:42.595Z",
   "sales": [
    {
     "text": "London Theatre Direct winter sale",
@@ -417,7 +417,7 @@
     "venue": "Wyndham's Theatre",
     "from": "2027-02-02",
     "to": "2027-04-24",
-    "price": 54,
+    "price": 23,
     "rating": 4.3,
     "n": 6,
     "who": "critics",
@@ -434,16 +434,29 @@
      {
       "name": "London Theatre Direct",
       "url": "https://www.londontheatredirect.com/play/john-proctor-is-the-villain-tickets",
-      "kind": "agent"
+      "kind": "agent",
+      "price": 26
      },
      {
       "name": "London Box Office",
       "url": "https://www.londonboxoffice.co.uk/john-proctor-is-the-villain-tickets",
       "kind": "agent"
+     },
+     {
+      "name": "Delfont Mackintosh",
+      "url": "https://www.delfontmackintosh.co.uk/whats-on/john-proctor-is-the-villain",
+      "kind": "official",
+      "price": null
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/46868-john-proctor-is-the-villain",
+      "kind": "agent",
+      "price": 23
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
    },
    {
     "title": "Purpose",
@@ -454,9 +467,12 @@
     "price": 15,
     "review": "Pulitzer and Tony winner about a political family, in its European premiere, directed by Phylicia Rashad. No London reviews yet.",
     "deal": {
+     "pct": null,
      "text": "Every ticket £15 on Mondays",
-     "detail": "On sale from 9am on the day, box office only.",
-     "url": "https://royalcourttheatre.com/events/purpose/"
+     "detail": "On sale from 9am on the day, online only, two per booking.",
+     "ends": null,
+     "url": "https://royalcourttheatre.com/visit/box-office-ticketing/ways-to-save",
+     "seen": "2027-01-02"
     },
     "links": [
      {
@@ -474,10 +490,22 @@
       "name": "tixuk",
       "url": "https://boxoffice.tixuk.com/london/shows/48502-purpose",
       "kind": "agent"
+     },
+     {
+      "name": "Ents24",
+      "url": "https://www.ents24.com/london-events/royal-court-theatre/purpose/7557720",
+      "kind": "agent",
+      "price": 28
+     },
+     {
+      "name": "London Box Office",
+      "url": "https://www.londonboxoffice.co.uk/purpose-tickets",
+      "kind": "agent",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
    },
    {
     "title": "Henry V",
@@ -556,10 +584,17 @@
       "name": "SeatPlan",
       "url": "https://seatplan.com/london/oh-mary-tickets/",
       "kind": "agent"
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/45447-oh-mary",
+      "kind": "agent",
+      "price": 37
      }
     ],
     "cur": "£",
-    "checked": "2026-12-30"
+    "checked": "2027-01-02",
+    "price": 35
    },
    {
     "title": "Jaja's African Hair Braiding",
@@ -570,9 +605,12 @@
     "price": 10,
     "review": "One hot day in a Harlem salon, back after a well-liked 2026 run. No scored reviews of the return yet.",
     "deal": {
-     "text": "£10 preview tickets",
-     "detail": "Direct from the Lyric, on preview performances.",
-     "url": "https://lyric.co.uk/shows/jajas-african-hair-braiding-2027/"
+     "pct": 24,
+     "text": "Save up to 24% on selected tickets",
+     "detail": "For performances from 3 to 27 February. Book by 10am on 12 January.",
+     "ends": "2027-01-12",
+     "url": "https://www.londonboxoffice.co.uk/jajas-african-hair-braiding-tickets",
+     "seen": "2027-01-02"
     },
     "links": [
      {
@@ -595,10 +633,16 @@
       "name": "London Box Office",
       "url": "https://www.londonboxoffice.co.uk/jajas-african-hair-braiding-tickets",
       "kind": "agent"
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/45247-jajas-african-hair-braiding",
+      "kind": "agent",
+      "price": 15
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
    },
    {
     "title": "Suddenly Last Summer",
@@ -612,10 +656,29 @@
       "name": "National Theatre",
       "url": "https://www.nationaltheatre.org.uk/whats-on/",
       "kind": "official"
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/48000-suddenly-last-summer",
+      "kind": "agent",
+      "price": null
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/48000-suddenly-last-summer",
+      "kind": "agent",
+      "price": null
+     },
+     {
+      "name": "SeatPlan",
+      "url": "https://seatplan.com/london/suddenly-last-summer-tickets/",
+      "kind": "agent",
+      "price": null
      }
     ],
     "cur": "£",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02",
+    "price": 38
    },
    {
     "title": "Mr Loverman",
@@ -658,7 +721,7 @@
     "venue": "Noël Coward Theatre",
     "from": "2027-01-20",
     "to": "2027-04-10",
-    "price": 15,
+    "price": 18,
     "cur": "£",
     "rating": null,
     "n": null,
@@ -692,16 +755,22 @@
       "name": "London Theatre",
       "url": "https://www.londontheatre.co.uk/show/48743-august-osage-county",
       "kind": "agent",
-      "price": null
+      "price": 19
      },
      {
       "name": "London Theatre Direct",
       "url": "https://www.londontheatredirect.com/play/august-osage-county-tickets",
       "kind": "agent",
-      "price": null
+      "price": 19
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/48743-august-osage-county",
+      "kind": "agent",
+      "price": 18
      }
     ],
-    "checked": "2026-12-30"
+    "checked": "2027-01-02"
    },
    {
     "title": "The King's Ransom",
@@ -710,7 +779,7 @@
     "venue": "Donmar Warehouse",
     "from": null,
     "to": "2027-02-06",
-    "price": null,
+    "price": 30,
     "cur": "£",
     "rating": 2.8,
     "n": 9,
@@ -721,8 +790,15 @@
     "review": "Critics enjoy Charlie Cox and the true story of a 1977 plot to steal Elvis’s body. Many found the script silly and uneven.",
     "video": null,
     "deal": null,
-    "links": [],
-    "checked": "2026-12-30"
+    "links": [
+     {
+      "name": "Time Out",
+      "url": "https://www.timeout.com/london/theatre/the-kings-ransom",
+      "kind": "agent",
+      "price": 30
+     }
+    ],
+    "checked": "2027-01-02"
    },
    {
     "title": "Monument",
@@ -731,7 +807,7 @@
     "venue": "Royal Court Theatre, Upstairs",
     "from": null,
     "to": "2027-01-23",
-    "price": null,
+    "price": 18,
     "cur": "£",
     "rating": 4.3,
     "n": 3,
@@ -741,9 +817,35 @@
     "srcUrl": "https://www.timeout.com/london/theatre/monument-1-review",
     "review": "An immersive play that casts the audience as a village meeting after a tragedy, widely called gripping. Time Out found some speeches a little blunt.",
     "video": null,
-    "deal": null,
-    "links": [],
-    "checked": "2026-12-30"
+    "deal": {
+     "pct": null,
+     "text": "Every ticket £15 on Mondays",
+     "detail": "On sale from 9am on the day, online only, two per booking.",
+     "ends": null,
+     "url": "https://royalcourttheatre.com/visit/box-office-ticketing/ways-to-save",
+     "seen": "2027-01-02"
+    },
+    "links": [
+     {
+      "name": "Royal Court",
+      "url": "https://royalcourttheatre.com/events/monument",
+      "kind": "official",
+      "price": null
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/45694-monument",
+      "kind": "agent",
+      "price": 18
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/45694-monument",
+      "kind": "agent",
+      "price": 19
+     }
+    ],
+    "checked": "2027-01-02"
    },
    {
     "title": "The Popinjay Cavalier",
@@ -882,6 +984,46 @@
      }
     ],
     "checked": "2026-12-31"
+   },
+   {
+    "title": "The Seagull",
+    "by": "Anton Chekhov",
+    "genre": "Classic",
+    "venue": "Shakespeare's Globe, Sam Wanamaker Playhouse",
+    "from": "2027-01-15",
+    "to": "2027-04-10",
+    "price": 5,
+    "cur": "£",
+    "rating": null,
+    "n": null,
+    "who": "critics",
+    "rated": null,
+    "src": null,
+    "srcUrl": null,
+    "review": "Not open yet. The cheapest tickets are standing places at £5 to £10; the Globe lists seats from £28.",
+    "video": null,
+    "deal": null,
+    "links": [
+     {
+      "name": "Shakespeare's Globe",
+      "url": "https://www.shakespearesglobe.com/whats-on/the-seagull/",
+      "kind": "official",
+      "price": 5
+     },
+     {
+      "name": "TodayTix",
+      "url": "https://www.todaytix.com/london/shows/47384-the-seagull-globe",
+      "kind": "agent",
+      "price": 8
+     },
+     {
+      "name": "London Theatre",
+      "url": "https://www.londontheatre.co.uk/show/47384-the-seagull-globe",
+      "kind": "agent",
+      "price": 8
+     }
+    ],
+    "checked": "2027-01-02"
    }
   ]
  }
